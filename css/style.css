@@ -235,3 +235,15 @@ figcaption a { color: var(--muted); }
 .btn { display: inline-block; background: var(--navy); color: #fff; font-weight: 600; text-decoration: none; padding: 12px 26px; border-radius: 12px; transition: background .15s, transform .15s; }
 .btn:hover { background: var(--accent); transform: translateY(-1px); }
 @media (max-width: 760px) { .guide-page .guide-grid { grid-template-columns: 1fr; } }
+
+/* EV guide polish */
+.g-tag { font-size: .95rem; padding: 6px 14px; border-radius: 10px; margin-bottom: 14px; letter-spacing: .01em; }
+.guide-page .guide-grid section { display: flex; flex-direction: column; align-items: flex-start; }
+.guide-page .guide-grid p { font-size: .98rem; }
+@media (max-width: 760px) {
+  .guide-hero { padding: 36px 0 28px; margin-bottom: 24px; }
+  .g-chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -20px; padding: 2px 20px 8px; scrollbar-width: none; }
+  .g-chips::-webkit-scrollbar { display: none; }
+  .g-chips a { white-space: nowrap; flex: none; }
+  .guide-page .guide-grid section { padding: 20px; }
+}
