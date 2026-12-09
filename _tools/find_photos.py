@@ -5,7 +5,7 @@ Commons, keeps large photos (at least 1600 px wide, landscape), and writes:
   _tools/photo-candidates/<slug>.jpg   numbered thumbnails
   _tools/photo-candidates/<slug>.json  the same list with file page, author, licence, 1920px URL
 """
-import io, json, os, re, urllib.parse, urllib.request
+import io, json, os, re, time, urllib.error, urllib.parse, urllib.request
 from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -29,10 +29,22 @@ SEARCH = {
 LIC_OK = ("CC BY-SA 4.0", "CC BY-SA 3.0", "CC BY-SA 2.0", "CC BY 4.0", "CC BY 3.0", "CC BY 2.0", "CC0", "Public domain")
 
 
+def fetch(url):
+    """Download politely: one request at a time, waiting longer if Wikimedia says 'too many requests'."""
+    for wait in (2, 5, 15, 30, 60):
+        time.sleep(1)
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60) as r:
+                return r.read()
+        except urllib.error.HTTPError as ex:
+            if ex.code != 429:
+                raise
+            time.sleep(wait)
+    raise RuntimeError("still rate limited: " + url)
+
+
 def get(params):
-    q = API + "?" + urllib.parse.urlencode({**params, "format": "json"})
-    with urllib.request.urlopen(urllib.request.Request(q, headers={"User-Agent": UA}), timeout=60) as r:
-        return json.load(r)
+    return json.loads(fetch(API + "?" + urllib.parse.urlencode({**params, "format": "json"})))
 
 
 def strip(html):
@@ -65,13 +77,12 @@ def main():
             for c in candidates(t):
                 if c["title"] not in seen:
                     seen.add(c["title"]); cands.append(c)
-        cands = cands[:40]
+        cands = cands[:30]
         tiles = []
         for i, c in enumerate(cands, 1):
             try:
                 url = c["src"].replace("/1920px-", "/330px-")
-                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60) as r:
-                    im = Image.open(io.BytesIO(r.read())).convert("RGB")
+                im = Image.open(io.BytesIO(fetch(url))).convert("RGB")
             except Exception as ex:  # noqa: BLE001
                 print("skip", c["title"], ex); im = Image.new("RGB", (330, 220), "gray")
             im.thumbnail((330, 220))
