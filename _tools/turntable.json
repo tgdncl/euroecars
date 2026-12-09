@@ -4,7 +4,8 @@
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/ASPARK_OWL_%281%29.jpg/1920px-ASPARK_OWL_%281%29.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:ASPARK_OWL_(1).jpg",
       "author": "Tokumeigakarinoaoshima",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "order": 1
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/ASPARK_OWL.jpg/1920px-ASPARK_OWL.jpg",
@@ -17,7 +18,8 @@
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Aspark_Owl_Back_IMG_0333.jpg/1920px-Aspark_Owl_Back_IMG_0333.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Aspark_Owl_Back_IMG_0333.jpg",
       "author": "Alexander Migl",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "order": 2
     }
   ],
   "pininfarina-battista": [
@@ -25,31 +27,38 @@
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Pininfarina_Battista_Genf_2019_1Y7A5405.jpg/1920px-Pininfarina_Battista_Genf_2019_1Y7A5405.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Pininfarina_Battista_Genf_2019_1Y7A5405.jpg",
       "author": "Alexander Migl",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "order": 1
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Pininfarina_Battista_Genf_2019_1Y7A5404.jpg/1920px-Pininfarina_Battista_Genf_2019_1Y7A5404.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Pininfarina_Battista_Genf_2019_1Y7A5404.jpg",
       "author": "Alexander Migl",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "order": 2
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Pininfarina_Battista_Genf_2019_1Y7A5402.jpg/1920px-Pininfarina_Battista_Genf_2019_1Y7A5402.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Pininfarina_Battista_Genf_2019_1Y7A5402.jpg",
       "author": "Alexander Migl",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "order": 3,
+      "flip": true
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Pininfarina_Battista%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS9970%29.jpg/1920px-Pininfarina_Battista%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS9970%29.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Pininfarina_Battista,_GIMS_2019,_Le_Grand-Saconnex_(GIMS9970).jpg",
       "author": "Matti Blume",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "order": 5,
+      "flip": true
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Pininfarina_Battista%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS9968%29.jpg/1920px-Pininfarina_Battista%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS9968%29.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Pininfarina_Battista,_GIMS_2019,_Le_Grand-Saconnex_(GIMS9968).jpg",
       "author": "Matti Blume",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "order": 4
     }
   ],
   "lotus-evija": [
@@ -57,19 +66,23 @@
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/2020_Lotus_Evija_Front.jpg/1920px-2020_Lotus_Evija_Front.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:2020_Lotus_Evija_Front.jpg",
       "author": "Chelsea Jay",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "order": 2
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/2020_Lotus_Evija.jpg/1920px-2020_Lotus_Evija.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:2020_Lotus_Evija.jpg",
       "author": "Liam Walker",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "order": 1,
+      "flip": true
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/2020_Lotus_Evija_Rear.jpg/1920px-2020_Lotus_Evija_Rear.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:2020_Lotus_Evija_Rear.jpg",
       "author": "Chelsea Jay",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "order": 3
     }
   ],
   "rimac-nevera": [
@@ -77,25 +90,32 @@
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Rimac_Nevera_in_Bridgehampton%2C_front_right_driving.jpg/1920px-Rimac_Nevera_in_Bridgehampton%2C_front_right_driving.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Rimac_Nevera_in_Bridgehampton,_front_right_driving.jpg",
       "author": "Mr.choppers",
-      "license": "CC BY-SA 3.0"
+      "license": "CC BY-SA 3.0",
+      "order": 1,
+      "flip": true
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Rimac_Nevera_in_Bridgehampton%2C_front_right.jpg/1920px-Rimac_Nevera_in_Bridgehampton%2C_front_right.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Rimac_Nevera_in_Bridgehampton,_front_right.jpg",
       "author": "Mr.choppers",
-      "license": "CC BY-SA 3.0"
+      "license": "CC BY-SA 3.0",
+      "order": 2,
+      "flip": true
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Rimac_Nevera_in_Bridgehampton%2C_rear_right_1.jpg/1920px-Rimac_Nevera_in_Bridgehampton%2C_rear_right_1.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Rimac_Nevera_in_Bridgehampton,_rear_right_1.jpg",
       "author": "Mr.choppers",
-      "license": "CC BY-SA 3.0"
+      "license": "CC BY-SA 3.0",
+      "order": 4,
+      "flip": true
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Rimac_Nevera_in_Bridgehampton%2C_rear_left.jpg/1920px-Rimac_Nevera_in_Bridgehampton%2C_rear_left.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Rimac_Nevera_in_Bridgehampton,_rear_left.jpg",
       "author": "Mr.choppers",
-      "license": "CC BY-SA 3.0"
+      "license": "CC BY-SA 3.0",
+      "order": 3
     }
   ],
   "hispano-suiza-carmen": [
@@ -103,19 +123,23 @@
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/2024_Hispano-Suiza_Carmen_Sagrera.jpg/1920px-2024_Hispano-Suiza_Carmen_Sagrera.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:2024_Hispano-Suiza_Carmen_Sagrera.jpg",
       "author": "Calreyn88",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "order": 2
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/2024_Hispano-Suiza_Carmen_Sagrera_2.jpg/1920px-2024_Hispano-Suiza_Carmen_Sagrera_2.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:2024_Hispano-Suiza_Carmen_Sagrera_2.jpg",
       "author": "Calreyn88",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "order": 3,
+      "flip": true
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/2024_Hispano-Suiza_Carmen_Sagrera_%2865937%29.jpg/1920px-2024_Hispano-Suiza_Carmen_Sagrera_%2865937%29.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:2024_Hispano-Suiza_Carmen_Sagrera_(65937).jpg",
       "author": "Calreyn88",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "order": 1
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/2024_Hispano-Suiza_Carmen.jpg/1920px-2024_Hispano-Suiza_Carmen.jpg",
@@ -130,25 +154,30 @@
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/RKR_7356_%2852031859179%29.jpg/1920px-RKR_7356_%2852031859179%29.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:RKR_7356_(52031859179).jpg",
       "author": "Robert Rouse",
-      "license": "CC BY 2.0"
+      "license": "CC BY 2.0",
+      "order": 1
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/RKR_7357_%2852030567962%29.jpg/1920px-RKR_7357_%2852030567962%29.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:RKR_7357_(52030567962).jpg",
       "author": "Robert Rouse",
-      "license": "CC BY 2.0"
+      "license": "CC BY 2.0",
+      "order": 2
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/RKR_7354_%2852031609226%29.jpg/1920px-RKR_7354_%2852031609226%29.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:RKR_7354_(52031609226).jpg",
       "author": "Robert Rouse",
-      "license": "CC BY 2.0"
+      "license": "CC BY 2.0",
+      "order": 3,
+      "flip": true
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/RKR_7361_%2852031609466%29.jpg/1920px-RKR_7361_%2852031609466%29.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:RKR_7361_(52031609466).jpg",
       "author": "Robert Rouse",
-      "license": "CC BY 2.0"
+      "license": "CC BY 2.0",
+      "order": 4
     }
   ],
   "rolls-royce-spectre": [
@@ -156,31 +185,37 @@
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Rolls-Royce_Spectre_Anthracite_%2814%29.jpg/1920px-Rolls-Royce_Spectre_Anthracite_%2814%29.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Rolls-Royce_Spectre_Anthracite_(14).jpg",
       "author": "Damian B Oh",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "order": 1
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Rolls-Royce_Spectre_Anthracite_%289%29.jpg/1920px-Rolls-Royce_Spectre_Anthracite_%289%29.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Rolls-Royce_Spectre_Anthracite_(9).jpg",
       "author": "Damian B Oh",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "order": 2
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Rolls-Royce_Spectre_Anthracite_%2815%29.jpg/1920px-Rolls-Royce_Spectre_Anthracite_%2815%29.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Rolls-Royce_Spectre_Anthracite_(15).jpg",
       "author": "Damian B Oh",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "order": 3
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Rolls-Royce_Spectre_Anthracite_%2816%29.jpg/1920px-Rolls-Royce_Spectre_Anthracite_%2816%29.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Rolls-Royce_Spectre_Anthracite_(16).jpg",
       "author": "Damian B Oh",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "order": 4,
+      "flip": true
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Rolls-Royce_Spectre_Anthracite_%2819%29.jpg/1920px-Rolls-Royce_Spectre_Anthracite_%2819%29.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Rolls-Royce_Spectre_Anthracite_(19).jpg",
       "author": "Damian B Oh",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "order": 5
     }
   ],
   "cadillac-celestiq": [
@@ -188,13 +223,17 @@
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/2025_Cadillac_Celestiq_%22Vale%22%2C_front_right_%28Greenwich_2025%29.jpg/1920px-2025_Cadillac_Celestiq_%22Vale%22%2C_front_right_%28Greenwich_2025%29.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:2025_Cadillac_Celestiq_%22Vale%22,_front_right_(Greenwich_2025).jpg",
       "author": "Mr.choppers",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "order": 1,
+      "flip": true
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/2025_Cadillac_Celestiq%2C_rear_right_%28Greenwich_2025%29.jpg/1920px-2025_Cadillac_Celestiq%2C_rear_right_%28Greenwich_2025%29.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:2025_Cadillac_Celestiq,_rear_right_(Greenwich_2025).jpg",
       "author": "Mr.choppers",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "order": 2,
+      "flip": true
     }
   ],
   "porsche-taycan-turbo-gt": [
@@ -202,7 +241,8 @@
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Porsche_9J1.2_Taycan_Turbo_GT_Purple_Sky_Metallic_%282%29.jpg/1920px-Porsche_9J1.2_Taycan_Turbo_GT_Purple_Sky_Metallic_%282%29.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Porsche_9J1.2_Taycan_Turbo_GT_Purple_Sky_Metallic_(2).jpg",
       "author": "Damian B Oh",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "order": 1
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Porsche_9J1.2_Taycan_Turbo_GT_Purple_Sky_Metallic_%281%29.jpg/1920px-Porsche_9J1.2_Taycan_Turbo_GT_Purple_Sky_Metallic_%281%29.jpg",
@@ -215,13 +255,15 @@
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Porsche_9J1.2_Taycan_Turbo_GT_Purple_Sky_Metallic_%286%29.jpg/1920px-Porsche_9J1.2_Taycan_Turbo_GT_Purple_Sky_Metallic_%286%29.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Porsche_9J1.2_Taycan_Turbo_GT_Purple_Sky_Metallic_(6).jpg",
       "author": "Damian B Oh",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "order": 3
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/2025_Porsche_Taycan_Turbo_GT_-_01.jpg/1920px-2025_Porsche_Taycan_Turbo_GT_-_01.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:2025_Porsche_Taycan_Turbo_GT_-_01.jpg",
       "author": "Oleg Yunakov",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "order": 2
     }
   ],
   "lucid-air-sapphire": [
@@ -229,13 +271,17 @@
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Lucid%2C_Lucid_Air_Sapphire%2C_GIMS_2024%2C_Le_Grand-Saconnex_%28GIMS0092-2%29.jpg/1920px-Lucid%2C_Lucid_Air_Sapphire%2C_GIMS_2024%2C_Le_Grand-Saconnex_%28GIMS0092-2%29.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Lucid,_Lucid_Air_Sapphire,_GIMS_2024,_Le_Grand-Saconnex_(GIMS0092-2).jpg",
       "author": "Matti Blume",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "order": 2,
+      "flip": true
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Lucid_Air_Sapphire%2C_GIMS_2024%2C_Le_Grand-Saconnex_%28GIMS0024-4%29.jpg/1920px-Lucid_Air_Sapphire%2C_GIMS_2024%2C_Le_Grand-Saconnex_%28GIMS0024-4%29.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Lucid_Air_Sapphire,_GIMS_2024,_Le_Grand-Saconnex_(GIMS0024-4).jpg",
       "author": "Matti Blume",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "order": 1,
+      "flip": true
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Lucid_Air_Sapphire%2C_GIMS_2024%2C_Le_Grand-Saconnex_%28GIMS0011-5%29.jpg/1920px-Lucid_Air_Sapphire%2C_GIMS_2024%2C_Le_Grand-Saconnex_%28GIMS0011-5%29.jpg",
@@ -248,7 +294,8 @@
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Lucid%2C_Lucid_Air_Sapphire%2C_GIMS_2024%2C_Le_Grand-Saconnex_%28GIMS0069-4%29.jpg/1920px-Lucid%2C_Lucid_Air_Sapphire%2C_GIMS_2024%2C_Le_Grand-Saconnex_%28GIMS0069-4%29.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Lucid,_Lucid_Air_Sapphire,_GIMS_2024,_Le_Grand-Saconnex_(GIMS0069-4).jpg",
       "author": "Matti Blume",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "order": 3
     }
   ],
   "yangwang-u9": [
@@ -256,31 +303,38 @@
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/2024_Yangwang_U9_front_view_02.png/1920px-2024_Yangwang_U9_front_view_02.png",
       "page": "https://commons.wikimedia.org/wiki/File:2024_Yangwang_U9_front_view_02.png",
       "author": "iMoD Official",
-      "license": "CC BY 3.0"
+      "license": "CC BY 3.0",
+      "order": 1
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/2024_Yangwang_U9_front_view_01.png/1920px-2024_Yangwang_U9_front_view_01.png",
       "page": "https://commons.wikimedia.org/wiki/File:2024_Yangwang_U9_front_view_01.png",
       "author": "iMoD Official",
-      "license": "CC BY 3.0"
+      "license": "CC BY 3.0",
+      "order": 2
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/2024_Yangwang_U9_side_view.png/1920px-2024_Yangwang_U9_side_view.png",
       "page": "https://commons.wikimedia.org/wiki/File:2024_Yangwang_U9_side_view.png",
       "author": "iMoD Official",
-      "license": "CC BY 3.0"
+      "license": "CC BY 3.0",
+      "order": 4,
+      "flip": true
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Yangwang_U9_004.jpg/1920px-Yangwang_U9_004.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Yangwang_U9_004.jpg",
       "author": "JustAnotherCarDesigner",
-      "license": "CC0"
+      "license": "CC0",
+      "order": 5
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/2024_Yangwang_U9_front_view_03.png/1920px-2024_Yangwang_U9_front_view_03.png",
       "page": "https://commons.wikimedia.org/wiki/File:2024_Yangwang_U9_front_view_03.png",
       "author": "iMoD Official",
-      "license": "CC BY 3.0"
+      "license": "CC BY 3.0",
+      "order": 3,
+      "flip": true
     }
   ],
   "maserati-granturismo-folgore": [
@@ -288,7 +342,9 @@
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Maserati_GranTurismo_Folgore_Auto_Zuerich_2025_DSC_3554.jpg/1920px-Maserati_GranTurismo_Folgore_Auto_Zuerich_2025_DSC_3554.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Maserati_GranTurismo_Folgore_Auto_Zuerich_2025_DSC_3554.jpg",
       "author": "Alexander Migl",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "order": 2,
+      "flip": true
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Maserati_GranTurismo_Folgore_Auto_Zuerich_2025_DSC_3319.jpg/1920px-Maserati_GranTurismo_Folgore_Auto_Zuerich_2025_DSC_3319.jpg",
@@ -301,13 +357,17 @@
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Maserati_GranTurismo_Folgore_2025_1.jpg/1920px-Maserati_GranTurismo_Folgore_2025_1.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Maserati_GranTurismo_Folgore_2025_1.jpg",
       "author": "Calreyn88",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "order": 1,
+      "flip": true
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Maserati_GranTurismo_Folgore_2025.jpg/1920px-Maserati_GranTurismo_Folgore_2025.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Maserati_GranTurismo_Folgore_2025.jpg",
       "author": "Calreyn88",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "order": 3,
+      "flip": true
     }
   ]
 }
