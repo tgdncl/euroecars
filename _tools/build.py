@@ -223,7 +223,8 @@ def cutouts(c):
         if not p.get("skip") and os.path.exists(os.path.join(ROOT, rel)):
             out.append((rel, p))
     # "order" puts the views in turning order (front, side, back);
-    # "flip" mirrors a photo so every car has its hood on the left
+    # "flip" mirrors a photo so every car has its hood on the left;
+    # "straight" marks a straight-on front or back view (the 360° spin doesn't repeat it mirrored)
     return sorted(out, key=lambda x: x[1].get("order", 99))
 
 
@@ -350,15 +351,14 @@ def build_car(i, c):
     if len(shots) > 1:
         frames = "".join(
             f'<img src="{up}{rel}" alt="{e(T("{name}, view {n} of {total}", name=name, n=n, total=len(shots)))}"'
-            f' class="{" ".join(k for k, on in (("on", n == 1), ("flip", p.get("flip"))) if on)}" draggable="false">'
+            f' class="{" ".join(k for k, on in (("on", n == 1), ("flip", p.get("flip"))) if on)}"'
+            f'{" data-straight" if p.get("straight") else ""} draggable="false">'
             for n, (rel, p) in enumerate(shots, 1))
-        dots = "".join(f'<span{" class=\"on\"" if n == 1 else ""}></span>' for n in range(1, len(shots) + 1))
         hero = f"""<figure>
       <div class="turntable" tabindex="0" role="slider" aria-label="{e(T("Turn the {name}: drag, or use the arrow keys", name=name))}"
            aria-valuemin="1" aria-valuemax="{len(shots)}" aria-valuenow="1">
         <div class="studio tt-stage">{frames}</div>
         <p class="tt-hint"><span aria-hidden="true">⟲</span> {T("Drag to turn the car")}</p>
-        <div class="tt-dots" aria-hidden="true">{dots}</div>
       </div>
       <figcaption>{turntable_credit(c, shots)}</figcaption>
     </figure>"""
