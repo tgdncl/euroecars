@@ -242,7 +242,7 @@ def turntable_credit(c, shots):
     name = e(c["make"] + " " + c["model"])
     if len(shots) == 1:
         p = shots[0][1]
-        return T('Photo: <a href="{page}">{name}</a> by {author}, <a href="{lic_url}">{lic}</a>, via Wikimedia Commons (car cut out from the background)',
+        return T('Photo: <a href="{page}">{name}</a> by {author}, <a href="{lic_url}">{lic}</a>, via Wikimedia Commons',
                  page=e(p["page"]), name=name, author=e(p["author"]), lic_url=LICENSES[p["license"]], lic=p["license"])
     parts = []
     for n, (_, p) in enumerate(shots, 1):
@@ -261,7 +261,19 @@ def studio_imgs(src, alt, flip, lazy=False):
             f'<img class="car{f}" src="{src}" alt="{e(alt)}"{lz}>')
 
 
+def photo_of(c):
+    """The original, untouched photo for this car (saved by _tools/cutout.py), or None."""
+    shots = main_shot(c)
+    if not shots:
+        return None
+    rel = shots[0][0].replace(".webp", "-photo.jpg")
+    return rel if os.path.exists(os.path.join(ROOT, rel)) else None
+
+
 def card_img(c, name, up):
+    photo = photo_of(c)
+    if photo:
+        return f'<span class="photo"><img src="{up}{photo}" alt="{e(name)}" loading="lazy"></span>'
     shots = main_shot(c)
     if shots:
         return f'<span class="studio">{studio_imgs(up + shots[0][0], name, shots[0][1].get("flip"), lazy=True)}</span>'
@@ -388,7 +400,7 @@ def build_car(i, c):
     </figure>"""
     elif shots:
         hero = f"""<figure>
-      <div class="studio">{studio_imgs(up + shots[0][0], name, shots[0][1].get("flip"))}</div>
+      {f'<img class="real-photo" src="{up}{photo_of(c)}" alt="{e(name)}">' if photo_of(c) else f'<div class="studio">{studio_imgs(up + shots[0][0], name, shots[0][1].get("flip"))}</div>'}
       <figcaption>{turntable_credit(c, shots)}</figcaption>
     </figure>"""
     else:

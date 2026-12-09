@@ -203,3 +203,8 @@ figcaption a { color: var(--muted); }
 [dir="rtl"] .sep { display: inline-block; transform: scaleX(-1); }
 [dir="rtl"] .brand, [dir="rtl"] .footer-logo, [dir="rtl"] .studio, [dir="rtl"] .turntable { direction: ltr; }
 .spec-value .money, .hero-facts span .money { display: inline; font: inherit; color: inherit; }
+
+/* Original photos (untouched) */
+.car-img .photo { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #0f2f37; }
+.car-img .photo img { width: 100%; height: 100%; object-fit: cover; }
+.car-hero .real-photo { width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow); }
