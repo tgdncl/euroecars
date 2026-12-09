@@ -1,0 +1,25 @@
+name: Cut out car photos
+on:
+  push:
+    paths: ["_tools/turntable.json", "_tools/cutout.py"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  cutouts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "rembg[cpu]" scipy pillow numpy
+      - run: python _tools/cutout.py
+      - name: Save the cut-out photos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images/cars
+          git diff --cached --quiet || git commit -m "Add cut-out car photos"
+          git push
