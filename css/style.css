@@ -143,16 +143,13 @@ figcaption a { color: var(--muted); }
 /* Drag-to-turn viewer */
 .turntable { position: relative; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; border-radius: var(--radius); outline-offset: 4px; }
 .turntable.dragging { cursor: grabbing; }
-.turntable .tt-stage img { opacity: 0; pointer-events: none; -webkit-user-drag: none; }
+.turntable .tt-stage img { opacity: 0; pointer-events: none; -webkit-user-drag: none; will-change: opacity; }
 .turntable .tt-stage img.on { opacity: 1; }
 .tt-hint {
   position: absolute; top: 12px; left: 50%; transform: translateX(-50%); margin: 0; padding: 6px 14px; border-radius: 999px;
   background: rgba(11,35,41,.6); color: #f5f2eb; font-size: .85rem; white-space: nowrap; pointer-events: none; transition: opacity .4s;
 }
 .turntable.used .tt-hint { opacity: 0; }
-.tt-dots { position: absolute; bottom: 12px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; pointer-events: none; }
-.tt-dots span { width: 7px; height: 7px; border-radius: 50%; background: rgba(245,242,235,.35); }
-.tt-dots span.on { background: #7fd6c2; }
 
 /* Language and currency menus (top right, stacked, same design) */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

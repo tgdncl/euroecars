@@ -51,7 +51,8 @@
       "author": "Matti Blume",
       "license": "CC BY-SA 4.0",
       "order": 5,
-      "flip": true
+      "flip": true,
+      "straight": true
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Pininfarina_Battista%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS9968%29.jpg/1920px-Pininfarina_Battista%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS9968%29.jpg",
@@ -132,7 +133,8 @@
       "author": "Calreyn88",
       "license": "CC BY-SA 4.0",
       "order": 3,
-      "flip": true
+      "flip": true,
+      "straight": true
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/2024_Hispano-Suiza_Carmen_Sagrera_%2865937%29.jpg/1920px-2024_Hispano-Suiza_Carmen_Sagrera_%2865937%29.jpg",
@@ -155,7 +157,8 @@
       "page": "https://commons.wikimedia.org/wiki/File:RKR_7356_(52031859179).jpg",
       "author": "Robert Rouse",
       "license": "CC BY 2.0",
-      "order": 1
+      "order": 1,
+      "straight": true
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/RKR_7357_%2852030567962%29.jpg/1920px-RKR_7357_%2852030567962%29.jpg",
@@ -177,7 +180,8 @@
       "page": "https://commons.wikimedia.org/wiki/File:RKR_7361_(52031609466).jpg",
       "author": "Robert Rouse",
       "license": "CC BY 2.0",
-      "order": 4
+      "order": 4,
+      "straight": true
     }
   ],
   "rolls-royce-spectre": [
@@ -186,7 +190,8 @@
       "page": "https://commons.wikimedia.org/wiki/File:Rolls-Royce_Spectre_Anthracite_(14).jpg",
       "author": "Damian B Oh",
       "license": "CC BY-SA 4.0",
-      "order": 1
+      "order": 1,
+      "straight": true
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Rolls-Royce_Spectre_Anthracite_%289%29.jpg/1920px-Rolls-Royce_Spectre_Anthracite_%289%29.jpg",
@@ -215,7 +220,8 @@
       "page": "https://commons.wikimedia.org/wiki/File:Rolls-Royce_Spectre_Anthracite_(19).jpg",
       "author": "Damian B Oh",
       "license": "CC BY-SA 4.0",
-      "order": 5
+      "order": 5,
+      "straight": true
     }
   ],
   "cadillac-celestiq": [
@@ -242,7 +248,8 @@
       "page": "https://commons.wikimedia.org/wiki/File:Porsche_9J1.2_Taycan_Turbo_GT_Purple_Sky_Metallic_(2).jpg",
       "author": "Damian B Oh",
       "license": "CC BY-SA 4.0",
-      "order": 1
+      "order": 1,
+      "straight": true
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Porsche_9J1.2_Taycan_Turbo_GT_Purple_Sky_Metallic_%281%29.jpg/1920px-Porsche_9J1.2_Taycan_Turbo_GT_Purple_Sky_Metallic_%281%29.jpg",
@@ -295,7 +302,8 @@
       "page": "https://commons.wikimedia.org/wiki/File:Lucid,_Lucid_Air_Sapphire,_GIMS_2024,_Le_Grand-Saconnex_(GIMS0069-4).jpg",
       "author": "Matti Blume",
       "license": "CC BY-SA 4.0",
-      "order": 3
+      "order": 3,
+      "straight": true
     }
   ],
   "yangwang-u9": [
@@ -304,7 +312,8 @@
       "page": "https://commons.wikimedia.org/wiki/File:2024_Yangwang_U9_front_view_02.png",
       "author": "iMoD Official",
       "license": "CC BY 3.0",
-      "order": 1
+      "order": 1,
+      "straight": true
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/2024_Yangwang_U9_front_view_01.png/1920px-2024_Yangwang_U9_front_view_01.png",
