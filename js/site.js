@@ -11,9 +11,10 @@
       var key = sort.value;
       var list = cards.slice();
       if (key) {
-        var asc = key === "price" || key === "accel";
+        var asc = key === "cheap" || key === "accel";
+        var field = key === "cheap" ? "price" : key;
         list.sort(function (a, b) {
-          var x = parseFloat(a.dataset[key]), y = parseFloat(b.dataset[key]);
+          var x = parseFloat(a.dataset[field]), y = parseFloat(b.dataset[field]);
           return asc ? x - y : y - x;
         });
       }

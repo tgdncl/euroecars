@@ -26,7 +26,27 @@ def hp(kw):
 
 
 def eur(n):
-    return "€" + f"{n:,}".replace(",", " ")
+    if n >= 1000000:
+        m = n / 1000000
+        return f"€{m:.1f}".rstrip("0").rstrip(".") + " million"
+    return "€" + f"{n:,}"
+
+
+def num(v, unit):
+    return f"{v:g} {unit}" if v is not None else "n/a"
+
+
+def accel(c):
+    return c.get("accel_text") or f'{c["accel"]:g}'
+
+
+LICENSES = {
+    "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+    "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
+    "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
+}
 
 
 def page(title, desc, body, depth=0, active=""):
@@ -67,8 +87,8 @@ def page(title, desc, body, depth=0, active=""):
 <footer class="site-footer">
   <div class="wrap">
     <img class="footer-logo" src="{up}images/logo-white.svg" alt="{SITE}" width="722" height="200">
-    <p>A friendly guide to famous electric cars in Europe.</p>
-    <p class="small">Specs are for the version named on each page and come from manufacturer figures (WLTP range). Prices are rough starting prices when new and change often. Always check with a dealer before buying. Photos from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, credited on each page and on the <a href="{up}about.html#credits">About</a> page. Last updated {UPDATED}.</p>
+    <p>A friendly guide to the world's most exotic electric cars.</p>
+    <p class="small">Specs are the makers' published or claimed figures for the version named on each page. Prices are rough prices when new, converted to euros where needed, and many of these cars were made in tiny numbers or sold by invitation only. Photos from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, credited on each page and on the <a href="{up}about.html#credits">About</a> page. Last updated {UPDATED}.</p>
   </div>
 </footer>
 <script src="{up}js/site.js"></script>
@@ -79,8 +99,7 @@ def page(title, desc, body, depth=0, active=""):
 
 def credit(c):
     lic = c["img_license"]
-    lic_url = {"CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
-               "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/"}[lic]
+    lic_url = LICENSES[lic]
     return (f'Photo: <a href="{e(c["img_page"])}">{e(c["make"])} {e(c["model"])}</a> by {e(c["img_author"])}, '
             f'<a href="{lic_url}">{lic}</a>, via Wikimedia Commons')
 
@@ -88,36 +107,36 @@ def credit(c):
 def card(c):
     name = f'{c["make"]} {c["model"]}'
     return f"""<a class="car-card" href="cars/{c['slug']}.html" data-name="{e(name.lower())} {e(c['type'].lower())} {e(c['country'].lower())}"
-   data-range="{c['range_km']}" data-price="{c['price_eur']}" data-accel="{c['accel']}" data-power="{c['power_kw']}">
-  <div class="car-img"><img src="{e(c['img'])}" alt="{e(name)}" loading="lazy"></div>
+   data-price="{c['price_eur']}" data-accel="{c['accel']}" data-power="{c['power_kw']}" data-top="{c['top_kmh'] or 0}">
+  <div class="car-img"><img src="{e(c['img'].replace('/1920px-', '/960px-'))}" alt="{e(name)}" loading="lazy"></div>
   <div class="car-body">
     <p class="car-make">{e(c['make'])} · {e(c['country'])}</p>
     <h3>{e(c['model'])}</h3>
     <p class="car-tag">{e(c['tagline'])}</p>
     <ul class="mini-specs">
-      <li><span>{c['range_km']} km</span>range</li>
-      <li><span>{c['accel']} s</span>0–100</li>
-      <li><span>{hp(c['power_kw'])} hp</span>power</li>
+      <li><span>{hp(c['power_kw']):,} hp</span>power</li>
+      <li><span>{e(accel(c))} s</span>0–100</li>
+      <li><span>{num(c['top_kmh'], 'km/h')}</span>top speed</li>
     </ul>
-    <p class="car-price">from about {eur(c['price_eur'])}</p>
+    <p class="car-price">about {eur(c['price_eur'])}</p>
   </div>
 </a>"""
 
 
 def build_index():
     cards = "\n".join(card(c) for c in CARS)
-    longest = max(CARS, key=lambda c: c["range_km"])
+    priciest = max(CARS, key=lambda c: c["price_eur"])
     fastest = min(CARS, key=lambda c: c["accel"])
-    cheapest = min(CARS, key=lambda c: c["price_eur"])
+    strongest = max(CARS, key=lambda c: c["power_kw"])
     body = f"""<section class="hero">
   <div class="wrap">
-    <p class="eyebrow">The electric car knowledge base</p>
-    <h1>Famous electric cars of Europe, <span>explained simply.</span></h1>
-    <p class="lead">Range, battery, power, charging speed and price for {len(CARS)} of the most popular and iconic EVs on European roads, side by side.</p>
+    <p class="eyebrow">The electric hypercar knowledge base</p>
+    <h1>The world's most exotic electric cars, <span>explained simply.</span></h1>
+    <p class="lead">{len(CARS)} of the rarest, fastest and most expensive electric cars ever made, from €200,000 grand tourers to €2.5 million hypercars. Real photos, key specs and the story behind each one.</p>
     <div class="hero-facts">
-      <a href="cars/{longest['slug']}.html"><span>{longest['range_km']} km</span>Longest range · {e(longest['make'])} {e(longest['model'])}</a>
-      <a href="cars/{fastest['slug']}.html"><span>{fastest['accel']} s</span>Quickest 0–100 · {e(fastest['make'])} {e(fastest['model'])}</a>
-      <a href="cars/{cheapest['slug']}.html"><span>{eur(cheapest['price_eur'])}</span>Lowest price · {e(cheapest['make'])} {e(cheapest['model'])}</a>
+      <a href="cars/{priciest['slug']}.html"><span>{eur(priciest['price_eur'])}</span>Most expensive · {e(priciest['make'])} {e(priciest['model'])}</a>
+      <a href="cars/{fastest['slug']}.html"><span>{e(accel(fastest))} s</span>Quickest 0–100 · {e(fastest['make'])} {e(fastest['model'])}</a>
+      <a href="cars/{strongest['slug']}.html"><span>{hp(strongest['power_kw']):,} hp</span>Most powerful · {e(strongest['make'])} {e(strongest['model'])}</a>
     </div>
   </div>
 </section>
@@ -126,11 +145,11 @@ def build_index():
     <input id="search" type="search" placeholder="Search a car, brand or country…" aria-label="Search cars">
     <label>Sort by
       <select id="sort">
-        <option value="">Our pick</option>
-        <option value="range">Longest range</option>
-        <option value="price">Lowest price</option>
-        <option value="accel">Fastest 0–100</option>
-        <option value="power">Most power</option>
+        <option value="">Most expensive</option>
+        <option value="accel">Quickest 0–100</option>
+        <option value="power">Most powerful</option>
+        <option value="top">Highest top speed</option>
+        <option value="cheap">Lowest price</option>
       </select>
     </label>
   </div>
@@ -139,8 +158,8 @@ def build_index():
   </div>
   <p id="no-results" class="muted" hidden>No cars match that search.</p>
 </section>"""
-    return page(f"{SITE} · Famous electric cars of Europe",
-                "A simple knowledge base of famous electric cars in Europe with specs, photos and comparisons.",
+    return page(f"{SITE} · The world's most exotic electric cars",
+                "A simple knowledge base of the world's most exotic and expensive electric cars, with real photos, specs and stories.",
                 body, 0, "home")
 
 
@@ -156,29 +175,38 @@ def charge_value(c):
 
 def charge_hint(c):
     m = re.search(r"\((.+)\)", c["charge_time"])
-    return f"Roughly, to charge from {m.group(1)} at a fast charger" if m else ""
+    if not m:
+        return ""
+    if m.group(1) == "full":
+        return "Roughly, for a full charge at a fast charger"
+    return f"Roughly, to charge from {m.group(1)} at a fast charger"
 
 
 def build_car(i, c):
     name = f'{c["make"]} {c["model"]}'
     prev_c = CARS[i - 1]
     next_c = CARS[(i + 1) % len(CARS)]
+    def v(x, unit):
+        return f'{x:g} <span>{unit}</span>' if x is not None else '<span>not published</span>'
+    rn = c["range_note"]
+    rhint = {"WLTP": "European WLTP test", "EPA": "US EPA test", "CLTC": "Chinese CLTC test (usually optimistic)",
+             "claimed": "Maker's claim"}[rn] + "; real-life range is usually lower"
     specs = "".join([
-        spec("Range (WLTP)", f'{c["range_km"]} <span>km</span>', "Official test figure; real-life range is usually a bit lower"),
-        spec("Battery", f'{c["battery_kwh"]} <span>kWh</span>', "Usable capacity; like the size of the fuel tank"),
-        spec("Power", f'{hp(c["power_kw"])} <span>hp</span>', f'{c["power_kw"]} kW'),
-        spec("0–100 km/h", f'{c["accel"]} <span>s</span>', "How quickly it accelerates"),
-        spec("Top speed", f'{c["top_kmh"]} <span>km/h</span>'),
-        spec("Fast charging", f'{c["dc_kw"]} <span>kW</span>', "Peak speed at a public DC fast charger"),
-        spec("Fast charge time", charge_value(c), charge_hint(c)),
-        spec("Price from", f'{eur(c["price_eur"])}', "Rough starting price when new"),
-    ])
+        spec("Price when new", eur(c["price_eur"]), c["price_note"].capitalize()),
+        spec("Power", f'{hp(c["power_kw"]):,} <span>hp</span>', f'{c["power_kw"]:,} kW'),
+        spec("0–100 km/h", f'{e(accel(c))} <span>s</span>', "How quickly it accelerates"),
+        spec("Top speed", v(c["top_kmh"], "km/h")),
+        spec("Range", v(c["range_km"], "km"), rhint),
+        spec("Battery", v(c["battery_kwh"], "kWh"), "Like the size of the fuel tank"),
+        spec("Fast charging", v(c["dc_kw"], "kW"), "Peak charging speed" if c["dc_kw"] else ""),
+        spec("How many made", e(c["units"])),
+    ] + ([spec("Fast charge time", charge_value(c), charge_hint(c))] if c["charge_time"] else []))
     about = "".join(f"<p>{e(p)}</p>" for p in c["about"])
     body = f"""<article class="wrap car-page">
   <p class="crumbs"><a href="../index.html">All cars</a> › {e(name)}</p>
   <div class="car-hero">
     <figure>
-      <img src="{e(c['img'])}" alt="{e(name)}">
+      <a href="{e(c['img_page'])}" title="See the original full-size photo"><img src="{e(c['img'])}" alt="{e(name)}"></a>
       <figcaption>{credit(c)}</figcaption>
     </figure>
     <div class="car-intro">
@@ -203,31 +231,37 @@ def build_car(i, c):
     <a href="{next_c['slug']}.html">{e(next_c['make'])} {e(next_c['model'])} ›</a>
   </nav>
 </article>"""
-    return page(f"{name} · specs, range & price · {SITE}",
-                f"{name}: range, battery, power, 0-100, charging and price, explained simply.",
+    return page(f"{name} · price, specs & story · {SITE}",
+                f"{name}: price, power, 0-100, top speed, range and the story behind it, explained simply.",
                 body, 1)
 
 
 def build_compare():
+    def td(x, text):
+        return f'<td data-v="{x if x is not None else -1}">{text if x is not None else "n/a"}</td>'
     rows = "\n".join(
-        f"""<tr><td><a href="cars/{c['slug']}.html">{e(c['make'])} {e(c['model'])}</a></td>
-<td data-v="{c['range_km']}">{c['range_km']} km</td><td data-v="{c['battery_kwh']}">{c['battery_kwh']} kWh</td>
-<td data-v="{c['power_kw']}">{hp(c['power_kw'])} hp</td><td data-v="{c['accel']}">{c['accel']} s</td>
-<td data-v="{c['dc_kw']}">{c['dc_kw']} kW</td><td data-v="{c['price_eur']}">{eur(c['price_eur'])}</td></tr>"""
+        f"""<tr><td><a href="cars/{c['slug']}.html">{e(c['make'])} {e(c['model'])}</a></td>"""
+        + td(c["price_eur"], eur(c["price_eur"]))
+        + td(c["power_kw"], f"{hp(c['power_kw']):,} hp")
+        + td(c["accel"], f"{e(accel(c))} s")
+        + td(c["top_kmh"], f"{c['top_kmh']} km/h")
+        + td(c["range_km"], f"{c['range_km']} km")
+        + td(c["battery_kwh"], f"{c['battery_kwh'] or 0:g} kWh")
+        + f"<td>{e(c['units'])}</td></tr>"
         for c in CARS)
     body = f"""<section class="wrap">
-  <h1>Compare electric cars</h1>
+  <h1>Compare exotic electric cars</h1>
   <p class="lead">Tap a column heading to sort. Tap a car to see its full page.</p>
   <div class="table-wrap">
   <table class="compare" id="compare">
-    <thead><tr><th>Car</th><th data-sort>Range</th><th data-sort>Battery</th><th data-sort>Power</th><th data-sort data-asc>0–100</th><th data-sort>Fast charging</th><th data-sort data-asc>Price from</th></tr></thead>
+    <thead><tr><th>Car</th><th data-sort>Price</th><th data-sort>Power</th><th data-sort data-asc>0–100</th><th data-sort>Top speed</th><th data-sort>Range</th><th data-sort>Battery</th><th>How many made</th></tr></thead>
     <tbody>
 {rows}
     </tbody>
   </table>
   </div>
 </section>"""
-    return page(f"Compare electric cars · {SITE}", "Compare range, battery, power, charging and price of famous European EVs.",
+    return page(f"Compare exotic electric cars · {SITE}", "Compare price, power, 0-100, top speed and range of the world's most exotic electric cars.",
                 body, 0, "compare")
 
 
@@ -236,13 +270,14 @@ def build_guide():
   <h1>EV guide: what the numbers mean</h1>
   <p class="lead">New to electric cars? Here is every spec on this site in plain words.</p>
   <div class="guide-grid">
-    <section><h2>Range (km)</h2><p>How far the car can go on a full battery. We show the official <strong>WLTP</strong> figure, the standard test used in Europe. In real life, expect about 10–20% less, and a bit less again on cold winter days or fast motorways.</p></section>
+    <section><h2>Range (km)</h2><p>How far the car can go on a full battery. Each page says which test the number comes from: <strong>WLTP</strong> (Europe), <strong>EPA</strong> (USA, usually the most realistic), <strong>CLTC</strong> (China, usually optimistic) or the maker's own claim. Driven hard, a hypercar goes much less far.</p></section>
     <section><h2>Battery (kWh)</h2><p>The size of the "fuel tank". A kilowatt-hour (kWh) is a unit of energy. Bigger battery usually means more range, but also a heavier and more expensive car.</p></section>
     <section><h2>Power (hp / kW)</h2><p>How strong the motor is. We show horsepower (hp) because most people know it, with kilowatts (kW) underneath. 1 kW is about 1.34 hp.</p></section>
     <section><h2>0–100 km/h (seconds)</h2><p>How many seconds the car takes to go from standing still to 100 km/h. Lower is quicker. Electric cars feel fast because all their pulling power is there instantly.</p></section>
     <section><h2>Fast charging (kW)</h2><p>The highest speed the car can charge at a public fast charger (the big ones at motorway stops, called DC chargers). Higher is faster. At home you'll usually charge much slower, overnight, which is cheaper and kinder to the battery.</p></section>
     <section><h2>Fast charge time</h2><p>Roughly how long a fast charge takes, usually from 10% to 80%. Charging slows down near full, so most people stop around 80% on trips.</p></section>
-    <section><h2>Price from</h2><p>A rough starting price for the car when new, for the cheapest version, in euros. Prices vary by country, change often, and government incentives can lower them.</p></section>
+    <section><h2>Price when new</h2><p>A rough price for the car when new, in euros. Where a car was sold in dollars, pounds or yuan we converted it. Many of these cars were sold out before they were built, and resale prices can be much higher.</p></section>
+    <section><h2>How many made</h2><p>Hypercars are often built in tiny, numbered series. Fewer cars usually means a higher price and a car that keeps its value better.</p></section>
     <section><h2>Specs shown for</h2><p>Most cars come in several versions (battery sizes, one or two motors). Each car page says which version the numbers are for.</p></section>
   </div>
 </article>"""
@@ -255,8 +290,8 @@ def build_about():
     body = f"""<article class="wrap prose-page">
   <h1>About {SITE}</h1>
   <div class="prose">
-    <p>{SITE} is a simple, friendly knowledge base of famous electric cars in Europe. Every car gets one page with its key specs, a photo and a short story, written so anyone can understand it.</p>
-    <p>The numbers come from manufacturers' published figures for the version named on each page. Range is the official WLTP figure. Prices are rough starting prices and change often, so please check with a dealer before you buy.</p>
+    <p>{SITE} is a simple, friendly knowledge base of the world's most exotic and expensive electric cars. Every car gets one page with its key specs, a real photo and a short story, written so anyone can understand it.</p>
+    <p>The numbers come from the makers' published or claimed figures for the version named on each page. Prices are rough prices when new, converted to euros where needed. Some of these cars were made in tiny numbers, so details can differ from car to car.</p>
   </div>
   <h2 id="credits">Photo credits</h2>
   <p class="muted">All photos are from Wikimedia Commons and are shared under Creative Commons licences, which allow reuse with credit. Click a link to see the original photo and its licence.</p>

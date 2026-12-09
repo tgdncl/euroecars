@@ -1,7 +1,7 @@
 # euroecars.com
 
-A simple knowledge base of famous electric cars in Europe: one page per car with its key specs
-(range, battery, power, 0–100, top speed, charging, price), a photo and a short story,
+A simple knowledge base of the world's most exotic and expensive electric cars: one page per car with
+its key specs (price, power, 0–100, top speed, range, battery, how many were made), a real photo and a short story,
 plus a sortable comparison table and a plain-language "EV guide".
 
 ## What's in here
