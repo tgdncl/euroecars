@@ -247,3 +247,8 @@ figcaption a { color: var(--muted); }
   .g-chips a { white-space: nowrap; flex: none; }
   .guide-page .guide-grid section { padding: 20px; }
 }
+
+/* EV guide: jump buttons always in one row */
+.g-chips { flex-wrap: nowrap; overflow-x: auto; gap: 5px; padding-bottom: 8px; scrollbar-width: none; }
+.g-chips::-webkit-scrollbar { display: none; }
+.g-chips a { white-space: nowrap; flex: none; font-size: .78rem; padding: 6px 9px; }
