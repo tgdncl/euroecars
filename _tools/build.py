@@ -232,12 +232,17 @@ def cutouts(c):
 
 
 def turntable_credit(c, shots):
+    name = e(c["make"] + " " + c["model"])
+    if len(shots) == 1:
+        p = shots[0][1]
+        return T('Photo: <a href="{page}">{name}</a> by {author}, <a href="{lic_url}">{lic}</a>, via Wikimedia Commons (car cut out from the background)',
+                 page=e(p["page"]), name=name, author=e(p["author"]), lic_url=LICENSES[p["license"]], lic=p["license"])
     parts = []
     for n, (_, p) in enumerate(shots, 1):
         parts.append(f'<a href="{e(p["page"])}">{n}</a> {e(p["author"])} '
                      f'(<a href="{LICENSES[p["license"]]}">{p["license"]}</a>)')
-    return (T("Photos of the {name} from Wikimedia Commons, car cut out from the background:",
-              name=e(c["make"] + " " + c["model"])) + " " + "; ".join(parts))
+    return (T("Photos of the {name} from Wikimedia Commons, car cut out from the background:", name=name)
+            + " " + "; ".join(parts))
 
 
 def card_img(c, name, up):
@@ -350,7 +355,7 @@ def build_car(i, c):
         spec(T("How many made"), e(T(c["units"]))),
     ] + ([spec(T("Fast charge time"), charge_value(c), charge_hint(c))] if c["charge_time"] else []))
     about = "".join(f"<p>{e(T(p))}</p>" for p in c["about"])
-    shots = cutouts(c)
+    shots = cutouts(c)[:1]   # one photo per car: the first view (front three-quarter, hood on the left)
     if len(shots) > 1:
         frames = "".join(
             f'<img src="{up}{rel}" alt="{e(T("{name}, view {n} of {total}", name=name, n=n, total=len(shots)))}"'
@@ -465,7 +470,7 @@ def build_guide():
 
 def build_about():
     credits = "\n".join(
-        f"<li>{turntable_credit(c, cutouts(c)) if cutouts(c) else credit(c)}.</li>" for c in CARS)
+        f"<li>{turntable_credit(c, cutouts(c)[:1]) if cutouts(c) else credit(c)}.</li>" for c in CARS)
     body = f"""<article class="wrap prose-page">
   <h1>{T("About {site}", site=SITE)}</h1>
   <div class="prose">

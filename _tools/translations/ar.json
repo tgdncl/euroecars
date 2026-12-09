@@ -124,6 +124,7 @@
  "Peak charging speed": "أقصى سرعة شحن",
  "Philippine peso": "بيزو فلبيني",
  "Photo credits": "حقوق الصور",
+ "Photo: <a href=\"{page}\">{name}</a> by {author}, <a href=\"{lic_url}\">{lic}</a>, via Wikimedia Commons (car cut out from the background)": "الصورة: <a href=\"{page}\">{name}</a> بواسطة {author}، <a href=\"{lic_url}\">{lic}</a>، من ويكيميديا كومنز (مع فصل السيارة عن الخلفية)",
  "Photos from <a href=\"https://commons.wikimedia.org\">Wikimedia Commons</a>, credited on each page and on the <a href=\"{about}\">About</a> page.": "الصور من <a href=\"https://commons.wikimedia.org\">ويكيميديا كومنز</a>، مع ذكر المصدر في كل صفحة وفي صفحة <a href=\"{about}\">من نحن</a>.",
  "Photos of the {name} from Wikimedia Commons, car cut out from the background:": "صور {name} من ويكيميديا كومنز، مع فصل السيارة عن الخلفية:",
  "Power": "القوة",

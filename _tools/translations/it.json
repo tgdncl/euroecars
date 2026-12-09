@@ -124,6 +124,7 @@
  "Peak charging speed": "Velocità massima di ricarica",
  "Philippine peso": "Peso filippino",
  "Photo credits": "Crediti delle foto",
+ "Photo: <a href=\"{page}\">{name}</a> by {author}, <a href=\"{lic_url}\">{lic}</a>, via Wikimedia Commons (car cut out from the background)": "Foto: <a href=\"{page}\">{name}</a> di {author}, <a href=\"{lic_url}\">{lic}</a>, da Wikimedia Commons (auto ritagliata dallo sfondo)",
  "Photos from <a href=\"https://commons.wikimedia.org\">Wikimedia Commons</a>, credited on each page and on the <a href=\"{about}\">About</a> page.": "Foto da <a href=\"https://commons.wikimedia.org\">Wikimedia Commons</a>, citate in ogni pagina e nella pagina <a href=\"{about}\">Chi siamo</a>.",
  "Photos of the {name} from Wikimedia Commons, car cut out from the background:": "Foto della {name} da Wikimedia Commons, con l'auto ritagliata dallo sfondo:",
  "Power": "Potenza",

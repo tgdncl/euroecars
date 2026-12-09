@@ -124,6 +124,7 @@
  "Peak charging speed": "Pinakamabilis na charging speed",
  "Philippine peso": "Piso ng Pilipinas",
  "Photo credits": "Credits ng mga litrato",
+ "Photo: <a href=\"{page}\">{name}</a> by {author}, <a href=\"{lic_url}\">{lic}</a>, via Wikimedia Commons (car cut out from the background)": "Litrato: <a href=\"{page}\">{name}</a> ni {author}, <a href=\"{lic_url}\">{lic}</a>, mula sa Wikimedia Commons (tinanggal ang background ng kotse)",
  "Photos from <a href=\"https://commons.wikimedia.org\">Wikimedia Commons</a>, credited on each page and on the <a href=\"{about}\">About</a> page.": "Mga litrato mula sa <a href=\"https://commons.wikimedia.org\">Wikimedia Commons</a>, may credit sa bawat page at sa page na <a href=\"{about}\">Tungkol sa amin</a>.",
  "Photos of the {name} from Wikimedia Commons, car cut out from the background:": "Mga litrato ng {name} mula sa Wikimedia Commons, tinanggal ang background ng kotse:",
  "Power": "Lakas",
