@@ -44,6 +44,7 @@ LICENSES = {
     "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
     "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/",
     "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+    "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
     "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
 }
 
@@ -107,7 +108,7 @@ def card(c):
     name = f'{c["make"]} {c["model"]}'
     return f"""<a class="car-card" href="cars/{c['slug']}.html" data-name="{e(name.lower())} {e(c['type'].lower())} {e(c['country'].lower())}"
    data-price="{c['price_eur']}" data-accel="{c['accel']}" data-power="{c['power_kw']}" data-top="{c['top_kmh'] or 0}">
-  <div class="car-img"><img src="{e(c['img'])}" alt="{e(name)}" loading="lazy"></div>
+  <div class="car-img"><img src="{e(c['img'].replace('/1920px-', '/960px-'))}" alt="{e(name)}" loading="lazy"></div>
   <div class="car-body">
     <p class="car-make">{e(c['make'])} · {e(c['country'])}</p>
     <h3>{e(c['model'])}</h3>
@@ -205,7 +206,7 @@ def build_car(i, c):
   <p class="crumbs"><a href="../index.html">All cars</a> › {e(name)}</p>
   <div class="car-hero">
     <figure>
-      <img src="{e(c['img'])}" alt="{e(name)}">
+      <a href="{e(c['img_page'])}" title="See the original full-size photo"><img src="{e(c['img'])}" alt="{e(name)}"></a>
       <figcaption>{credit(c)}</figcaption>
     </figure>
     <div class="car-intro">

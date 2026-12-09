@@ -7,7 +7,7 @@
 # - Prices are rough prices when new, converted to euros where the car was sold in another currency.
 # - Use None where a figure was never published.
 
-T = "https://thumb.wikimedia.org/wikipedia/commons/thumb/"
+# "img" is the 1920px Wikimedia thumbnail; the home page uses the 960px size of the same photo.
 
 CARS = [
     {
@@ -23,9 +23,9 @@ CARS = [
             "Four electric motors deliver almost 2,000 horsepower. Aspark claims 0 to 100 km/h in 1.72 seconds, which would put it among the fastest-accelerating cars ever made.",
             "Only 50 were planned, each hand-built in Italy, which makes the Owl one of the rarest and most expensive electric cars in the world.",
         ],
-        "img": T + "c/ca/2020_Aspark_Owl.jpg/1280px-2020_Aspark_Owl.jpg",
-        "img_page": "https://commons.wikimedia.org/wiki/File:2020_Aspark_Owl.jpg",
-        "img_author": "Dylan Johnson", "img_license": "CC BY-SA 4.0",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Aspark_Owl%2C_IAA_2017%2C_Frankfurt_%281Y7A3342%29.jpg/1920px-Aspark_Owl%2C_IAA_2017%2C_Frankfurt_%281Y7A3342%29.jpg",
+        "img_page": "https://commons.wikimedia.org/wiki/File:Aspark_Owl,_IAA_2017,_Frankfurt_(1Y7A3342).jpg",
+        "img_author": "Matti Blume", "img_license": "CC BY-SA 4.0",
     },
     {
         "slug": "pininfarina-battista", "make": "Automobili Pininfarina", "model": "Battista", "country": "Italy",
@@ -40,9 +40,9 @@ CARS = [
             "Under the hand-finished body sits the same kind of electric drivetrain as the Rimac Nevera, with a motor at each wheel and about 1,900 horsepower in total.",
             "Only 150 are being made, each finished by hand in Cambiano near Turin, and buyers can personalise almost every colour and material.",
         ],
-        "img": T + "a/a7/Pininfarina_Battista_Auto_Zuerich_2024_DSC_6566.jpg/1280px-Pininfarina_Battista_Auto_Zuerich_2024_DSC_6566.jpg",
-        "img_page": "https://commons.wikimedia.org/wiki/File:Pininfarina_Battista_Auto_Zuerich_2024_DSC_6566.jpg",
-        "img_author": "Alexander-93", "img_license": "CC BY-SA 4.0",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Pininfarina_Battista_Anniversario.jpg/1920px-Pininfarina_Battista_Anniversario.jpg",
+        "img_page": "https://commons.wikimedia.org/wiki/File:Pininfarina_Battista_Anniversario.jpg",
+        "img_author": "MrWalkr", "img_license": "CC BY-SA 4.0",
     },
     {
         "slug": "lotus-evija", "make": "Lotus", "model": "Evija", "country": "United Kingdom",
@@ -57,9 +57,9 @@ CARS = [
             "Air flows straight through the body via two big tunnels behind the doors, which helps push the car onto the road at high speed. The tunnels are framed by thin red rear lights.",
             "Lotus designed it to charge at up to 800 kW, far faster than any public charger that existed when it was revealed.",
         ],
-        "img": T + "e/e3/2020_Lotus_Evija.jpg/1280px-2020_Lotus_Evija.jpg",
-        "img_page": "https://commons.wikimedia.org/wiki/File:2020_Lotus_Evija.jpg",
-        "img_author": "Liam Walker", "img_license": "CC BY-SA 4.0",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/2023_Lotus_Evija_2.jpg/1920px-2023_Lotus_Evija_2.jpg",
+        "img_page": "https://commons.wikimedia.org/wiki/File:2023_Lotus_Evija_2.jpg",
+        "img_author": "Calreyn88", "img_license": "CC BY-SA 4.0",
     },
     {
         "slug": "rimac-nevera", "make": "Rimac", "model": "Nevera", "country": "Croatia",
@@ -74,9 +74,9 @@ CARS = [
             "The Nevera has four motors, one at each wheel, and a computer that adjusts each wheel's power many times per second. In 2023 it set 23 speed records in a single day.",
             "It reached 412 km/h, making it one of the fastest production cars of any kind. The name comes from a sudden, powerful storm on the Croatian coast.",
         ],
-        "img": T + "2/22/Rimac_Nevera.jpg/1280px-Rimac_Nevera.jpg",
-        "img_page": "https://commons.wikimedia.org/wiki/File:Rimac_Nevera.jpg",
-        "img_author": "MrWalkr", "img_license": "CC BY-SA 4.0",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Rimac_-_Nevera_01.jpg/1920px-Rimac_-_Nevera_01.jpg",
+        "img_page": "https://commons.wikimedia.org/wiki/File:Rimac_-_Nevera_01.jpg",
+        "img_author": "Miroslav.vajdic", "img_license": "CC BY-SA 4.0",
     },
     {
         "slug": "hispano-suiza-carmen", "make": "Hispano Suiza", "model": "Carmen", "country": "Spain",
@@ -91,8 +91,8 @@ CARS = [
             "The Carmen is named after a granddaughter of the company's founder. Its shape is inspired by the 1938 Hispano-Suiza Dubonnet Xenia, with covered rear wheels and a long, flowing tail.",
             "Only 19 are being made, each built to order in Barcelona with a carbon fibre body and more than 1,000 horsepower.",
         ],
-        "img": T + "8/8c/2022_Hispano-Suiza_Carmen_%2862316%29.jpg/1280px-2022_Hispano-Suiza_Carmen_%2862316%29.jpg",
-        "img_page": "https://commons.wikimedia.org/wiki/File:2022_Hispano-Suiza_Carmen_(62316).jpg",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/2024_Hispano-Suiza_Carmen_Sagrera.jpg/1920px-2024_Hispano-Suiza_Carmen_Sagrera.jpg",
+        "img_page": "https://commons.wikimedia.org/wiki/File:2024_Hispano-Suiza_Carmen_Sagrera.jpg",
         "img_author": "Calreyn88", "img_license": "CC BY-SA 4.0",
     },
     {
@@ -108,7 +108,7 @@ CARS = [
             "In 2017 it set a lap record for electric cars at Germany's famous Nürburgring Nordschleife, and it also completed a fast lap in Texas with nobody behind the wheel.",
             "Its batteries can be swapped out in about eight minutes, an idea NIO later used in its battery-swap stations for everyday cars.",
         ],
-        "img": T + "5/52/Nio_EP9.jpg/1280px-Nio_EP9.jpg",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Nio_EP9.jpg/1920px-Nio_EP9.jpg",
         "img_page": "https://commons.wikimedia.org/wiki/File:Nio_EP9.jpg",
         "img_author": "Jengtingchen", "img_license": "CC BY-SA 4.0",
     },
@@ -125,7 +125,7 @@ CARS = [
             "It is a large two-door coupé with doors hinged at the back, tiny lights like stars in the door panels, and the famous Spirit of Ecstasy mascot, reshaped to slip through the air.",
             "Like every Rolls-Royce, almost every detail can be chosen by the owner, so no two cars are exactly the same.",
         ],
-        "img": T + "8/87/2023_Rolls-Royce_Spectre.jpg/1280px-2023_Rolls-Royce_Spectre.jpg",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/2023_Rolls-Royce_Spectre.jpg/1920px-2023_Rolls-Royce_Spectre.jpg",
         "img_page": "https://commons.wikimedia.org/wiki/File:2023_Rolls-Royce_Spectre.jpg",
         "img_author": "User3204", "img_license": "CC BY-SA 4.0",
     },
@@ -142,9 +142,9 @@ CARS = [
             "Buyers work with Cadillac's designers to choose colours, materials and details, and many parts are 3D-printed so they can be made specially for each car.",
             "Inside, a screen stretches across the whole dashboard, and the glass roof can switch between clear and dark in separate zones for each passenger.",
         ],
-        "img": T + "8/8e/Cadillac_Celestiq_20231120_%28cropped%29.jpg/1280px-Cadillac_Celestiq_20231120_%28cropped%29.jpg",
-        "img_page": "https://commons.wikimedia.org/wiki/File:Cadillac_Celestiq_20231120_(cropped).jpg",
-        "img_author": "Nissangeniss", "img_license": "CC BY-SA 4.0",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Cadilac_Celestiq_%2854324895617%29.jpg/1920px-Cadilac_Celestiq_%2854324895617%29.jpg",
+        "img_page": "https://commons.wikimedia.org/wiki/File:Cadilac_Celestiq_(54324895617).jpg",
+        "img_author": "John Bauld from Toronto, Canada", "img_license": "CC BY 2.0",
     },
     {
         "slug": "porsche-taycan-turbo-gt", "make": "Porsche", "model": "Taycan Turbo GT", "country": "Germany",
@@ -159,7 +159,7 @@ CARS = [
             "In 2024 it lapped the Nürburgring Nordschleife faster than any other electric production car at the time. An optional \"Weissach\" pack removes the rear seats to save weight.",
             "Despite all that speed, it is still a four-door car you can drive every day, with fast charging that adds hundreds of kilometres in a coffee break.",
         ],
-        "img": T + "b/bc/Porsche_Taycan_Turbo_GT_MYLE_Festival_2025_DSC_9442.jpg/1280px-Porsche_Taycan_Turbo_GT_MYLE_Festival_2025_DSC_9442.jpg",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Porsche_Taycan_Turbo_GT_MYLE_Festival_2025_DSC_9442.jpg/1920px-Porsche_Taycan_Turbo_GT_MYLE_Festival_2025_DSC_9442.jpg",
         "img_page": "https://commons.wikimedia.org/wiki/File:Porsche_Taycan_Turbo_GT_MYLE_Festival_2025_DSC_9442.jpg",
         "img_author": "Alexander Migl", "img_license": "CC BY-SA 4.0",
     },
@@ -176,9 +176,9 @@ CARS = [
             "The Sapphire version adds a third motor and more than 1,200 horsepower. It reaches 60 mph (97 km/h) in under two seconds while still seating five people in comfort.",
             "It has special brakes and suspension so that it can handle that power on a race track, not just in a straight line.",
         ],
-        "img": T + "1/16/Lucid_Air_Sapphire_GIMS_2024_1X7A2362.jpg/1280px-Lucid_Air_Sapphire_GIMS_2024_1X7A2362.jpg",
-        "img_page": "https://commons.wikimedia.org/wiki/File:Lucid_Air_Sapphire_GIMS_2024_1X7A2362.jpg",
-        "img_author": "Alexander-93", "img_license": "CC BY-SA 4.0",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Lucid_Air_Sapphire%2C_GIMS_2024%2C_Le_Grand-Saconnex_%28GIMS0024-4%29.jpg/1920px-Lucid_Air_Sapphire%2C_GIMS_2024%2C_Le_Grand-Saconnex_%28GIMS0024-4%29.jpg",
+        "img_page": "https://commons.wikimedia.org/wiki/File:Lucid_Air_Sapphire,_GIMS_2024,_Le_Grand-Saconnex_(GIMS0024-4).jpg",
+        "img_author": "Matti Blume", "img_license": "CC BY-SA 4.0",
     },
     {
         "slug": "yangwang-u9", "make": "Yangwang", "model": "U9", "country": "China",
@@ -193,9 +193,9 @@ CARS = [
             "Its clever active suspension can make the car bounce, hop over potholes and keep driving safely after a tyre blowout. Videos of it \"dancing\" went viral around the world.",
             "A special U9 test car later set a world speed record for electric cars of more than 470 km/h.",
         ],
-        "img": T + "2/26/Yangwang_U9_005.jpg/1280px-Yangwang_U9_005.jpg",
-        "img_page": "https://commons.wikimedia.org/wiki/File:Yangwang_U9_005.jpg",
-        "img_author": "Zoerides", "img_license": "CC0",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Yangwang_U9_003.jpg/1920px-Yangwang_U9_003.jpg",
+        "img_page": "https://commons.wikimedia.org/wiki/File:Yangwang_U9_003.jpg",
+        "img_author": "JustAnotherCarDesigner", "img_license": "CC0",
     },
     {
         "slug": "maserati-granturismo-folgore", "make": "Maserati", "model": "GranTurismo Folgore", "country": "Italy",
@@ -210,8 +210,8 @@ CARS = [
             "It is an elegant four-seat coupé with three motors and 761 horsepower, made to cross a continent quickly and in comfort.",
             "It uses an 800-volt system, the same fast-charging technology found in the Porsche Taycan, so it can add a lot of range in a short stop.",
         ],
-        "img": T + "d/d4/2023_Maserati_GranTurismo_Folgore.jpg/1280px-2023_Maserati_GranTurismo_Folgore.jpg",
-        "img_page": "https://commons.wikimedia.org/wiki/File:2023_Maserati_GranTurismo_Folgore.jpg",
-        "img_author": "MrWalkr", "img_license": "CC BY-SA 4.0",
+        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/2023_Maserati_GranTurismo_Folgore_1.jpg/1920px-2023_Maserati_GranTurismo_Folgore_1.jpg",
+        "img_page": "https://commons.wikimedia.org/wiki/File:2023_Maserati_GranTurismo_Folgore_1.jpg",
+        "img_author": "Calreyn88", "img_license": "CC0",
     },
 ]
