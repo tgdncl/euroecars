@@ -34,13 +34,14 @@ LANGS = [
     ("en", "English", "gb", ""),
     ("fil", "Filipino", "ph", "fil/"),
     ("ar", "العربية", "ae", "ar/"),
+    ("bn", "বাংলা", "bd", "bn/"),
     ("it", "Italiano", "it", "it/"),
 ]
-# Language menu order, A-Z by English name: Arabic, English, Filipino, Italian
-MENU_ORDER = {"ar": 0, "en": 1, "fil": 2, "it": 3}
+# Language menu order, A-Z by English name: Arabic, Bangla, English, Filipino, Italian
+MENU_ORDER = {"ar": 0, "bn": 1, "en": 2, "fil": 3, "it": 4}
 # Exchange rates from 1 euro (mid-market, 9 December 2026). Change them here.
 RATES = {"EUR": 1, "USD": 1.0872, "AED": 3.9927, "PHP": 69.72}
-LOCALES = {"en": "en-GB", "fil": "fil-PH", "ar": "ar-AE-u-nu-latn", "it": "it-IT"}
+LOCALES = {"en": "en-GB", "fil": "fil-PH", "ar": "ar-AE-u-nu-latn", "bn": "bn-BD-u-nu-latn", "it": "it-IT"}
 CURRENCIES = [("PHP", "₱", "Philippine peso"), ("AED", "د.إ", "UAE dirham"), ("EUR", "€", "Euro"), ("USD", "$", "US dollar")]
 
 TR = {}
