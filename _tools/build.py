@@ -233,6 +233,10 @@ def cutouts(c):
 
 def main_shot(c):
     """The one photo shown for a car: the first angled view (not straight-on), hood on the left."""
+    mj = os.path.join(ROOT, "images/cars", c["slug"], "main.json")
+    if os.path.exists(mj):   # a hand-picked sharp, whole-car photo, hood on the left
+        meta = json.load(open(mj))
+        return [(f"images/cars/{c['slug']}/main.jpg", meta)]
     shots = cutouts(c)
     angled = [x for x in shots if not x[1].get("straight")]
     return (angled or shots)[:1]
@@ -266,7 +270,9 @@ def photo_of(c):
     shots = main_shot(c)
     if not shots:
         return None
-    rel = shots[0][0].replace(".webp", "-photo.jpg")
+    rel = shots[0][0]
+    if rel.endswith(".webp"):
+        rel = rel.replace(".webp", "-photo.jpg")
     return rel if os.path.exists(os.path.join(ROOT, rel)) else None
 
 
@@ -498,7 +504,7 @@ def build_guide():
 
 def build_about():
     credits = "\n".join(
-        f"<li>{turntable_credit(c, main_shot(c)) if cutouts(c) else credit(c)}.</li>" for c in CARS)
+        f"<li>{turntable_credit(c, main_shot(c)) if main_shot(c) else credit(c)}.</li>" for c in CARS)
     body = f"""<article class="wrap prose-page">
   <h1>{T("About {site}", site=SITE)}</h1>
   <div class="prose">
