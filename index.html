@@ -27,10 +27,11 @@
     <a class="brand" href="index.html"><img src="images/logo.svg" alt="euroecars" width="722" height="200"></a>
     <nav class="main-nav"><a href="index.html" aria-current="page">All cars</a><a href="compare.html">Compare</a><a href="guide.html">EV guide</a><a href="about.html">About</a></nav>
     <div class="prefs">
-      <label class="currency"><span class="sr-only">Currency</span>
-        <select id="currency" aria-label="Currency"><option value="PHP">₱ PHP</option><option value="AED">AED د.إ</option><option value="EUR" selected>€ EUR</option><option value="USD">$ USD</option></select>
-      </label>
-      <details class="lang">
+      <details class="dd cur">
+        <summary aria-label="Currency"><span class="dd-icon" id="cur-sym">€</span><span id="cur-code">EUR</span></summary>
+        <ul><li><button type="button" data-cur="PHP"><span class="dd-icon">₱</span><span>PHP<small>Philippine peso</small></span></button></li><li><button type="button" data-cur="AED"><span class="dd-icon">د.إ</span><span>AED<small>UAE dirham</small></span></button></li><li><button type="button" data-cur="EUR" aria-current="true"><span class="dd-icon">€</span><span>EUR<small>Euro</small></span></button></li><li><button type="button" data-cur="USD"><span class="dd-icon">$</span><span>USD<small>US dollar</small></span></button></li></ul>
+      </details>
+      <details class="dd lang">
         <summary aria-label="Language"><img class="flag" src="images/flags/gb.svg" alt="" width="24" height="16"><span>English</span></summary>
         <ul><li><a href="index.html" hreflang="en" lang="en" aria-current="true"><img class="flag" src="images/flags/gb.svg" alt="" width="24" height="16"><span>English</span></a></li><li><a href="fil/index.html" hreflang="fil" lang="fil"><img class="flag" src="images/flags/ph.svg" alt="" width="24" height="16"><span>Filipino</span></a></li><li><a href="ar/index.html" hreflang="ar" lang="ar"><img class="flag" src="images/flags/ae.svg" alt="" width="24" height="16"><span>العربية</span></a></li><li><a href="it/index.html" hreflang="it" lang="it"><img class="flag" src="images/flags/it.svg" alt="" width="24" height="16"><span>Italiano</span></a></li></ul>
       </details>
@@ -79,7 +80,7 @@
     <p class="car-price">about <span class="money" data-eur="2500000">€2.5 million</span></p>
   </div>
 </a>
-<a class="car-card" href="cars/pininfarina-battista.html" data-name="automobili pininfarina battista hypercar italy"
+<a class="car-card" href="cars/pininfarina-battista.html" data-name="automobili pininfarina battista italy hypercar"
    data-price="2200000" data-accel="1.89" data-power="1417" data-top="358">
   <div class="car-img"><span class="studio"><img src="images/cars/pininfarina-battista/1.webp" alt="Automobili Pininfarina Battista" loading="lazy"></span></div>
   <div class="car-body">
@@ -94,7 +95,7 @@
     <p class="car-price">about <span class="money" data-eur="2200000">€2.2 million</span></p>
   </div>
 </a>
-<a class="car-card" href="cars/lotus-evija.html" data-name="lotus evija hypercar united kingdom"
+<a class="car-card" href="cars/lotus-evija.html" data-name="lotus evija united kingdom hypercar"
    data-price="2100000" data-accel="2.9" data-power="1500" data-top="349">
   <div class="car-img"><span class="studio"><img src="images/cars/lotus-evija/2.webp" alt="Lotus Evija" class="flip" loading="lazy"></span></div>
   <div class="car-body">
@@ -139,7 +140,7 @@
     <p class="car-price">about <span class="money" data-eur="1500000">€1.5 million</span></p>
   </div>
 </a>
-<a class="car-card" href="cars/nio-ep9.html" data-name="nio ep9 track hypercar china"
+<a class="car-card" href="cars/nio-ep9.html" data-name="nio ep9 china track hypercar"
    data-price="1400000" data-accel="2.7" data-power="1000" data-top="313">
   <div class="car-img"><span class="studio"><img src="images/cars/nio-ep9/1.webp" alt="NIO EP9" loading="lazy"></span></div>
   <div class="car-body">
@@ -154,7 +155,7 @@
     <p class="car-price">about <span class="money" data-eur="1400000">€1.4 million</span></p>
   </div>
 </a>
-<a class="car-card" href="cars/rolls-royce-spectre.html" data-name="rolls-royce spectre united kingdom luxury coupé"
+<a class="car-card" href="cars/rolls-royce-spectre.html" data-name="rolls-royce spectre luxury coupé united kingdom"
    data-price="420000" data-accel="4.5" data-power="430" data-top="250">
   <div class="car-img"><span class="studio"><img src="images/cars/rolls-royce-spectre/1.webp" alt="Rolls-Royce Spectre" loading="lazy"></span></div>
   <div class="car-body">
@@ -199,7 +200,7 @@
     <p class="car-price">about <span class="money" data-eur="240000">€240,000</span></p>
   </div>
 </a>
-<a class="car-card" href="cars/lucid-air-sapphire.html" data-name="lucid air sapphire luxury super-saloon united states"
+<a class="car-card" href="cars/lucid-air-sapphire.html" data-name="lucid air sapphire united states luxury super-saloon"
    data-price="230000" data-accel="2.0" data-power="920" data-top="330">
   <div class="car-img"><span class="studio"><img src="images/cars/lucid-air-sapphire/2.webp" alt="Lucid Air Sapphire" class="flip" loading="lazy"></span></div>
   <div class="car-body">
@@ -214,7 +215,7 @@
     <p class="car-price">about <span class="money" data-eur="230000">€230,000</span></p>
   </div>
 </a>
-<a class="car-card" href="cars/yangwang-u9.html" data-name="yangwang u9 supercar china"
+<a class="car-card" href="cars/yangwang-u9.html" data-name="yangwang u9 china supercar"
    data-price="220000" data-accel="2.36" data-power="960" data-top="391">
   <div class="car-img"><span class="studio"><img src="images/cars/yangwang-u9/1.webp" alt="Yangwang U9" loading="lazy"></span></div>
   <div class="car-body">

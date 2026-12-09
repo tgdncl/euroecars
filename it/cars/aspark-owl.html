@@ -27,10 +27,11 @@
     <a class="brand" href="../index.html"><img src="../../images/logo.svg" alt="euroecars" width="722" height="200"></a>
     <nav class="main-nav"><a href="../index.html">Tutte le auto</a><a href="../compare.html">Confronta</a><a href="../guide.html">Guida EV</a><a href="../about.html">Chi siamo</a></nav>
     <div class="prefs">
-      <label class="currency"><span class="sr-only">Valuta</span>
-        <select id="currency" aria-label="Valuta"><option value="PHP">₱ PHP</option><option value="AED">AED د.إ</option><option value="EUR" selected>€ EUR</option><option value="USD">$ USD</option></select>
-      </label>
-      <details class="lang">
+      <details class="dd cur">
+        <summary aria-label="Valuta"><span class="dd-icon" id="cur-sym">€</span><span id="cur-code">EUR</span></summary>
+        <ul><li><button type="button" data-cur="PHP"><span class="dd-icon">₱</span><span>PHP<small>Peso filippino</small></span></button></li><li><button type="button" data-cur="AED"><span class="dd-icon">د.إ</span><span>AED<small>Dirham degli EAU</small></span></button></li><li><button type="button" data-cur="EUR" aria-current="true"><span class="dd-icon">€</span><span>EUR<small>Euro</small></span></button></li><li><button type="button" data-cur="USD"><span class="dd-icon">$</span><span>USD<small>Dollaro USA</small></span></button></li></ul>
+      </details>
+      <details class="dd lang">
         <summary aria-label="Lingua"><img class="flag" src="../../images/flags/it.svg" alt="" width="24" height="16"><span>Italiano</span></summary>
         <ul><li><a href="../../cars/aspark-owl.html" hreflang="en" lang="en"><img class="flag" src="../../images/flags/gb.svg" alt="" width="24" height="16"><span>English</span></a></li><li><a href="../../fil/cars/aspark-owl.html" hreflang="fil" lang="fil"><img class="flag" src="../../images/flags/ph.svg" alt="" width="24" height="16"><span>Filipino</span></a></li><li><a href="../../ar/cars/aspark-owl.html" hreflang="ar" lang="ar"><img class="flag" src="../../images/flags/ae.svg" alt="" width="24" height="16"><span>العربية</span></a></li><li><a href="../../it/cars/aspark-owl.html" hreflang="it" lang="it" aria-current="true"><img class="flag" src="../../images/flags/it.svg" alt="" width="24" height="16"><span>Italiano</span></a></li></ul>
       </details>

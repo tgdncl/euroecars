@@ -27,10 +27,11 @@
     <a class="brand" href="../index.html"><img src="../images/logo.svg" alt="euroecars" width="722" height="200"></a>
     <nav class="main-nav"><a href="../index.html">All cars</a><a href="../compare.html">Compare</a><a href="../guide.html">EV guide</a><a href="../about.html">About</a></nav>
     <div class="prefs">
-      <label class="currency"><span class="sr-only">Currency</span>
-        <select id="currency" aria-label="Currency"><option value="PHP">₱ PHP</option><option value="AED">AED د.إ</option><option value="EUR" selected>€ EUR</option><option value="USD">$ USD</option></select>
-      </label>
-      <details class="lang">
+      <details class="dd cur">
+        <summary aria-label="Currency"><span class="dd-icon" id="cur-sym">€</span><span id="cur-code">EUR</span></summary>
+        <ul><li><button type="button" data-cur="PHP"><span class="dd-icon">₱</span><span>PHP<small>Philippine peso</small></span></button></li><li><button type="button" data-cur="AED"><span class="dd-icon">د.إ</span><span>AED<small>UAE dirham</small></span></button></li><li><button type="button" data-cur="EUR" aria-current="true"><span class="dd-icon">€</span><span>EUR<small>Euro</small></span></button></li><li><button type="button" data-cur="USD"><span class="dd-icon">$</span><span>USD<small>US dollar</small></span></button></li></ul>
+      </details>
+      <details class="dd lang">
         <summary aria-label="Language"><img class="flag" src="../images/flags/gb.svg" alt="" width="24" height="16"><span>English</span></summary>
         <ul><li><a href="../cars/pininfarina-battista.html" hreflang="en" lang="en" aria-current="true"><img class="flag" src="../images/flags/gb.svg" alt="" width="24" height="16"><span>English</span></a></li><li><a href="../fil/cars/pininfarina-battista.html" hreflang="fil" lang="fil"><img class="flag" src="../images/flags/ph.svg" alt="" width="24" height="16"><span>Filipino</span></a></li><li><a href="../ar/cars/pininfarina-battista.html" hreflang="ar" lang="ar"><img class="flag" src="../images/flags/ae.svg" alt="" width="24" height="16"><span>العربية</span></a></li><li><a href="../it/cars/pininfarina-battista.html" hreflang="it" lang="it"><img class="flag" src="../images/flags/it.svg" alt="" width="24" height="16"><span>Italiano</span></a></li></ul>
       </details>
