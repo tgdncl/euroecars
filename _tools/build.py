@@ -219,7 +219,9 @@ def cutouts(c):
         rel = f"images/cars/{c['slug']}/{n}.webp"
         if not p.get("skip") and os.path.exists(os.path.join(ROOT, rel)):
             out.append((rel, p))
-    return out
+    # "order" puts the views in turning order (front, side, back);
+    # "flip" mirrors a photo so every car has its hood on the left
+    return sorted(out, key=lambda x: x[1].get("order", 99))
 
 
 def turntable_credit(c, shots):
@@ -234,7 +236,7 @@ def turntable_credit(c, shots):
 def card_img(c, name, up):
     shots = cutouts(c)
     if shots:
-        return f'<span class="studio"><img src="{up}{shots[0][0]}" alt="{e(name)}" loading="lazy"></span>'
+        return f'<span class="studio"><img src="{up}{shots[0][0]}" alt="{e(name)}"{' class="flip"' if shots[0][1].get("flip") else ""} loading="lazy"></span>'
     return framed_img(c, c['img'].replace('/1920px-', '/960px-'), name, lazy=True)
 
 
@@ -345,15 +347,13 @@ def build_car(i, c):
     if len(shots) > 1:
         frames = "".join(
             f'<img src="{up}{rel}" alt="{e(T("{name}, view {n} of {total}", name=name, n=n, total=len(shots)))}"'
-            f'{" class=\"on\"" if n == 1 else ""} draggable="false">'
-            for n, (rel, _) in enumerate(shots, 1))
+            f' class="{" ".join(k for k, on in (("on", n == 1), ("flip", p.get("flip"))) if on)}" draggable="false">'
+            for n, (rel, p) in enumerate(shots, 1))
         dots = "".join(f'<span{" class=\"on\"" if n == 1 else ""}></span>' for n in range(1, len(shots) + 1))
         hero = f"""<figure>
       <div class="turntable" tabindex="0" role="slider" aria-label="{e(T("Turn the {name}: drag, or use the arrow keys", name=name))}"
            aria-valuemin="1" aria-valuemax="{len(shots)}" aria-valuenow="1">
         <div class="studio tt-stage">{frames}</div>
-        <button type="button" class="tt-btn tt-prev" aria-label="{T("Turn left")}">‹</button>
-        <button type="button" class="tt-btn tt-next" aria-label="{T("Turn right")}">›</button>
         <p class="tt-hint"><span aria-hidden="true">⟲</span> {T("Drag to turn the car")}</p>
         <div class="tt-dots" aria-hidden="true">{dots}</div>
       </div>
@@ -361,7 +361,7 @@ def build_car(i, c):
     </figure>"""
     elif shots:
         hero = f"""<figure>
-      <div class="studio"><img src="{up}{shots[0][0]}" alt="{e(name)}"></div>
+      <div class="studio"><img src="{up}{shots[0][0]}" alt="{e(name)}"{' class="flip"' if shots[0][1].get("flip") else ""}></div>
       <figcaption>{turntable_credit(c, shots)}</figcaption>
     </figure>"""
     else:

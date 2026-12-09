@@ -56,7 +56,7 @@
   var tables = document.querySelectorAll(".turntable");
   Array.prototype.forEach.call(tables, function (t) {
     var imgs = t.querySelectorAll(".tt-stage img"), dots = t.querySelectorAll(".tt-dots span");
-    var n = imgs.length, cur = 0, startX = null, startI = 0, STEP = 70;
+    var n = imgs.length, cur = 0, startX = null, startI = 0, STEP = 50;
     function show(i) {
       i = ((i % n) + n) % n;
       if (i === cur) return;
@@ -67,7 +67,6 @@
     }
     function used() { t.classList.add("used"); }
     t.addEventListener("pointerdown", function (ev) {
-      if (ev.target.closest(".tt-btn")) return;
       startX = ev.clientX; startI = cur; t.classList.add("dragging");
       t.setPointerCapture && t.setPointerCapture(ev.pointerId);
     });
@@ -79,8 +78,6 @@
     });
     function end() { startX = null; t.classList.remove("dragging"); }
     t.addEventListener("pointerup", end); t.addEventListener("pointercancel", end);
-    t.querySelector(".tt-prev").addEventListener("click", function () { used(); show(cur - 1); });
-    t.querySelector(".tt-next").addEventListener("click", function () { used(); show(cur + 1); });
     t.addEventListener("keydown", function (ev) {
       if (ev.key === "ArrowLeft") { used(); show(cur - 1); ev.preventDefault(); }
       if (ev.key === "ArrowRight") { used(); show(cur + 1); ev.preventDefault(); }

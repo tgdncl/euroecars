@@ -137,6 +137,7 @@ figcaption a { color: var(--muted); }
     radial-gradient(ellipse 85% 75% at 50% 42%, #2a6170 0%, #163d47 55%, #0b2329 100%);
 }
 .studio img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.studio img.flip { transform: scaleX(-1); }  /* mirrored so the hood is on the left */
 .car-hero .studio { border-radius: var(--radius); box-shadow: var(--shadow); }
 
 /* Drag-to-turn viewer */
@@ -144,13 +145,6 @@ figcaption a { color: var(--muted); }
 .turntable.dragging { cursor: grabbing; }
 .turntable .tt-stage img { opacity: 0; pointer-events: none; -webkit-user-drag: none; }
 .turntable .tt-stage img.on { opacity: 1; }
-.tt-btn {
-  position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%;
-  border: 0; background: rgba(245,242,235,.14); color: #f5f2eb; font-size: 28px; line-height: 1; cursor: pointer;
-  backdrop-filter: blur(4px); transition: background .2s;
-}
-.tt-btn:hover, .tt-btn:focus-visible { background: rgba(127,214,194,.45); }
-.tt-prev { left: 12px; } .tt-next { right: 12px; }
 .tt-hint {
   position: absolute; top: 12px; left: 50%; transform: translateX(-50%); margin: 0; padding: 6px 14px; border-radius: 999px;
   background: rgba(11,35,41,.6); color: #f5f2eb; font-size: .85rem; white-space: nowrap; pointer-events: none; transition: opacity .4s;
