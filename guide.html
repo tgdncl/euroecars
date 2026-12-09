@@ -10,6 +10,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
+<link rel="alternate" hreflang="en" href="https://euroecars.com/guide.html">
+<link rel="alternate" hreflang="fil" href="https://euroecars.com/fil/guide.html">
+<link rel="alternate" hreflang="ar" href="https://euroecars.com/ar/guide.html">
+<link rel="alternate" hreflang="it" href="https://euroecars.com/it/guide.html">
 <meta name="theme-color" content="#123A44">
 <meta property="og:title" content="EV guide: what the numbers mean · euroecars">
 <meta property="og:description" content="A simple explanation of electric car specs: range, kWh, kW, charging.">
@@ -17,11 +21,20 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-rates='{"EUR": 1, "USD": 1.0872, "AED": 3.9927, "PHP": 69.72}' data-mfmt="€{m} million" data-locale="en-GB">
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="index.html"><img src="images/logo.svg" alt="euroecars" width="722" height="200"></a>
     <nav class="main-nav"><a href="index.html">All cars</a><a href="compare.html">Compare</a><a href="guide.html" aria-current="page">EV guide</a><a href="about.html">About</a></nav>
+    <div class="prefs">
+      <label class="currency"><span class="sr-only">Currency</span>
+        <select id="currency" aria-label="Currency"><option value="PHP">₱ PHP</option><option value="AED">AED د.إ</option><option value="EUR" selected>€ EUR</option><option value="USD">$ USD</option></select>
+      </label>
+      <details class="lang">
+        <summary aria-label="Language"><img class="flag" src="images/flags/gb.svg" alt="" width="24" height="16"><span>English</span></summary>
+        <ul><li><a href="guide.html" hreflang="en" lang="en" aria-current="true"><img class="flag" src="images/flags/gb.svg" alt="" width="24" height="16"><span>English</span></a></li><li><a href="fil/guide.html" hreflang="fil" lang="fil"><img class="flag" src="images/flags/ph.svg" alt="" width="24" height="16"><span>Filipino</span></a></li><li><a href="ar/guide.html" hreflang="ar" lang="ar"><img class="flag" src="images/flags/ae.svg" alt="" width="24" height="16"><span>العربية</span></a></li><li><a href="it/guide.html" hreflang="it" lang="it"><img class="flag" src="images/flags/it.svg" alt="" width="24" height="16"><span>Italiano</span></a></li></ul>
+      </details>
+    </div>
   </div>
 </header>
 <main>
@@ -35,7 +48,7 @@
     <section><h2>0–100 km/h (seconds)</h2><p>How many seconds the car takes to go from standing still to 100 km/h. Lower is quicker. Electric cars feel fast because all their pulling power is there instantly.</p></section>
     <section><h2>Fast charging (kW)</h2><p>The highest speed the car can charge at a public fast charger (the big ones at motorway stops, called DC chargers). Higher is faster. At home you'll usually charge much slower, overnight, which is cheaper and kinder to the battery.</p></section>
     <section><h2>Fast charge time</h2><p>Roughly how long a fast charge takes, usually from 10% to 80%. Charging slows down near full, so most people stop around 80% on trips.</p></section>
-    <section><h2>Price when new</h2><p>A rough price for the car when new, in euros. Where a car was sold in dollars, pounds or yuan we converted it. Many of these cars were sold out before they were built, and resale prices can be much higher.</p></section>
+    <section><h2>Price when new</h2><p>A rough price for the car when new, in euros. Where a car was sold in dollars, pounds or yuan we converted it. Many of these cars were sold out before they were built, and resale prices can be much higher. Use the currency menu at the top to see prices in pesos, dirhams or dollars.</p></section>
     <section><h2>How many made</h2><p>Hypercars are often built in tiny, numbered series. Fewer cars usually means a higher price and a car that keeps its value better.</p></section>
     <section><h2>Specs shown for</h2><p>Most cars come in several versions (battery sizes, one or two motors). Each car page says which version the numbers are for.</p></section>
   </div>
@@ -45,7 +58,7 @@
   <div class="wrap">
     <img class="footer-logo" src="images/logo-white.svg" alt="euroecars" width="722" height="200">
     <p>A friendly guide to the world's most exotic electric cars.</p>
-    <p class="small">Specs are the makers' published or claimed figures for the version named on each page. Prices are rough prices when new, converted to euros where needed, and many of these cars were made in tiny numbers or sold by invitation only. Photos from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, credited on each page and on the <a href="about.html#credits">About</a> page. Last updated December 2026.</p>
+    <p class="small">Specs are the makers' published or claimed figures for the version named on each page. Prices are rough prices when new, converted to euros where needed, and many of these cars were made in tiny numbers or sold by invitation only. Prices in other currencies use exchange rates from December 2026. Photos from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, credited on each page and on the <a href="about.html#credits">About</a> page. Last updated December 2026.</p>
   </div>
 </footer>
 <script src="js/site.js"></script>

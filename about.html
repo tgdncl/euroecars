@@ -10,6 +10,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
+<link rel="alternate" hreflang="en" href="https://euroecars.com/about.html">
+<link rel="alternate" hreflang="fil" href="https://euroecars.com/fil/about.html">
+<link rel="alternate" hreflang="ar" href="https://euroecars.com/ar/about.html">
+<link rel="alternate" hreflang="it" href="https://euroecars.com/it/about.html">
 <meta name="theme-color" content="#123A44">
 <meta property="og:title" content="About · euroecars">
 <meta property="og:description" content="About euroecars and photo credits.">
@@ -17,19 +21,29 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-rates='{"EUR": 1, "USD": 1.0872, "AED": 3.9927, "PHP": 69.72}' data-mfmt="€{m} million" data-locale="en-GB">
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="index.html"><img src="images/logo.svg" alt="euroecars" width="722" height="200"></a>
     <nav class="main-nav"><a href="index.html">All cars</a><a href="compare.html">Compare</a><a href="guide.html">EV guide</a><a href="about.html" aria-current="page">About</a></nav>
+    <div class="prefs">
+      <label class="currency"><span class="sr-only">Currency</span>
+        <select id="currency" aria-label="Currency"><option value="PHP">₱ PHP</option><option value="AED">AED د.إ</option><option value="EUR" selected>€ EUR</option><option value="USD">$ USD</option></select>
+      </label>
+      <details class="lang">
+        <summary aria-label="Language"><img class="flag" src="images/flags/gb.svg" alt="" width="24" height="16"><span>English</span></summary>
+        <ul><li><a href="about.html" hreflang="en" lang="en" aria-current="true"><img class="flag" src="images/flags/gb.svg" alt="" width="24" height="16"><span>English</span></a></li><li><a href="fil/about.html" hreflang="fil" lang="fil"><img class="flag" src="images/flags/ph.svg" alt="" width="24" height="16"><span>Filipino</span></a></li><li><a href="ar/about.html" hreflang="ar" lang="ar"><img class="flag" src="images/flags/ae.svg" alt="" width="24" height="16"><span>العربية</span></a></li><li><a href="it/about.html" hreflang="it" lang="it"><img class="flag" src="images/flags/it.svg" alt="" width="24" height="16"><span>Italiano</span></a></li></ul>
+      </details>
+    </div>
   </div>
 </header>
 <main>
 <article class="wrap prose-page">
   <h1>About euroecars</h1>
   <div class="prose">
-    <p>euroecars is a simple, friendly knowledge base of the world's most exotic and expensive electric cars. Every car gets one page with its key specs, a real photo and a short story, written so anyone can understand it.</p>
+    <p>euroecars is a simple, friendly knowledge base of the world's most exotic and expensive electric cars. Every car gets one page with its key specs, real photos and a short story, written so anyone can understand it.</p>
     <p>The numbers come from the makers' published or claimed figures for the version named on each page. Prices are rough prices when new, converted to euros where needed. Some of these cars were made in tiny numbers, so details can differ from car to car.</p>
+    <p>Prices in pesos, dirhams and US dollars are converted from euros using exchange rates from December 2026, so they are a rough guide only.</p>
   </div>
   <h2 id="credits">Photo credits</h2>
   <p class="muted">All photos are from Wikimedia Commons and are shared under Creative Commons licences, which allow reuse with credit. Click a link to see the original photo and its licence.</p>
@@ -54,7 +68,7 @@
   <div class="wrap">
     <img class="footer-logo" src="images/logo-white.svg" alt="euroecars" width="722" height="200">
     <p>A friendly guide to the world's most exotic electric cars.</p>
-    <p class="small">Specs are the makers' published or claimed figures for the version named on each page. Prices are rough prices when new, converted to euros where needed, and many of these cars were made in tiny numbers or sold by invitation only. Photos from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, credited on each page and on the <a href="about.html#credits">About</a> page. Last updated December 2026.</p>
+    <p class="small">Specs are the makers' published or claimed figures for the version named on each page. Prices are rough prices when new, converted to euros where needed, and many of these cars were made in tiny numbers or sold by invitation only. Prices in other currencies use exchange rates from December 2026. Photos from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, credited on each page and on the <a href="about.html#credits">About</a> page. Last updated December 2026.</p>
   </div>
 </footer>
 <script src="js/site.js"></script>

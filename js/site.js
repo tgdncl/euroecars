@@ -87,3 +87,38 @@
     });
   });
 })();
+
+// Currency menu: shows every price in the chosen currency and remembers the choice
+(function () {
+  var sel = document.getElementById("currency");
+  if (!sel) return;
+  var b = document.body, rates = JSON.parse(b.dataset.rates || "{}");
+  var locale = b.dataset.locale || "en-GB", mfmt = b.dataset.mfmt || "€{m} million";
+  var SYM = { EUR: "€", USD: "$", PHP: "₱", AED: locale.indexOf("ar") === 0 ? "د.إ" : "AED" };
+  var saved = null;
+  try { saved = localStorage.getItem("currency"); } catch (err) {}
+  if (saved && rates[saved]) sel.value = saved;
+  function show(cur) {
+    var r = rates[cur] || 1;
+    document.querySelectorAll(".money").forEach(function (el) {
+      var v = parseFloat(el.dataset.eur) * r, txt;
+      if (v >= 1e6) {
+        var m = new Intl.NumberFormat(locale, { maximumFractionDigits: v >= 1e8 ? 0 : 1 }).format(v / 1e6);
+        txt = mfmt.replace("{m}", m).replace("€", SYM[cur].trim());
+      } else {
+        v = cur === "EUR" ? v : Math.round(v / 1000) * 1000;
+        txt = new Intl.NumberFormat(locale, { style: "currency", currency: cur, maximumFractionDigits: 0 }).format(v);
+      }
+      el.textContent = txt;
+    });
+  }
+  sel.addEventListener("change", function () {
+    try { localStorage.setItem("currency", sel.value); } catch (err) {}
+    show(sel.value);
+  });
+  show(sel.value);
+  // close the language menu when clicking elsewhere
+  document.addEventListener("click", function (ev) {
+    document.querySelectorAll("details.lang[open]").forEach(function (d) { if (!d.contains(ev.target)) d.open = false; });
+  });
+})();

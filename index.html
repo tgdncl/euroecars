@@ -10,6 +10,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
+<link rel="alternate" hreflang="en" href="https://euroecars.com/index.html">
+<link rel="alternate" hreflang="fil" href="https://euroecars.com/fil/index.html">
+<link rel="alternate" hreflang="ar" href="https://euroecars.com/ar/index.html">
+<link rel="alternate" hreflang="it" href="https://euroecars.com/it/index.html">
 <meta name="theme-color" content="#123A44">
 <meta property="og:title" content="euroecars · The world&#x27;s most exotic electric cars">
 <meta property="og:description" content="A simple knowledge base of the world&#x27;s most exotic and expensive electric cars, with real photos, specs and stories.">
@@ -17,11 +21,20 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-rates='{"EUR": 1, "USD": 1.0872, "AED": 3.9927, "PHP": 69.72}' data-mfmt="€{m} million" data-locale="en-GB">
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="index.html"><img src="images/logo.svg" alt="euroecars" width="722" height="200"></a>
     <nav class="main-nav"><a href="index.html" aria-current="page">All cars</a><a href="compare.html">Compare</a><a href="guide.html">EV guide</a><a href="about.html">About</a></nav>
+    <div class="prefs">
+      <label class="currency"><span class="sr-only">Currency</span>
+        <select id="currency" aria-label="Currency"><option value="PHP">₱ PHP</option><option value="AED">AED د.إ</option><option value="EUR" selected>€ EUR</option><option value="USD">$ USD</option></select>
+      </label>
+      <details class="lang">
+        <summary aria-label="Language"><img class="flag" src="images/flags/gb.svg" alt="" width="24" height="16"><span>English</span></summary>
+        <ul><li><a href="index.html" hreflang="en" lang="en" aria-current="true"><img class="flag" src="images/flags/gb.svg" alt="" width="24" height="16"><span>English</span></a></li><li><a href="fil/index.html" hreflang="fil" lang="fil"><img class="flag" src="images/flags/ph.svg" alt="" width="24" height="16"><span>Filipino</span></a></li><li><a href="ar/index.html" hreflang="ar" lang="ar"><img class="flag" src="images/flags/ae.svg" alt="" width="24" height="16"><span>العربية</span></a></li><li><a href="it/index.html" hreflang="it" lang="it"><img class="flag" src="images/flags/it.svg" alt="" width="24" height="16"><span>Italiano</span></a></li></ul>
+      </details>
+    </div>
   </div>
 </header>
 <main>
@@ -29,9 +42,9 @@
   <div class="wrap">
     <p class="eyebrow">The electric hypercar knowledge base</p>
     <h1>The world's most exotic electric cars, <span>explained simply.</span></h1>
-    <p class="lead">12 of the rarest, fastest and most expensive electric cars ever made, from €200,000 grand tourers to €2.5 million hypercars. Real photos, key specs and the story behind each one.</p>
+    <p class="lead">12 of the rarest, fastest and most expensive electric cars ever made, from <span class="money" data-eur="200000">€200,000</span> grand tourers to <span class="money" data-eur="2500000">€2.5 million</span> hypercars. Real photos, key specs and the story behind each one.</p>
     <div class="hero-facts">
-      <a href="cars/aspark-owl.html"><span>€2.5 million</span>Most expensive · Aspark Owl</a>
+      <a href="cars/aspark-owl.html"><span><span class="money" data-eur="2500000">€2.5 million</span></span>Most expensive · Aspark Owl</a>
       <a href="cars/aspark-owl.html"><span>1.72 s</span>Quickest 0–100 · Aspark Owl</a>
       <a href="cars/lotus-evija.html"><span>2,012 hp</span>Most powerful · Lotus Evija</a>
     </div>
@@ -51,7 +64,7 @@
     </label>
   </div>
   <div class="car-grid" id="car-grid">
-<a class="car-card" href="cars/aspark-owl.html" data-name="aspark owl hypercar japan"
+<a class="car-card" href="cars/aspark-owl.html" data-name="aspark owl japan hypercar"
    data-price="2500000" data-accel="1.72" data-power="1456" data-top="413">
   <div class="car-img"><span class="studio"><img src="images/cars/aspark-owl/1.webp" alt="Aspark Owl" loading="lazy"></span></div>
   <div class="car-body">
@@ -63,7 +76,7 @@
       <li><span>1.72 s</span>0–100</li>
       <li><span>413 km/h</span>top speed</li>
     </ul>
-    <p class="car-price">about €2.5 million</p>
+    <p class="car-price">about <span class="money" data-eur="2500000">€2.5 million</span></p>
   </div>
 </a>
 <a class="car-card" href="cars/pininfarina-battista.html" data-name="automobili pininfarina battista hypercar italy"
@@ -78,10 +91,10 @@
       <li><span>1.89 s</span>0–100</li>
       <li><span>358 km/h</span>top speed</li>
     </ul>
-    <p class="car-price">about €2.2 million</p>
+    <p class="car-price">about <span class="money" data-eur="2200000">€2.2 million</span></p>
   </div>
 </a>
-<a class="car-card" href="cars/lotus-evija.html" data-name="lotus evija hypercar united kingdom"
+<a class="car-card" href="cars/lotus-evija.html" data-name="lotus evija united kingdom hypercar"
    data-price="2100000" data-accel="2.9" data-power="1500" data-top="349">
   <div class="car-img"><span class="studio"><img src="images/cars/lotus-evija/1.webp" alt="Lotus Evija" loading="lazy"></span></div>
   <div class="car-body">
@@ -93,10 +106,10 @@
       <li><span>&lt;3 s</span>0–100</li>
       <li><span>349 km/h</span>top speed</li>
     </ul>
-    <p class="car-price">about €2.1 million</p>
+    <p class="car-price">about <span class="money" data-eur="2100000">€2.1 million</span></p>
   </div>
 </a>
-<a class="car-card" href="cars/rimac-nevera.html" data-name="rimac nevera hypercar croatia"
+<a class="car-card" href="cars/rimac-nevera.html" data-name="rimac nevera croatia hypercar"
    data-price="2000000" data-accel="1.82" data-power="1408" data-top="412">
   <div class="car-img"><span class="studio"><img src="images/cars/rimac-nevera/1.webp" alt="Rimac Nevera" loading="lazy"></span></div>
   <div class="car-body">
@@ -108,10 +121,10 @@
       <li><span>1.82 s</span>0–100</li>
       <li><span>412 km/h</span>top speed</li>
     </ul>
-    <p class="car-price">about €2 million</p>
+    <p class="car-price">about <span class="money" data-eur="2000000">€2 million</span></p>
   </div>
 </a>
-<a class="car-card" href="cars/hispano-suiza-carmen.html" data-name="hispano suiza carmen grand tourer spain"
+<a class="car-card" href="cars/hispano-suiza-carmen.html" data-name="hispano suiza carmen spain grand tourer"
    data-price="1500000" data-accel="2.7" data-power="750" data-top="290">
   <div class="car-img"><span class="studio"><img src="images/cars/hispano-suiza-carmen/1.webp" alt="Hispano Suiza Carmen" loading="lazy"></span></div>
   <div class="car-body">
@@ -123,7 +136,7 @@
       <li><span>2.7 s</span>0–100</li>
       <li><span>290 km/h</span>top speed</li>
     </ul>
-    <p class="car-price">about €1.5 million</p>
+    <p class="car-price">about <span class="money" data-eur="1500000">€1.5 million</span></p>
   </div>
 </a>
 <a class="car-card" href="cars/nio-ep9.html" data-name="nio ep9 track hypercar china"
@@ -138,10 +151,10 @@
       <li><span>2.7 s</span>0–100</li>
       <li><span>313 km/h</span>top speed</li>
     </ul>
-    <p class="car-price">about €1.4 million</p>
+    <p class="car-price">about <span class="money" data-eur="1400000">€1.4 million</span></p>
   </div>
 </a>
-<a class="car-card" href="cars/rolls-royce-spectre.html" data-name="rolls-royce spectre luxury coupé united kingdom"
+<a class="car-card" href="cars/rolls-royce-spectre.html" data-name="rolls-royce spectre united kingdom luxury coupé"
    data-price="420000" data-accel="4.5" data-power="430" data-top="250">
   <div class="car-img"><span class="studio"><img src="images/cars/rolls-royce-spectre/1.webp" alt="Rolls-Royce Spectre" loading="lazy"></span></div>
   <div class="car-body">
@@ -153,10 +166,10 @@
       <li><span>4.5 s</span>0–100</li>
       <li><span>250 km/h</span>top speed</li>
     </ul>
-    <p class="car-price">about €420,000</p>
+    <p class="car-price">about <span class="money" data-eur="420000">€420,000</span></p>
   </div>
 </a>
-<a class="car-card" href="cars/cadillac-celestiq.html" data-name="cadillac celestiq luxury saloon united states"
+<a class="car-card" href="cars/cadillac-celestiq.html" data-name="cadillac celestiq united states luxury saloon"
    data-price="320000" data-accel="3.8" data-power="488" data-top="0">
   <div class="car-img"><span class="studio"><img src="images/cars/cadillac-celestiq/1.webp" alt="Cadillac Celestiq" loading="lazy"></span></div>
   <div class="car-body">
@@ -168,10 +181,10 @@
       <li><span>3.8 s</span>0–100</li>
       <li><span>n/a</span>top speed</li>
     </ul>
-    <p class="car-price">about €320,000</p>
+    <p class="car-price">about <span class="money" data-eur="320000">€320,000</span></p>
   </div>
 </a>
-<a class="car-card" href="cars/porsche-taycan-turbo-gt.html" data-name="porsche taycan turbo gt sports saloon germany"
+<a class="car-card" href="cars/porsche-taycan-turbo-gt.html" data-name="porsche taycan turbo gt germany sports saloon"
    data-price="240000" data-accel="2.3" data-power="760" data-top="290">
   <div class="car-img"><span class="studio"><img src="images/cars/porsche-taycan-turbo-gt/1.webp" alt="Porsche Taycan Turbo GT" loading="lazy"></span></div>
   <div class="car-body">
@@ -183,10 +196,10 @@
       <li><span>2.3 s</span>0–100</li>
       <li><span>290 km/h</span>top speed</li>
     </ul>
-    <p class="car-price">about €240,000</p>
+    <p class="car-price">about <span class="money" data-eur="240000">€240,000</span></p>
   </div>
 </a>
-<a class="car-card" href="cars/lucid-air-sapphire.html" data-name="lucid air sapphire luxury super-saloon united states"
+<a class="car-card" href="cars/lucid-air-sapphire.html" data-name="lucid air sapphire united states luxury super-saloon"
    data-price="230000" data-accel="2.0" data-power="920" data-top="330">
   <div class="car-img"><span class="studio"><img src="images/cars/lucid-air-sapphire/1.webp" alt="Lucid Air Sapphire" loading="lazy"></span></div>
   <div class="car-body">
@@ -198,7 +211,7 @@
       <li><span>2 s</span>0–100</li>
       <li><span>330 km/h</span>top speed</li>
     </ul>
-    <p class="car-price">about €230,000</p>
+    <p class="car-price">about <span class="money" data-eur="230000">€230,000</span></p>
   </div>
 </a>
 <a class="car-card" href="cars/yangwang-u9.html" data-name="yangwang u9 supercar china"
@@ -213,7 +226,7 @@
       <li><span>2.36 s</span>0–100</li>
       <li><span>391 km/h</span>top speed</li>
     </ul>
-    <p class="car-price">about €220,000</p>
+    <p class="car-price">about <span class="money" data-eur="220000">€220,000</span></p>
   </div>
 </a>
 <a class="car-card" href="cars/maserati-granturismo-folgore.html" data-name="maserati granturismo folgore grand tourer italy"
@@ -228,7 +241,7 @@
       <li><span>2.7 s</span>0–100</li>
       <li><span>325 km/h</span>top speed</li>
     </ul>
-    <p class="car-price">about €205,000</p>
+    <p class="car-price">about <span class="money" data-eur="205000">€205,000</span></p>
   </div>
 </a>
   </div>
@@ -239,7 +252,7 @@
   <div class="wrap">
     <img class="footer-logo" src="images/logo-white.svg" alt="euroecars" width="722" height="200">
     <p>A friendly guide to the world's most exotic electric cars.</p>
-    <p class="small">Specs are the makers' published or claimed figures for the version named on each page. Prices are rough prices when new, converted to euros where needed, and many of these cars were made in tiny numbers or sold by invitation only. Photos from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, credited on each page and on the <a href="about.html#credits">About</a> page. Last updated December 2026.</p>
+    <p class="small">Specs are the makers' published or claimed figures for the version named on each page. Prices are rough prices when new, converted to euros where needed, and many of these cars were made in tiny numbers or sold by invitation only. Prices in other currencies use exchange rates from December 2026. Photos from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, credited on each page and on the <a href="about.html#credits">About</a> page. Last updated December 2026.</p>
   </div>
 </footer>
 <script src="js/site.js"></script>
