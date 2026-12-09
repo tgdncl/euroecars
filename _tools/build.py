@@ -42,13 +42,22 @@ def page(title, desc, body, depth=0, active=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
+<link rel="icon" href="{up}favicon.ico" sizes="any">
 <link rel="icon" href="{up}images/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="{up}favicon-32x32.png">
+<link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
+<link rel="manifest" href="{up}site.webmanifest">
+<meta name="theme-color" content="#123A44">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="https://euroecars.com/euroecars-share-image.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{up}css/style.css">
 </head>
 <body>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="{up}index.html"><img src="{up}images/logo.svg" alt="{SITE}" width="430" height="130"></a>
+    <a class="brand" href="{up}index.html"><img src="{up}images/logo.svg" alt="{SITE}" width="722" height="200"></a>
     <nav class="main-nav">{links}</nav>
   </div>
 </header>
@@ -57,7 +66,8 @@ def page(title, desc, body, depth=0, active=""):
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <p><strong>{SITE}</strong> · A friendly guide to famous electric cars in Europe.</p>
+    <img class="footer-logo" src="{up}images/logo-white.svg" alt="{SITE}" width="722" height="200">
+    <p>A friendly guide to famous electric cars in Europe.</p>
     <p class="small">Specs are for the version named on each page and come from manufacturer figures (WLTP range). Prices are rough starting prices when new and change often. Always check with a dealer before buying. Photos from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, credited on each page and on the <a href="{up}about.html#credits">About</a> page. Last updated {UPDATED}.</p>
   </div>
 </footer>

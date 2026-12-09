@@ -16,7 +16,9 @@ plus a sortable comparison table and a plain-language "EV guide".
 | `css/style.css` | Colours, fonts and layout |
 | `js/site.js` | Search, sort and the sortable table |
 | `images/logo.svg` | The logo shown at the top of every page |
-| `images/favicon.svg` | The small icon in the browser tab |
+| `images/logo-white.svg` | White logo for the dark footer |
+| `images/favicon.svg`, `favicon*`, `apple-touch-icon.png` | The small icon in the browser tab and on phones |
+| `euroecars-share-image.png` | Preview picture when someone shares the site |
 | `_tools/` | Helper used to add or change cars (not needed on the web server) |
 
 It is a plain static website: no database, no build step. Every page is a ready-to-use HTML file.
@@ -29,8 +31,11 @@ public web folder (often called `public_html` or `www`), keeping the folders as 
 
 ## Changing the logo
 
-Replace `images/logo.svg` with your chosen logo (keep the same file name), and
-`images/favicon.svg` with its square icon version. Nothing else needs to change.
+The logo files come from the euroecars logo kit: `images/logo.svg` (header),
+`images/logo-white.svg` (footer), `images/favicon.svg` plus the `favicon*`, `apple-touch-icon.png`,
+`android-chrome-*` and `site.webmanifest` files in the main folder (browser tab and phone icons),
+and `euroecars-share-image.png` (picture shown when the site is shared on social media).
+To change the logo, replace those files and keep the same names.
 
 ## Adding or editing a car
 
