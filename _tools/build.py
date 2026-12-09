@@ -7,12 +7,17 @@ plain HTML files in the main folder, which can be uploaded as they are.
     python3 _tools/build.py
 """
 import html
+import json
 import re
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from cars import CARS  # noqa: E402
+
+# Photos of each car from several sides, cut out by _tools/cutout.py
+with open(os.path.join(os.path.dirname(__file__), "turntable.json"), encoding="utf-8") as _f:
+    TURNTABLE = json.load(_f)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "euroecars"
@@ -63,7 +68,9 @@ def framed_img(c, src, alt, lazy=False, R=2.0, pad=0.035):
 
 LICENSES = {
     "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
     "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
     "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
     "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
     "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -125,11 +132,37 @@ def credit(c):
             f'<a href="{lic_url}">{lic}</a>, via Wikimedia Commons')
 
 
+def cutouts(c):
+    """The cut-out photos that exist for this car, in turning order."""
+    out = []
+    for n, p in enumerate(TURNTABLE.get(c["slug"], []), 1):
+        rel = f"images/cars/{c['slug']}/{n}.webp"
+        if not p.get("skip") and os.path.exists(os.path.join(ROOT, rel)):
+            out.append((rel, p))
+    return out
+
+
+def turntable_credit(c, shots):
+    parts = []
+    for n, (_, p) in enumerate(shots, 1):
+        parts.append(f'<a href="{e(p["page"])}">{n}</a> {e(p["author"])} '
+                     f'(<a href="{LICENSES[p["license"]]}">{p["license"]}</a>)')
+    return (f'Photos of the {e(c["make"])} {e(c["model"])} from Wikimedia Commons, car cut out from the background: '
+            + "; ".join(parts))
+
+
+def card_img(c, name):
+    shots = cutouts(c)
+    if shots:
+        return f'<span class="studio"><img src="{shots[0][0]}" alt="{e(name)}" loading="lazy"></span>'
+    return framed_img(c, c['img'].replace('/1920px-', '/960px-'), name, lazy=True)
+
+
 def card(c):
     name = f'{c["make"]} {c["model"]}'
     return f"""<a class="car-card" href="cars/{c['slug']}.html" data-name="{e(name.lower())} {e(c['type'].lower())} {e(c['country'].lower())}"
    data-price="{c['price_eur']}" data-accel="{c['accel']}" data-power="{c['power_kw']}" data-top="{c['top_kmh'] or 0}">
-  <div class="car-img">{framed_img(c, c['img'].replace('/1920px-', '/960px-'), name, lazy=True)}</div>
+  <div class="car-img">{card_img(c, name)}</div>
   <div class="car-body">
     <p class="car-make">{e(c['make'])} · {e(c['country'])}</p>
     <h3>{e(c['model'])}</h3>
@@ -223,13 +256,37 @@ def build_car(i, c):
         spec("How many made", e(c["units"])),
     ] + ([spec("Fast charge time", charge_value(c), charge_hint(c))] if c["charge_time"] else []))
     about = "".join(f"<p>{e(p)}</p>" for p in c["about"])
+    shots = cutouts(c)
+    if len(shots) > 1:
+        frames = "".join(
+            f'<img src="../{rel}" alt="{e(name)}, view {n} of {len(shots)}"{" class=\"on\"" if n == 1 else ""} draggable="false">'
+            for n, (rel, _) in enumerate(shots, 1))
+        dots = "".join(f'<span{" class=\"on\"" if n == 1 else ""}></span>' for n in range(1, len(shots) + 1))
+        hero = f"""<figure>
+      <div class="turntable" tabindex="0" role="slider" aria-label="Turn the {e(name)}: drag, or use the arrow keys"
+           aria-valuemin="1" aria-valuemax="{len(shots)}" aria-valuenow="1">
+        <div class="studio tt-stage">{frames}</div>
+        <button type="button" class="tt-btn tt-prev" aria-label="Turn left">‹</button>
+        <button type="button" class="tt-btn tt-next" aria-label="Turn right">›</button>
+        <p class="tt-hint"><span aria-hidden="true">⟲</span> Drag to turn the car</p>
+        <div class="tt-dots" aria-hidden="true">{dots}</div>
+      </div>
+      <figcaption>{turntable_credit(c, shots)}</figcaption>
+    </figure>"""
+    elif shots:
+        hero = f"""<figure>
+      <div class="studio"><img src="../{shots[0][0]}" alt="{e(name)}"></div>
+      <figcaption>{turntable_credit(c, shots)}</figcaption>
+    </figure>"""
+    else:
+        hero = f"""<figure>
+      <a href="{e(c['img_page'])}" title="See the original full-size photo">{framed_img(c, c['img'], name)}</a>
+      <figcaption>{credit(c)}</figcaption>
+    </figure>"""
     body = f"""<article class="wrap car-page">
   <p class="crumbs"><a href="../index.html">All cars</a> › {e(name)}</p>
   <div class="car-hero">
-    <figure>
-      <a href="{e(c['img_page'])}" title="See the original full-size photo">{framed_img(c, c['img'], name)}</a>
-      <figcaption>{credit(c)}</figcaption>
-    </figure>
+    {hero}
     <div class="car-intro">
       <p class="car-make">{e(c['make'])} · {e(c['country'])}</p>
       <h1>{e(c['model'])}</h1>
@@ -307,7 +364,8 @@ def build_guide():
 
 
 def build_about():
-    credits = "\n".join(f"<li>{credit(c)}.</li>" for c in CARS)
+    credits = "\n".join(
+        f"<li>{turntable_credit(c, cutouts(c)) if cutouts(c) else credit(c)}.</li>" for c in CARS)
     body = f"""<article class="wrap prose-page">
   <h1>About {SITE}</h1>
   <div class="prose">
