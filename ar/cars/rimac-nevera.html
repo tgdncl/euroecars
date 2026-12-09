@@ -42,6 +42,22 @@
 <article class="wrap car-page">
   <p class="crumbs"><a href="../index.html">جميع السيارات</a> <span class="sep">›</span> Rimac Nevera</p>
   <div class="car-hero">
+    <div class="viewer">
+      <div class="view-tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-view="v3d">ثلاثي الأبعاد 360°</button>
+        <button type="button" role="tab" aria-selected="false" data-view="vphotos">صور حقيقية</button>
+      </div>
+      <figure class="view v3d">
+        <div class="studio">
+          <model-viewer src="../../models/rimac-nevera.glb" alt="نموذج ثلاثي الأبعاد لسيارة Rimac Nevera" camera-controls touch-action="pan-y"
+            disable-zoom disable-pan interaction-prompt="none" auto-rotate auto-rotate-delay="2500" rotation-per-second="25deg"
+            orientation="0deg 0deg 0deg" camera-orbit="-35deg 78deg 105%" min-camera-orbit="auto 40deg auto" max-camera-orbit="auto 95deg auto"
+            field-of-view="28deg" shadow-intensity="1" shadow-softness="0.8" exposure="1.05" environment-image="neutral"></model-viewer>
+          <p class="tt-hint"><span aria-hidden="true">⟲</span> اسحب لتدوير السيارة 360°</p>
+        </div>
+        <figcaption>نموذج ثلاثي الأبعاد صنعه الحاسوب من صورة واحدة، لذا تبدو التفاصيل أقل وضوحًا من الصور الحقيقية.</figcaption>
+      </figure>
+      <div class="view vphotos" hidden>
     <figure>
       <div class="turntable" tabindex="0" role="slider" aria-label="قم بتدوير Rimac Nevera: اسحب، أو استخدم مفاتيح الأسهم"
            aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
@@ -50,6 +66,9 @@
       </div>
       <figcaption>صور Rimac Nevera من ويكيميديا كومنز، مع فصل السيارة عن الخلفية: <a href="https://commons.wikimedia.org/wiki/File:Rimac_Nevera_in_Bridgehampton,_front_right_driving.jpg">1</a> Mr.choppers (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Rimac_Nevera_in_Bridgehampton,_front_right.jpg">2</a> Mr.choppers (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Rimac_Nevera_in_Bridgehampton,_rear_left.jpg">3</a> Mr.choppers (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Rimac_Nevera_in_Bridgehampton,_rear_right_1.jpg">4</a> Mr.choppers (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>)</figcaption>
     </figure>
+      </div>
+    </div>
+    <script type="module" src="../../js/model-viewer.min.js"></script>
     <div class="car-intro">
       <p class="car-make">Rimac · كرواتيا</p>
       <h1>Nevera</h1>

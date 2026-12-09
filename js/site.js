@@ -168,3 +168,20 @@
 document.addEventListener("click", function (ev) {
   document.querySelectorAll("details.dd[open]").forEach(function (d) { if (!d.contains(ev.target)) d.open = false; });
 });
+
+// Car pages: switch between the 360° 3D model and the real photos
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll(".viewer"), function (v) {
+    var tabs = v.querySelectorAll(".view-tabs button");
+    Array.prototype.forEach.call(tabs, function (b) {
+      b.addEventListener("click", function () {
+        Array.prototype.forEach.call(tabs, function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+        Array.prototype.forEach.call(v.querySelectorAll(".view"), function (p) { p.hidden = !p.classList.contains(b.dataset.view); });
+      });
+    });
+    var mv = v.querySelector("model-viewer"), fig = v.querySelector(".v3d");
+    if (mv) mv.addEventListener("camera-change", function (ev) {
+      if (ev.detail && ev.detail.source === "user-interaction") fig.classList.add("used");
+    });
+  });
+})();

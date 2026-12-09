@@ -9,7 +9,7 @@ on:
   push:
     paths:
       - "_tools/make3d.py"
-      - "_tools/make3d-cars.txt"
+      - "_tools/upright.py"
 permissions:
   contents: write
 jobs:
@@ -31,7 +31,7 @@ jobs:
       - name: Make the models
         env:
           TRIPOSR_DIR: TripoSR
-        run: python _tools/make3d.py ${{ github.event.inputs.cars || '' }} $(cat _tools/make3d-cars.txt 2>/dev/null)
+        run: python _tools/make3d.py ${{ github.event.inputs.cars || '' }}
       - name: Save the models
         run: |
           git config user.name "github-actions[bot]"

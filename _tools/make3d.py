@@ -19,6 +19,9 @@ sys.path.insert(0, os.environ.get("TRIPOSR_DIR", "TripoSR"))
 from tsr.system import TSR  # noqa: E402
 from tsr.utils import resize_foreground  # noqa: E402
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from upright import upright  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = int(os.environ.get("MC_RESOLUTION", "320"))
 
@@ -62,7 +65,7 @@ def main():
         for i, v in enumerate(views):
             strip.paste(v, (256 * i, 0))
         strip.save(os.path.join(ROOT, "_tools", "3d-preview", f"{slug}.jpg"), quality=85)
-        mesh = model.extract_mesh(codes, True, resolution=RES)[0]
+        mesh = upright(model.extract_mesh(codes, True, resolution=RES)[0])
         mesh.export(os.path.join(ROOT, "models", f"{slug}.glb"))
         print(f"{slug}: saved, {len(mesh.faces)} faces", flush=True)
 

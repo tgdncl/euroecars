@@ -197,3 +197,17 @@ figcaption a { color: var(--muted); }
 [dir="rtl"] .sep { display: inline-block; transform: scaleX(-1); }
 [dir="rtl"] .brand, [dir="rtl"] .footer-logo, [dir="rtl"] .studio, [dir="rtl"] .turntable { direction: ltr; }
 .spec-value .money, .hero-facts span .money { display: inline; font: inherit; color: inherit; }
+
+/* 3D / photo viewer switch on car pages */
+.view-tabs { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 10px; background: #fff; border: 1px solid var(--line); border-radius: 999px; }
+.view-tabs button { font: inherit; font-size: .9rem; font-weight: 600; border: 0; background: none; color: var(--muted); padding: 6px 16px; border-radius: 999px; cursor: pointer; }
+.view-tabs button[aria-selected="true"] { background: var(--navy); color: #fff; }
+.view { margin: 0; }
+.v3d .studio { cursor: grab; }
+.v3d .studio:active { cursor: grabbing; }
+.v3d model-viewer { position: absolute; inset: 0; width: 100%; height: 100%; background: transparent; --poster-color: transparent; }
+.v3d.used .tt-hint { opacity: 0; }
+.viewer figcaption { font-size: .85rem; color: var(--muted); margin-top: 8px; }
+.v3d .studio { background:
+    linear-gradient(180deg, rgba(255,255,255,0) 0 72%, rgba(127,214,194,.07) 72% 100%),
+    radial-gradient(ellipse 85% 75% at 50% 42%, #2a6170 0%, #163d47 55%, #0b2329 100%); }
