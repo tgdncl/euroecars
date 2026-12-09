@@ -36,8 +36,6 @@ LANGS = [
     ("ar", "العربية", "ae", "ar/"),
     ("it", "Italiano", "it", "it/"),
 ]
-# How the 3D models (made by _tools/make3d.py) are turned to stand upright, as "x y z" rotations
-MODEL_ORIENT = "0deg 0deg 0deg"
 # Language menu order, A-Z by English name: Arabic, English, Filipino, Italian
 MENU_ORDER = {"ar": 0, "en": 1, "fil": 2, "it": 3}
 # Exchange rates from 1 euro (mid-market, 9 December 2026). Change them here.
@@ -377,28 +375,6 @@ def build_car(i, c):
       <a href="{e(c['img_page'])}" title="{T("See the original full-size photo")}">{framed_img(c, c['img'], name)}</a>
       <figcaption>{credit(c)}</figcaption>
     </figure>"""
-    glb = f"models/{c['slug']}.glb"
-    if os.path.exists(os.path.join(ROOT, glb)):
-        hero = f"""<div class="viewer">
-      <div class="view-tabs" role="tablist">
-        <button type="button" role="tab" aria-selected="true" data-view="v3d">{T("360° 3D")}</button>
-        <button type="button" role="tab" aria-selected="false" data-view="vphotos">{T("Real photos")}</button>
-      </div>
-      <figure class="view v3d">
-        <div class="studio">
-          <model-viewer src="{up}{glb}" alt="{e(T("3D model of the {name}", name=name))}" camera-controls touch-action="pan-y"
-            disable-zoom disable-pan interaction-prompt="none" auto-rotate auto-rotate-delay="2500" rotation-per-second="25deg"
-            orientation="{MODEL_ORIENT}" camera-orbit="-35deg 78deg 105%" min-camera-orbit="auto 40deg auto" max-camera-orbit="auto 95deg auto"
-            field-of-view="28deg" shadow-intensity="1" shadow-softness="0.8" exposure="1.05" environment-image="neutral"></model-viewer>
-          <p class="tt-hint"><span aria-hidden="true">⟲</span> {T("Drag to spin the car 360°")}</p>
-        </div>
-        <figcaption>{T("3D model made by computer from a photo, so details are softer than in the real photos.")}</figcaption>
-      </figure>
-      <div class="view vphotos" hidden>
-    {hero}
-      </div>
-    </div>
-    <script type="module" src="{up}js/model-viewer.min.js"></script>"""
     years = e(c['years'].replace("today", T("today")))
     body = f"""<article class="wrap car-page">
   <p class="crumbs"><a href="../index.html">{T("All cars")}</a> <span class="sep">›</span> {e(name)}</p>
