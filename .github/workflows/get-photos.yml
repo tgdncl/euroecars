@@ -1,0 +1,29 @@
+name: Get chosen car photos
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "_tools/photos-chosen.json"
+      - "_tools/get_photos.py"
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pillow
+      - run: python _tools/get_photos.py
+      - name: Save the photos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images/cars
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -m "Add chosen car photos"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
