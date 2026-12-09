@@ -231,6 +231,13 @@ def cutouts(c):
     return sorted(out, key=lambda x: x[1].get("order", 99))
 
 
+def main_shot(c):
+    """The one photo shown for a car: the first angled view (not straight-on), hood on the left."""
+    shots = cutouts(c)
+    angled = [x for x in shots if not x[1].get("straight")]
+    return (angled or shots)[:1]
+
+
 def turntable_credit(c, shots):
     name = e(c["make"] + " " + c["model"])
     if len(shots) == 1:
@@ -245,10 +252,19 @@ def turntable_credit(c, shots):
             + " " + "; ".join(parts))
 
 
+def studio_imgs(src, alt, flip, lazy=False):
+    """The car on the studio floor: a soft contact shadow and a faint floor reflection under the photo."""
+    f = " flip" if flip else ""
+    lz = ' loading="lazy"' if lazy else ""
+    return (f'<img class="floor-shadow{f}" src="{src}" alt="" aria-hidden="true"{lz}>'
+            f'<img class="floor-reflection{f}" src="{src}" alt="" aria-hidden="true"{lz}>'
+            f'<img class="car{f}" src="{src}" alt="{e(alt)}"{lz}>')
+
+
 def card_img(c, name, up):
-    shots = cutouts(c)
+    shots = main_shot(c)
     if shots:
-        return f'<span class="studio"><img src="{up}{shots[0][0]}" alt="{e(name)}"{' class="flip"' if shots[0][1].get("flip") else ""} loading="lazy"></span>'
+        return f'<span class="studio">{studio_imgs(up + shots[0][0], name, shots[0][1].get("flip"), lazy=True)}</span>'
     return framed_img(c, c['img'].replace('/1920px-', '/960px-'), name, lazy=True)
 
 
@@ -355,7 +371,7 @@ def build_car(i, c):
         spec(T("How many made"), e(T(c["units"]))),
     ] + ([spec(T("Fast charge time"), charge_value(c), charge_hint(c))] if c["charge_time"] else []))
     about = "".join(f"<p>{e(T(p))}</p>" for p in c["about"])
-    shots = cutouts(c)[:1]   # one photo per car: the first view (front three-quarter, hood on the left)
+    shots = main_shot(c)    # one photo per car: the front three-quarter view, hood on the left
     if len(shots) > 1:
         frames = "".join(
             f'<img src="{up}{rel}" alt="{e(T("{name}, view {n} of {total}", name=name, n=n, total=len(shots)))}"'
@@ -372,7 +388,7 @@ def build_car(i, c):
     </figure>"""
     elif shots:
         hero = f"""<figure>
-      <div class="studio"><img src="{up}{shots[0][0]}" alt="{e(name)}"{' class="flip"' if shots[0][1].get("flip") else ""}></div>
+      <div class="studio">{studio_imgs(up + shots[0][0], name, shots[0][1].get("flip"))}</div>
       <figcaption>{turntable_credit(c, shots)}</figcaption>
     </figure>"""
     else:
@@ -470,7 +486,7 @@ def build_guide():
 
 def build_about():
     credits = "\n".join(
-        f"<li>{turntable_credit(c, cutouts(c)[:1]) if cutouts(c) else credit(c)}.</li>" for c in CARS)
+        f"<li>{turntable_credit(c, main_shot(c)) if cutouts(c) else credit(c)}.</li>" for c in CARS)
     body = f"""<article class="wrap prose-page">
   <h1>{T("About {site}", site=SITE)}</h1>
   <div class="prose">

@@ -137,7 +137,13 @@ figcaption a { color: var(--muted); }
     radial-gradient(ellipse 85% 75% at 50% 42%, #2a6170 0%, #163d47 55%, #0b2329 100%);
 }
 .studio img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.studio img.flip { transform: scaleX(-1); }  /* mirrored so the hood is on the left */
+.studio img { transform: scaleX(var(--sx, 1)); }
+.studio img.flip { --sx: -1; }  /* mirrored so the hood is on the left */
+/* Make the cut-out car stand on the studio floor: the photo's wheels sit on the line at 90% height */
+.studio img.floor-shadow { transform-origin: 50% 90%; transform: scaleX(var(--sx, 1)) scaleY(.05); filter: brightness(0) blur(5px); opacity: .75; }
+.studio img.floor-reflection { transform-origin: 50% 90%; transform: scaleX(var(--sx, 1)) scaleY(-1); opacity: .16; filter: blur(1.5px);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0 62%, #000 90%); mask-image: linear-gradient(180deg, transparent 0 62%, #000 90%); }
+.studio img.car { filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
 .car-hero .studio { border-radius: var(--radius); box-shadow: var(--shadow); }
 
 /* Drag-to-turn viewer */
