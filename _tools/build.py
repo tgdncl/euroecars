@@ -40,6 +40,27 @@ def accel(c):
     return c.get("accel_text") or f'{c["accel"]:g}'
 
 
+def framed_img(c, src, alt, lazy=False, R=2.0, pad=0.035):
+    """An <img> zoomed so the whole car fills a 2:1 frame (nothing of the car is cut off)."""
+    a = c["img_ratio"]
+    x0, y0, x1, y1 = c["car_box"]
+    Y0, Y1, Hh = y0 / a, y1 / a, 1 / a
+    w0, h0 = x1 - x0, Y1 - Y0
+    if w0 / h0 < R:
+        w0 = h0 * R
+    else:
+        h0 = w0 / R
+    # add some breathing room, but never more than the photo has
+    w = max(w0, min(w0 * (1 + 2 * pad), min(1, Hh * R)))
+    h = w / R
+    cx, cy = (x0 + x1) / 2, (Y0 + Y1) / 2
+    left = min(max(cx - w / 2, 0), 1 - w) if w <= 1 else (1 - w) / 2
+    top = min(max(cy - h / 2, 0), Hh - h) if h <= Hh else (Hh - h) / 2
+    style = f"width:{100 / w:.2f}%;left:{-left / w * 100:.2f}%;top:{-top / h * 100:.2f}%"
+    lz = ' loading="lazy"' if lazy else ""
+    return f'<span class="frame"><img src="{e(src)}" alt="{e(alt)}" style="{style}"{lz}></span>'
+
+
 LICENSES = {
     "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
     "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/",
@@ -108,7 +129,7 @@ def card(c):
     name = f'{c["make"]} {c["model"]}'
     return f"""<a class="car-card" href="cars/{c['slug']}.html" data-name="{e(name.lower())} {e(c['type'].lower())} {e(c['country'].lower())}"
    data-price="{c['price_eur']}" data-accel="{c['accel']}" data-power="{c['power_kw']}" data-top="{c['top_kmh'] or 0}">
-  <div class="car-img"><img src="{e(c['img'].replace('/1920px-', '/960px-'))}" alt="{e(name)}" loading="lazy"></div>
+  <div class="car-img">{framed_img(c, c['img'].replace('/1920px-', '/960px-'), name, lazy=True)}</div>
   <div class="car-body">
     <p class="car-make">{e(c['make'])} · {e(c['country'])}</p>
     <h3>{e(c['model'])}</h3>
@@ -206,7 +227,7 @@ def build_car(i, c):
   <p class="crumbs"><a href="../index.html">All cars</a> › {e(name)}</p>
   <div class="car-hero">
     <figure>
-      <a href="{e(c['img_page'])}" title="See the original full-size photo"><img src="{e(c['img'])}" alt="{e(name)}"></a>
+      <a href="{e(c['img_page'])}" title="See the original full-size photo">{framed_img(c, c['img'], name)}</a>
       <figcaption>{credit(c)}</figcaption>
     </figure>
     <div class="car-intro">
