@@ -7,11 +7,13 @@
 # - Prices are rough prices when new, converted to euros where the car was sold in another currency.
 # - Use None where a figure was never published.
 
+# "car_box" = where the car sits in the photo (left, top, right, bottom as fractions);
+# the site zooms each photo so the whole car fills the frame. "img_ratio" = photo width / height.
 # "img" is the 1920px Wikimedia thumbnail; the home page uses the 960px size of the same photo.
 
 CARS = [
     {
-        "slug": "aspark-owl", "make": "Aspark", "model": "Owl", "country": "Japan",
+        "slug": "aspark-owl", "car_box": [0.09, 0.13, 0.97, 0.81], "img_ratio": 1.5, "make": "Aspark", "model": "Owl", "country": "Japan",
         "type": "Hypercar", "years": "2020 – 2024", "built": "Turin, Italy (by Manifattura Automobili Torino)",
         "version": "Owl", "units": "50 planned",
         "range_km": 451, "range_note": "claimed", "battery_kwh": 69, "power_kw": 1456,
@@ -28,7 +30,7 @@ CARS = [
         "img_author": "Matti Blume", "img_license": "CC BY-SA 4.0",
     },
     {
-        "slug": "pininfarina-battista", "make": "Automobili Pininfarina", "model": "Battista", "country": "Italy",
+        "slug": "pininfarina-battista", "car_box": [0.02, 0.07, 0.99, 0.9], "img_ratio": 2.062, "make": "Automobili Pininfarina", "model": "Battista", "country": "Italy",
         "type": "Hypercar", "years": "2022 – 2025", "built": "Cambiano, Italy",
         "version": "Battista", "units": "150",
         "range_km": 500, "range_note": "WLTP", "battery_kwh": 120, "power_kw": 1417,
@@ -45,7 +47,7 @@ CARS = [
         "img_author": "MrWalkr", "img_license": "CC BY-SA 4.0",
     },
     {
-        "slug": "lotus-evija", "make": "Lotus", "model": "Evija", "country": "United Kingdom",
+        "slug": "lotus-evija", "car_box": [0.05, 0.12, 1.0, 0.88], "img_ratio": 1.996, "make": "Lotus", "model": "Evija", "country": "United Kingdom",
         "type": "Hypercar", "years": "2023 – today", "built": "Hethel, Norfolk, England",
         "version": "Evija", "units": "up to 130",
         "range_km": 346, "range_note": "WLTP", "battery_kwh": 93, "power_kw": 1500,
@@ -62,7 +64,7 @@ CARS = [
         "img_author": "Calreyn88", "img_license": "CC BY-SA 4.0",
     },
     {
-        "slug": "rimac-nevera", "make": "Rimac", "model": "Nevera", "country": "Croatia",
+        "slug": "rimac-nevera", "car_box": [0.01, 0.18, 0.97, 0.92], "img_ratio": 1.778, "make": "Rimac", "model": "Nevera", "country": "Croatia",
         "type": "Hypercar", "years": "2022 – 2026", "built": "Sveta Nedelja, Croatia",
         "version": "Nevera", "units": "150",
         "range_km": 490, "range_note": "WLTP", "battery_kwh": 120, "power_kw": 1408,
@@ -79,7 +81,7 @@ CARS = [
         "img_author": "Miroslav.vajdic", "img_license": "CC BY-SA 4.0",
     },
     {
-        "slug": "hispano-suiza-carmen", "make": "Hispano Suiza", "model": "Carmen", "country": "Spain",
+        "slug": "hispano-suiza-carmen", "car_box": [0.07, 0.11, 0.97, 0.97], "img_ratio": 1.412, "make": "Hispano Suiza", "model": "Carmen", "country": "Spain",
         "type": "Grand tourer", "years": "2019 – today", "built": "Barcelona, Spain",
         "version": "Carmen", "units": "19 (+ 5 Carmen Boulogne)",
         "range_km": 400, "range_note": "claimed", "battery_kwh": 80, "power_kw": 750,
@@ -96,7 +98,7 @@ CARS = [
         "img_author": "Calreyn88", "img_license": "CC BY-SA 4.0",
     },
     {
-        "slug": "nio-ep9", "make": "NIO", "model": "EP9", "country": "China",
+        "slug": "nio-ep9", "car_box": [0.05, 0.19, 0.99, 0.93], "img_ratio": 1.993, "make": "NIO", "model": "EP9", "country": "China",
         "type": "Track hypercar", "years": "2016 – 2019", "built": "Hand-built in very small numbers",
         "version": "EP9", "units": "16",
         "range_km": 427, "range_note": "claimed", "battery_kwh": None, "power_kw": 1000,
@@ -113,7 +115,7 @@ CARS = [
         "img_author": "Jengtingchen", "img_license": "CC BY-SA 4.0",
     },
     {
-        "slug": "rolls-royce-spectre", "make": "Rolls-Royce", "model": "Spectre", "country": "United Kingdom",
+        "slug": "rolls-royce-spectre", "car_box": [0.02, 0.05, 0.98, 0.96], "img_ratio": 1.83, "make": "Rolls-Royce", "model": "Spectre", "country": "United Kingdom",
         "type": "Luxury coupé", "years": "2023 – today", "built": "Goodwood, West Sussex, England",
         "version": "Spectre", "units": "built to order",
         "range_km": 517, "range_note": "WLTP", "battery_kwh": 102, "power_kw": 430,
@@ -130,7 +132,7 @@ CARS = [
         "img_author": "User3204", "img_license": "CC BY-SA 4.0",
     },
     {
-        "slug": "cadillac-celestiq", "make": "Cadillac", "model": "Celestiq", "country": "United States",
+        "slug": "cadillac-celestiq", "car_box": [0.19, 0.35, 0.89, 0.99], "img_ratio": 1.5, "make": "Cadillac", "model": "Celestiq", "country": "United States",
         "type": "Luxury saloon", "years": "2024 – today", "built": "Warren, Michigan, USA (by hand)",
         "version": "Celestiq", "units": "a few each week",
         "range_km": 488, "range_note": "EPA", "battery_kwh": 111, "power_kw": 488,
@@ -147,7 +149,7 @@ CARS = [
         "img_author": "John Bauld from Toronto, Canada", "img_license": "CC BY 2.0",
     },
     {
-        "slug": "porsche-taycan-turbo-gt", "make": "Porsche", "model": "Taycan Turbo GT", "country": "Germany",
+        "slug": "porsche-taycan-turbo-gt", "car_box": [0.02, 0.07, 0.99, 0.91], "img_ratio": 1.705, "make": "Porsche", "model": "Taycan Turbo GT", "country": "Germany",
         "type": "Sports saloon", "years": "2024 – today", "built": "Stuttgart-Zuffenhausen, Germany",
         "version": "Taycan Turbo GT", "units": "regular production",
         "range_km": 555, "range_note": "WLTP", "battery_kwh": 97, "power_kw": 760,
@@ -164,7 +166,7 @@ CARS = [
         "img_author": "Alexander Migl", "img_license": "CC BY-SA 4.0",
     },
     {
-        "slug": "lucid-air-sapphire", "make": "Lucid", "model": "Air Sapphire", "country": "United States",
+        "slug": "lucid-air-sapphire", "car_box": [0.07, 0.11, 0.91, 0.81], "img_ratio": 1.5, "make": "Lucid", "model": "Air Sapphire", "country": "United States",
         "type": "Luxury super-saloon", "years": "2023 – today", "built": "Casa Grande, Arizona, USA",
         "version": "Air Sapphire", "units": "regular production",
         "range_km": 687, "range_note": "EPA", "battery_kwh": 118, "power_kw": 920,
@@ -181,7 +183,7 @@ CARS = [
         "img_author": "Matti Blume", "img_license": "CC BY-SA 4.0",
     },
     {
-        "slug": "yangwang-u9", "make": "Yangwang", "model": "U9", "country": "China",
+        "slug": "yangwang-u9", "car_box": [0.12, 0.36, 0.89, 0.84], "img_ratio": 1.333, "make": "Yangwang", "model": "U9", "country": "China",
         "type": "Supercar", "years": "2024 – today", "built": "Shenzhen, China",
         "version": "U9", "units": "limited",
         "range_km": 450, "range_note": "CLTC", "battery_kwh": 80, "power_kw": 960,
@@ -198,7 +200,7 @@ CARS = [
         "img_author": "JustAnotherCarDesigner", "img_license": "CC0",
     },
     {
-        "slug": "maserati-granturismo-folgore", "make": "Maserati", "model": "GranTurismo Folgore", "country": "Italy",
+        "slug": "maserati-granturismo-folgore", "car_box": [0.03, 0.11, 0.97, 0.86], "img_ratio": 1.497, "make": "Maserati", "model": "GranTurismo Folgore", "country": "Italy",
         "type": "Grand tourer", "years": "2023 – today", "built": "Turin (Mirafiori), Italy",
         "version": "GranTurismo Folgore", "units": "regular production",
         "range_km": 450, "range_note": "WLTP", "battery_kwh": 92.5, "power_kw": 560,
