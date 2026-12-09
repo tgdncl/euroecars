@@ -213,3 +213,25 @@ figcaption a { color: var(--muted); }
 
 /* Currency menu: just the sign, no badge or flag */
 .dd-icon { background: none; color: var(--ink); width: auto; min-width: 24px; height: auto; font-size: 1rem; font-weight: 700; }
+
+/* EV guide */
+.guide-hero { padding-bottom: 40px; margin-bottom: 40px; }
+.guide-hero h1 { max-width: 22ch; }
+.guide-hero .lead { margin-bottom: 24px; }
+.g-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.g-chips a { font-size: .85rem; font-weight: 500; color: #e8f3f1; text-decoration: none; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); transition: background .15s, color .15s; }
+.g-chips a:hover { background: var(--accent-light); color: var(--navy); }
+.guide-page { padding-top: 0; }
+.guide-page .guide-grid { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; counter-reset: none; }
+.guide-page .guide-grid section { position: relative; padding: 24px 24px 22px; border-radius: 20px; border: 1px solid var(--line); border-top: 4px solid var(--accent-light); transition: transform .18s, box-shadow .18s; scroll-margin-top: 90px; }
+.guide-page .guide-grid section:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(18,58,68,.08), 0 16px 36px rgba(18,58,68,.12); }
+.guide-page .guide-grid section:target { border-top-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow); }
+.g-num { position: absolute; top: 18px; inset-inline-end: 22px; font-size: 2.2rem; font-weight: 800; line-height: 1; color: var(--accent-soft); letter-spacing: -.02em; }
+.g-tag { display: inline-block; font-size: .8rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 4px 11px; border-radius: 8px; margin-bottom: 12px; }
+.guide-page .guide-grid h2 { margin: 0 0 8px; font-size: 1.2rem; color: var(--navy); }
+.guide-page .guide-grid p { margin: 0; color: var(--muted); line-height: 1.65; }
+.guide-page .guide-grid strong { color: var(--ink); }
+.g-cta { text-align: center; margin: 40px 0 0; }
+.btn { display: inline-block; background: var(--navy); color: #fff; font-weight: 600; text-decoration: none; padding: 12px 26px; border-radius: 12px; transition: background .15s, transform .15s; }
+.btn:hover { background: var(--accent); transform: translateY(-1px); }
+@media (max-width: 760px) { .guide-page .guide-grid { grid-template-columns: 1fr; } }

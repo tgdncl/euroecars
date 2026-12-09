@@ -490,14 +490,28 @@ GUIDE = [
 ]
 
 
+GUIDE_TAGS = ["km", "kWh", "hp · kW", "0–100", "kW", "min", "€", "№", "i"]
+
+
 def build_guide():
-    secs = "\n".join(f"    <section><h2>{T(h)}</h2><p>{T(p)}</p></section>" for h, p in GUIDE)
-    body = f"""<article class="wrap prose-page">
-  <h1>{T("EV guide: what the numbers mean")}</h1>
-  <p class="lead">{T("New to electric cars? Here is every spec on this site in plain words.")}</p>
-  <div class="guide-grid">
-{secs}
+    cards = "\n".join(
+        f'    <section id="g{n}"><span class="g-num">{n:02d}</span><span class="g-tag">{t}</span>'
+        f'<h2>{T(h)}</h2><p>{T(p)}</p></section>'
+        for n, ((h, p), t) in enumerate(zip(GUIDE, GUIDE_TAGS), 1))
+    chips = "".join(f'<a href="#g{n}">{T(h)}</a>' for n, (h, _) in enumerate(GUIDE, 1))
+    body = f"""<div class="hero guide-hero">
+  <div class="wrap">
+    <p class="eyebrow">{T("EV guide")}</p>
+    <h1>{T("EV guide: what the numbers mean")}</h1>
+    <p class="lead">{T("New to electric cars? Here is every spec on this site in plain words.")}</p>
+    <nav class="g-chips" aria-label="{T("EV guide")}">{chips}</nav>
   </div>
+</div>
+<article class="wrap prose-page guide-page">
+  <div class="guide-grid">
+{cards}
+  </div>
+  <p class="g-cta"><a class="btn" href="compare.html">{T("Compare all cars")}</a></p>
 </article>"""
     return page(T("EV guide: what the numbers mean · {site}", site=SITE),
                 T("A simple explanation of electric car specs: range, kWh, kW, charging."), body, "guide.html", "guide")
