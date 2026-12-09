@@ -7,6 +7,7 @@ plain HTML files in the main folder, which can be uploaded as they are.
     python3 _tools/build.py
 """
 import html
+import re
 import os
 import sys
 
@@ -138,6 +139,16 @@ def spec(label, value, hint=""):
     return f'<div class="spec"><p class="spec-label">{e(label)}</p><p class="spec-value">{value}</p>{h}</div>'
 
 
+def charge_value(c):
+    m = re.match(r"about (\d+) min", c["charge_time"])
+    return f'{m.group(1)} <span>min</span>' if m else e(c["charge_time"])
+
+
+def charge_hint(c):
+    m = re.search(r"\((.+)\)", c["charge_time"])
+    return f"Roughly, to charge from {m.group(1)} at a fast charger" if m else ""
+
+
 def build_car(i, c):
     name = f'{c["make"]} {c["model"]}'
     prev_c = CARS[i - 1]
@@ -149,7 +160,7 @@ def build_car(i, c):
         spec("0–100 km/h", f'{c["accel"]} <span>s</span>', "How quickly it accelerates"),
         spec("Top speed", f'{c["top_kmh"]} <span>km/h</span>'),
         spec("Fast charging", f'{c["dc_kw"]} <span>kW</span>', "Peak speed at a public DC fast charger"),
-        spec("Fast charge time", e(c["charge_time"])),
+        spec("Fast charge time", charge_value(c), charge_hint(c)),
         spec("Price from", f'{eur(c["price_eur"])}', "Rough starting price when new"),
     ])
     about = "".join(f"<p>{e(p)}</p>" for p in c["about"])

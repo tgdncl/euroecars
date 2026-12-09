@@ -69,8 +69,8 @@ h2 { margin-top: 2.5rem; font-size: 1.5rem; }
 .car-body h3 { margin: 2px 0 4px; font-size: 1.45rem; }
 .car-tag { margin: 0 0 12px; color: var(--muted); font-size: .95rem; }
 .mini-specs { list-style: none; padding: 0; margin: auto 0 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; font-size: .75rem; color: var(--muted); }
-.mini-specs li { background: var(--bg); border-radius: 10px; padding: 6px 8px; }
-.mini-specs span { display: block; font-size: 1rem; font-weight: 700; color: var(--navy); }
+.mini-specs li { background: var(--bg); border-radius: 10px; padding: 6px 7px; }
+.mini-specs span { display: block; white-space: nowrap; font-size: .95rem; font-weight: 700; color: var(--navy); }
 .car-price { margin: 0; font-weight: 600; color: #007c96; }
 
 /* Car page */
