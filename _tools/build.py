@@ -39,7 +39,7 @@ LANGS = [
 # Exchange rates from 1 euro (mid-market, 9 December 2026). Change them here.
 RATES = {"EUR": 1, "USD": 1.0872, "AED": 3.9927, "PHP": 69.72}
 LOCALES = {"en": "en-GB", "fil": "fil-PH", "ar": "ar-AE-u-nu-latn", "it": "it-IT"}
-CURRENCIES = [("PHP", "₱ PHP"), ("AED", "AED د.إ"), ("EUR", "€ EUR"), ("USD", "$ USD")]
+CURRENCIES = [("PHP", "₱", "Philippine peso"), ("AED", "د.إ", "UAE dirham"), ("EUR", "€", "Euro"), ("USD", "$", "US dollar")]
 
 TR = {}
 for _code, *_ in LANGS[1:]:
@@ -151,7 +151,9 @@ def page(title, desc, body, path, active=""):
         f'{FLAG(up, fl)}<span>{n}</span></a></li>' for c, n, fl, f in LANGS)
     alternates = "\n".join(
         f'<link rel="alternate" hreflang="{c}" href="https://euroecars.com/{f}{path}">' for c, _, _, f in LANGS)
-    cur_opts = "".join(f'<option value="{k}"{" selected" if k == "EUR" else ""}>{n}</option>' for k, n in CURRENCIES)
+    cur_items = "".join(
+        f'<li><button type="button" data-cur="{k}"{" aria-current=\"true\"" if k == "EUR" else ""}>'
+        f'<span class="dd-icon">{sym}</span><span>{k}<small>{T(n)}</small></span></button></li>' for k, sym, n in CURRENCIES)
     rtl = ' dir="rtl"' if L == "ar" else ""
     return f"""<!DOCTYPE html>
 <html lang="{L}"{rtl}>
@@ -179,10 +181,11 @@ def page(title, desc, body, path, active=""):
     <a class="brand" href="{here}index.html"><img src="{up}images/logo.svg" alt="{SITE}" width="722" height="200"></a>
     <nav class="main-nav">{links}</nav>
     <div class="prefs">
-      <label class="currency"><span class="sr-only">{T("Currency")}</span>
-        <select id="currency" aria-label="{T("Currency")}">{cur_opts}</select>
-      </label>
-      <details class="lang">
+      <details class="dd cur">
+        <summary aria-label="{T("Currency")}"><span class="dd-icon" id="cur-sym">€</span><span id="cur-code">EUR</span></summary>
+        <ul>{cur_items}</ul>
+      </details>
+      <details class="dd lang">
         <summary aria-label="{T("Language")}">{FLAG(up, cur[2])}<span>{cur[1]}</span></summary>
         <ul>{langs}</ul>
       </details>
