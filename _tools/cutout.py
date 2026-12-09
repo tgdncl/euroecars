@@ -4,7 +4,9 @@
 Reads _tools/turntable.json ({car slug: [photo, ...]}) and writes
 images/cars/<slug>/<n>.webp: the car alone on a transparent background,
 all scaled and placed the same way so the turntable looks steady.
-Photos that already have a cut-out are skipped.
+It also saves each original photo, untouched, as images/cars/<slug>/<n>-photo.jpg
+(used on the site since the person chose real photos over cut-outs).
+Photos that already have a cut-out or a saved original are skipped.
 """
 import io, json, os, urllib.request
 import numpy as np
@@ -52,6 +54,10 @@ def main():
         folder = os.path.join(ROOT, "images", "cars", slug)
         os.makedirs(folder, exist_ok=True)
         for n, p in enumerate(photos, 1):
+            photo = os.path.join(folder, f"{n}-photo.jpg")
+            if not os.path.exists(photo) and not p.get("skip"):
+                print("saving original", slug, n, flush=True)
+                fetch(p["src"]).save(photo, "JPEG", quality=88, optimize=True, progressive=True)
             path = os.path.join(folder, f"{n}.webp")
             if os.path.exists(path):
                 continue

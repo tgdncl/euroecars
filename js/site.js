@@ -51,76 +51,37 @@
   }
 })();
 
-// 360° car viewer on car pages.
-// The photos run front -> side -> back with the hood on the left; the script adds mirrored
-// copies for the way back round (hood on the right), so dragging spins the car all the way.
-// While dragging it blends smoothly between neighbouring photos, and glides on after you let go.
+// Drag-to-turn car viewer on car pages
 (function () {
-  Array.prototype.forEach.call(document.querySelectorAll(".turntable"), function (t) {
-    var stage = t.querySelector(".tt-stage");
-    var base = Array.prototype.slice.call(stage.querySelectorAll("img"));
-    var frames = base.slice();
-    for (var i = base.length - 1; i >= 0; i--) {
-      if (base[i].hasAttribute("data-straight")) continue;   // a straight-on view looks the same mirrored
-      var m = base[i].cloneNode();
-      m.classList.toggle("flip"); m.classList.remove("on"); m.alt = "";
-      stage.appendChild(m); frames.push(m);
+  var tables = document.querySelectorAll(".turntable");
+  Array.prototype.forEach.call(tables, function (t) {
+    var imgs = t.querySelectorAll(".tt-stage img"), dots = t.querySelectorAll(".tt-dots span");
+    var n = imgs.length, cur = 0, startX = null, startI = 0, STEP = 50;
+    function show(i) {
+      i = ((i % n) + n) % n;
+      if (i === cur) return;
+      imgs[cur].classList.remove("on"); dots[cur] && dots[cur].classList.remove("on");
+      cur = i;
+      imgs[cur].classList.add("on"); dots[cur] && dots[cur].classList.add("on");
+      t.setAttribute("aria-valuenow", cur + 1);
     }
-    var N = frames.length, pos = 0, vel = 0, raf = null, drag = null;
-    frames.forEach(function (f) { if (f.decode) f.decode().catch(function () {}); });  // ready before the first drag
-
-    function render() {
-      var p = ((pos % N) + N) % N, a = Math.floor(p), b = (a + 1) % N, k = p - a;
-      // quick dissolve in the middle of each step, so you mostly see one clean photo
-      k = Math.min(1, Math.max(0, (k - 0.3) / 0.4)); k = k * k * (3 - 2 * k);
-      for (var i = 0; i < N; i++) {
-        var f = frames[i], o = i === a ? 1 : i === b ? k : 0;
-        f.style.opacity = o; f.style.zIndex = i === b ? 2 : i === a ? 1 : 0;
-      }
-      t.setAttribute("aria-valuenow", Math.round(p) % N + 1);
-    }
-    function stepPx() { return Math.max(28, t.clientWidth / N * 0.9); }  // about one full turn per drag across
-    function glide() {
-      raf = null;
-      if (drag) return;
-      if (Math.abs(vel) > 0.004) { pos += vel; vel *= 0.92; }
-      else {                                          // settle on the nearest photo
-        var target = Math.round(pos), dpos = target - pos;
-        if (Math.abs(dpos) < 0.003) { pos = target; render(); return; }
-        pos += dpos * 0.18;
-      }
-      render(); raf = requestAnimationFrame(glide);
-    }
-    function kick() { if (!raf) raf = requestAnimationFrame(glide); }
-
+    function used() { t.classList.add("used"); }
     t.addEventListener("pointerdown", function (ev) {
-      drag = { x: ev.clientX, pos: pos, lastX: ev.clientX, lastT: performance.now() };
-      vel = 0; t.classList.add("dragging");
+      startX = ev.clientX; startI = cur; t.classList.add("dragging");
       t.setPointerCapture && t.setPointerCapture(ev.pointerId);
     });
     t.addEventListener("pointermove", function (ev) {
-      if (!drag) return;
-      var now = performance.now(), dx = ev.clientX - drag.x;
-      if (Math.abs(dx) > 3) t.classList.add("used");
-      pos = drag.pos - dx / stepPx();
-      var dt = Math.max(now - drag.lastT, 1);
-      vel = 0.8 * vel + 0.2 * (-(ev.clientX - drag.lastX) / stepPx()) * (16 / dt);
-      drag.lastX = ev.clientX; drag.lastT = now;
-      render();
+      if (startX === null) return;
+      var d = ev.clientX - startX;
+      if (Math.abs(d) > 4) used();
+      show(startI - Math.round(d / STEP));
     });
-    function end() {
-      if (!drag) return;
-      if (performance.now() - drag.lastT > 80) vel = 0;   // held still before letting go: no glide
-      drag = null; t.classList.remove("dragging"); kick();
-    }
+    function end() { startX = null; t.classList.remove("dragging"); }
     t.addEventListener("pointerup", end); t.addEventListener("pointercancel", end);
     t.addEventListener("keydown", function (ev) {
-      if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") {
-        t.classList.add("used"); vel = 0;
-        pos = Math.round(pos) + (ev.key === "ArrowRight" ? 1 : -1); kick(); ev.preventDefault();
-      }
+      if (ev.key === "ArrowLeft") { used(); show(cur - 1); ev.preventDefault(); }
+      if (ev.key === "ArrowRight") { used(); show(cur + 1); ev.preventDefault(); }
     });
-    render();
   });
 })();
 
