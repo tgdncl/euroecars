@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>euroecars · Famous electric cars of Europe</title>
+<meta name="description" content="A simple knowledge base of famous electric cars in Europe with specs, photos and comparisons.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#123A44">
+<meta property="og:title" content="euroecars · Famous electric cars of Europe">
+<meta property="og:description" content="A simple knowledge base of famous electric cars in Europe with specs, photos and comparisons.">
+<meta property="og:image" content="https://euroecars.com/euroecars-share-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><img src="images/logo.svg" alt="euroecars" width="722" height="200"></a>
+    <nav class="main-nav"><a href="index.html" aria-current="page">All cars</a><a href="compare.html">Compare</a><a href="guide.html">EV guide</a><a href="about.html">About</a></nav>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">The electric car knowledge base</p>
+    <h1>Famous electric cars of Europe, <span>explained simply.</span></h1>
+    <p class="lead">Range, battery, power, charging speed and price for 12 of the most popular and iconic EVs on European roads, side by side.</p>
+    <div class="hero-facts">
+      <a href="cars/mercedes-eqs.html"><span>780 km</span>Longest range · Mercedes-Benz EQS</a>
+      <a href="cars/porsche-taycan.html"><span>3.7 s</span>Quickest 0–100 · Porsche Taycan</a>
+      <a href="cars/renault-5-e-tech.html"><span>€25 000</span>Lowest price · Renault 5 E-Tech</a>
+    </div>
+  </div>
+</section>
+<section class="wrap">
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search a car, brand or country…" aria-label="Search cars">
+    <label>Sort by
+      <select id="sort">
+        <option value="">Our pick</option>
+        <option value="range">Longest range</option>
+        <option value="price">Lowest price</option>
+        <option value="accel">Fastest 0–100</option>
+        <option value="power">Most power</option>
+      </select>
+    </label>
+  </div>
+  <div class="car-grid" id="car-grid">
+<a class="car-card" href="cars/volkswagen-id3.html" data-name="volkswagen id.3 compact hatchback germany"
+   data-range="559" data-price="37000" data-accel="7.9" data-power="170">
+  <div class="car-img"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Volkswagen_ID.3_%282023%29_IMG_7973.jpg/1280px-Volkswagen_ID.3_%282023%29_IMG_7973.jpg" alt="Volkswagen ID.3" loading="lazy"></div>
+  <div class="car-body">
+    <p class="car-make">Volkswagen · Germany</p>
+    <h3>ID.3</h3>
+    <p class="car-tag">The car that started Volkswagen&#x27;s electric era.</p>
+    <ul class="mini-specs">
+      <li><span>559 km</span>range</li>
+      <li><span>7.9 s</span>0–100</li>
+      <li><span>228 hp</span>power</li>
+    </ul>
+    <p class="car-price">from about €37 000</p>
+  </div>
+</a>
+<a class="car-card" href="cars/renault-5-e-tech.html" data-name="renault 5 e-tech small hatchback france"
+   data-range="410" data-price="25000" data-accel="7.9" data-power="110">
+  <div class="car-img"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Renault_5_E-Tech_Electric_DSC_7281.jpg/1280px-Renault_5_E-Tech_Electric_DSC_7281.jpg" alt="Renault 5 E-Tech" loading="lazy"></div>
+  <div class="car-body">
+    <p class="car-make">Renault · France</p>
+    <h3>5 E-Tech</h3>
+    <p class="car-tag">A 1970s icon, reborn as a cheerful city EV.</p>
+    <ul class="mini-specs">
+      <li><span>410 km</span>range</li>
+      <li><span>7.9 s</span>0–100</li>
+      <li><span>148 hp</span>power</li>
+    </ul>
+    <p class="car-price">from about €25 000</p>
+  </div>
+</a>
+<a class="car-card" href="cars/renault-zoe.html" data-name="renault zoe small hatchback france"
+   data-range="395" data-price="35000" data-accel="9.5" data-power="100">
+  <div class="car-img"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/2018_Renault_ZOE.jpg/1280px-2018_Renault_ZOE.jpg" alt="Renault Zoe" loading="lazy"></div>
+  <div class="car-body">
+    <p class="car-make">Renault · France</p>
+    <h3>Zoe</h3>
+    <p class="car-tag">The pioneer that taught Europe to drive electric.</p>
+    <ul class="mini-specs">
+      <li><span>395 km</span>range</li>
+      <li><span>9.5 s</span>0–100</li>
+      <li><span>134 hp</span>power</li>
+    </ul>
+    <p class="car-price">from about €35 000</p>
+  </div>
+</a>
+<a class="car-card" href="cars/porsche-taycan.html" data-name="porsche taycan sports saloon germany"
+   data-range="642" data-price="101000" data-accel="3.7" data-power="440">
+  <div class="car-img"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Porsche_Taycan_4S_1X7A0337.jpg/1280px-Porsche_Taycan_4S_1X7A0337.jpg" alt="Porsche Taycan" loading="lazy"></div>
+  <div class="car-body">
+    <p class="car-make">Porsche · Germany</p>
+    <h3>Taycan</h3>
+    <p class="car-tag">Proof that an electric car can be a real Porsche.</p>
+    <ul class="mini-specs">
+      <li><span>642 km</span>range</li>
+      <li><span>3.7 s</span>0–100</li>
+      <li><span>590 hp</span>power</li>
+    </ul>
+    <p class="car-price">from about €101 000</p>
+  </div>
+</a>
+<a class="car-card" href="cars/bmw-i4.html" data-name="bmw i4 gran coupé (fastback) germany"
+   data-range="590" data-price="57000" data-accel="5.7" data-power="250">
+  <div class="car-img"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/BMW_i4_1X7A6838_%28cropped%29.jpg/1280px-BMW_i4_1X7A6838_%28cropped%29.jpg" alt="BMW i4" loading="lazy"></div>
+  <div class="car-body">
+    <p class="car-make">BMW · Germany</p>
+    <h3>i4</h3>
+    <p class="car-tag">A classic BMW driving feel, without the petrol.</p>
+    <ul class="mini-specs">
+      <li><span>590 km</span>range</li>
+      <li><span>5.7 s</span>0–100</li>
+      <li><span>335 hp</span>power</li>
+    </ul>
+    <p class="car-price">from about €57 000</p>
+  </div>
+</a>
+<a class="car-card" href="cars/mercedes-eqs.html" data-name="mercedes-benz eqs luxury saloon germany"
+   data-range="780" data-price="110000" data-accel="6.2" data-power="245">
+  <div class="car-img"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/2023_Mercedes-Benz_EQS_450%2B_Exclusive_Luxury_-_107kWh_%28332PS%29_Electric_-_Obsidian_Black_-_02-2024%2C_Front.jpg/1280px-2023_Mercedes-Benz_EQS_450%2B_Exclusive_Luxury_-_107kWh_%28332PS%29_Electric_-_Obsidian_Black_-_02-2024%2C_Front.jpg" alt="Mercedes-Benz EQS" loading="lazy"></div>
+  <div class="car-body">
+    <p class="car-make">Mercedes-Benz · Germany</p>
+    <h3>EQS</h3>
+    <p class="car-tag">The electric S-Class, built for very long trips.</p>
+    <ul class="mini-specs">
+      <li><span>780 km</span>range</li>
+      <li><span>6.2 s</span>0–100</li>
+      <li><span>329 hp</span>power</li>
+    </ul>
+    <p class="car-price">from about €110 000</p>
+  </div>
+</a>
+<a class="car-card" href="cars/audi-q4-e-tron.html" data-name="audi q4 e-tron compact suv germany"
+   data-range="562" data-price="50000" data-accel="6.7" data-power="210">
+  <div class="car-img"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Audi_Q4_e-tron_DSC_7183.jpg/1280px-Audi_Q4_e-tron_DSC_7183.jpg" alt="Audi Q4 e-tron" loading="lazy"></div>
+  <div class="car-body">
+    <p class="car-make">Audi · Germany</p>
+    <h3>Q4 e-tron</h3>
+    <p class="car-tag">Audi&#x27;s most popular electric SUV.</p>
+    <ul class="mini-specs">
+      <li><span>562 km</span>range</li>
+      <li><span>6.7 s</span>0–100</li>
+      <li><span>282 hp</span>power</li>
+    </ul>
+    <p class="car-price">from about €50 000</p>
+  </div>
+</a>
+<a class="car-card" href="cars/polestar-2.html" data-name="polestar 2 fastback saloon sweden"
+   data-range="655" data-price="50000" data-accel="6.2" data-power="220">
+  <div class="car-img"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Polestar_2_%28Facelift%29_IMG_9470.jpg/1280px-Polestar_2_%28Facelift%29_IMG_9470.jpg" alt="Polestar 2" loading="lazy"></div>
+  <div class="car-body">
+    <p class="car-make">Polestar · Sweden</p>
+    <h3>2</h3>
+    <p class="car-tag">Clean Scandinavian design with Google built in.</p>
+    <ul class="mini-specs">
+      <li><span>655 km</span>range</li>
+      <li><span>6.2 s</span>0–100</li>
+      <li><span>295 hp</span>power</li>
+    </ul>
+    <p class="car-price">from about €50 000</p>
+  </div>
+</a>
+<a class="car-card" href="cars/volvo-ex30.html" data-name="volvo ex30 small suv sweden"
+   data-range="476" data-price="36000" data-accel="5.3" data-power="200">
+  <div class="car-img"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Volvo_EX30_1X7A1948.jpg/1280px-Volvo_EX30_1X7A1948.jpg" alt="Volvo EX30" loading="lazy"></div>
+  <div class="car-body">
+    <p class="car-make">Volvo · Sweden</p>
+    <h3>EX30</h3>
+    <p class="car-tag">Volvo&#x27;s smallest SUV, and surprisingly quick.</p>
+    <ul class="mini-specs">
+      <li><span>476 km</span>range</li>
+      <li><span>5.3 s</span>0–100</li>
+      <li><span>268 hp</span>power</li>
+    </ul>
+    <p class="car-price">from about €36 000</p>
+  </div>
+</a>
+<a class="car-card" href="cars/skoda-enyaq.html" data-name="škoda enyaq family suv czechia"
+   data-range="580" data-price="45000" data-accel="6.7" data-power="210">
+  <div class="car-img"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/%C5%A0koda_Enyaq_IMG_1190_%28cropped%29.jpg/1280px-%C5%A0koda_Enyaq_IMG_1190_%28cropped%29.jpg" alt="Škoda Enyaq" loading="lazy"></div>
+  <div class="car-body">
+    <p class="car-make">Škoda · Czechia</p>
+    <h3>Enyaq</h3>
+    <p class="car-tag">Lots of space and sensible value for families.</p>
+    <ul class="mini-specs">
+      <li><span>580 km</span>range</li>
+      <li><span>6.7 s</span>0–100</li>
+      <li><span>282 hp</span>power</li>
+    </ul>
+    <p class="car-price">from about €45 000</p>
+  </div>
+</a>
+<a class="car-card" href="cars/fiat-500e.html" data-name="fiat 500e city car italy"
+   data-range="321" data-price="30000" data-accel="9.0" data-power="87">
+  <div class="car-img"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Fiat_500e_%282020%29_Auto_Zuerich_2021_IMG_0604.jpg/1280px-Fiat_500e_%282020%29_Auto_Zuerich_2021_IMG_0604.jpg" alt="Fiat 500e" loading="lazy"></div>
+  <div class="car-body">
+    <p class="car-make">Fiat · Italy</p>
+    <h3>500e</h3>
+    <p class="car-tag">Italian style, made for the city.</p>
+    <ul class="mini-specs">
+      <li><span>321 km</span>range</li>
+      <li><span>9.0 s</span>0–100</li>
+      <li><span>117 hp</span>power</li>
+    </ul>
+    <p class="car-price">from about €30 000</p>
+  </div>
+</a>
+<a class="car-card" href="cars/peugeot-e-208.html" data-name="peugeot e-208 small hatchback france"
+   data-range="410" data-price="33000" data-accel="8.2" data-power="115">
+  <div class="car-img"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Peugeot_e-208_facelift_1X7A2502.jpg/1280px-Peugeot_e-208_facelift_1X7A2502.jpg" alt="Peugeot e-208" loading="lazy"></div>
+  <div class="car-body">
+    <p class="car-make">Peugeot · France</p>
+    <h3>e-208</h3>
+    <p class="car-tag">One of Europe&#x27;s best-selling small electric cars.</p>
+    <ul class="mini-specs">
+      <li><span>410 km</span>range</li>
+      <li><span>8.2 s</span>0–100</li>
+      <li><span>154 hp</span>power</li>
+    </ul>
+    <p class="car-price">from about €33 000</p>
+  </div>
+</a>
+  </div>
+  <p id="no-results" class="muted" hidden>No cars match that search.</p>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <img class="footer-logo" src="images/logo-white.svg" alt="euroecars" width="722" height="200">
+    <p>A friendly guide to famous electric cars in Europe.</p>
+    <p class="small">Specs are for the version named on each page and come from manufacturer figures (WLTP range). Prices are rough starting prices when new and change often. Always check with a dealer before buying. Photos from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, credited on each page and on the <a href="about.html#credits">About</a> page. Last updated December 2026.</p>
+  </div>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>
