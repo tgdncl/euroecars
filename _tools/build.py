@@ -249,7 +249,7 @@ def card_img(c, name, up):
 
 def card(c, up):
     name = f'{c["make"]} {c["model"]}'
-    words = " ".join({c['type'], T(c['type']), c['country'], T(c['country'])}).lower()
+    words = " ".join(sorted({c['type'], T(c['type']), c['country'], T(c['country'])})).lower()
     return f"""<a class="car-card" href="cars/{c['slug']}.html" data-name="{e(name.lower())} {e(words)}"
    data-price="{c['price_eur']}" data-accel="{c['accel']}" data-power="{c['power_kw']}" data-top="{c['top_kmh'] or 0}">
   <div class="car-img">{card_img(c, name, up)}</div>
