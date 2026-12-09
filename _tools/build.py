@@ -36,6 +36,8 @@ LANGS = [
     ("ar", "العربية", "ae", "ar/"),
     ("it", "Italiano", "it", "it/"),
 ]
+# Language menu order, A-Z by English name: Arabic, English, Filipino, Italian
+MENU_ORDER = {"ar": 0, "en": 1, "fil": 2, "it": 3}
 # Exchange rates from 1 euro (mid-market, 9 December 2026). Change them here.
 RATES = {"EUR": 1, "USD": 1.0872, "AED": 3.9927, "PHP": 69.72}
 LOCALES = {"en": "en-GB", "fil": "fil-PH", "ar": "ar-AE-u-nu-latn", "it": "it-IT"}
@@ -148,12 +150,13 @@ def page(title, desc, body, path, active=""):
     cur = next(x for x in LANGS if x[0] == L)
     langs = "".join(
         f'<li><a href="{up}{f}{path}" hreflang="{c}" lang="{c}"{" aria-current=\"true\"" if c == L else ""}>'
-        f'{FLAG(up, fl)}<span>{n}</span></a></li>' for c, n, fl, f in LANGS)
+        f'{FLAG(up, fl)}<span>{n}</span></a></li>'
+        for c, n, fl, f in sorted(LANGS, key=lambda x: MENU_ORDER[x[0]]))  # A-Z by English name
     alternates = "\n".join(
         f'<link rel="alternate" hreflang="{c}" href="https://euroecars.com/{f}{path}">' for c, _, _, f in LANGS)
     cur_items = "".join(
         f'<li><button type="button" data-cur="{k}"{" aria-current=\"true\"" if k == "EUR" else ""}>'
-        f'<span class="dd-icon">{sym}</span><span>{k}<small>{T(n)}</small></span></button></li>' for k, sym, n in CURRENCIES)
+        f'<span class="dd-icon">{sym}</span><span>{k}<small>{T(n)}</small></span></button></li>' for k, sym, n in sorted(CURRENCIES))  # A-Z by code
     rtl = ' dir="rtl"' if L == "ar" else ""
     return f"""<!DOCTYPE html>
 <html lang="{L}"{rtl}>
