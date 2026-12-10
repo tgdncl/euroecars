@@ -216,4 +216,19 @@ CARS = [
         "img_page": "https://commons.wikimedia.org/wiki/File:2023_Maserati_GranTurismo_Folgore_1.jpg",
         "img_author": "Calreyn88", "img_license": "CC0",
     },
+    {
+        "slug": "tesla-roadster", "car_box": [0.05, 0.1, 0.97, 0.9], "img_ratio": 1.47, "make": "Tesla", "model": "Roadster", "country": "United States",
+        "type": "Hypercar", "years": "2028 (planned)", "built": "Texas, USA (planned)",
+        "version": "Roadster (Performance)", "units": "not published",
+        "range_km": 480, "range_note": "claimed", "battery_kwh": None, "power_kw": None,
+        "accel": 1.6, "accel_text": "<1.6", "top_kmh": 370, "dc_kw": None, "charge_time": None,
+        "price_eur": 190000, "price_note": "first announced in 2017, final price not yet set",
+        "tagline": "Tesla's long-awaited electric supercar, still to be built.",
+        "about": [
+            "Tesla first showed the new Roadster in 2017 and finally revealed the production car in October 2026. Customers can reserve one now, but deliveries are not planned until 2028.",
+            "Tesla claims 0 to 60 mph in under 1.6 seconds for the Performance version, a top speed above 230 mph (370 km/h) and more than 300 miles (480 km) of range. These are claims, not tested figures.",
+            "An optional Thrust version adds rocket-style cold-gas thrusters from SpaceX to launch the car even faster, and an invitation-only Rocket version goes further still.",
+        ],
+        "img": "", "img_page": "", "img_author": "", "img_license": "CC BY 2.0",
+    },
 ]
