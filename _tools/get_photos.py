@@ -29,6 +29,7 @@ def main():
     chosen = json.load(open(os.path.join(ROOT, "_tools", "photos-chosen.json")))
     for slug, n in chosen.items():
         folder = os.path.join(ROOT, "images", "cars", slug)
+        os.makedirs(folder, exist_ok=True)
         path = os.path.join(folder, "main.jpg")
         meta = os.path.join(folder, "main.json")
         cands = json.load(open(os.path.join(ROOT, "_tools", "photo-candidates", f"{slug}.json")))

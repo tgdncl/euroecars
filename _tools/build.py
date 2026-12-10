@@ -76,6 +76,11 @@ def hp(kw):
     return round(kw * 1.341)
 
 
+def hp_text(c):
+    """Horsepower for display, or 'n/a' where the maker has not published power."""
+    return f'{nf(hp(c["power_kw"]))} {T("hp")}' if c["power_kw"] else T("n/a")
+
+
 def eur(n):
     """Euro price as text; the page script switches it to the chosen currency."""
     if n >= 1000000:
@@ -291,14 +296,14 @@ def card(c, up):
     name = f'{c["make"]} {c["model"]}'
     words = " ".join(sorted({c['type'], T(c['type']), c['country'], T(c['country'])})).lower()
     return f"""<a class="car-card" href="cars/{c['slug']}.html" data-name="{e(name.lower())} {e(words)}"
-   data-price="{c['price_eur']}" data-accel="{c['accel']}" data-power="{c['power_kw']}" data-top="{c['top_kmh'] or 0}">
+   data-price="{c['price_eur']}" data-accel="{c['accel']}" data-power="{c['power_kw'] or 0}" data-top="{c['top_kmh'] or 0}">
   <div class="car-img">{card_img(c, name, up)}</div>
   <div class="car-body">
     <p class="car-make">{e(c['make'])} · {e(T(c['country']))}</p>
     <h3>{e(c['model'])}</h3>
     <p class="car-tag">{e(T(c['tagline']))}</p>
     <ul class="mini-specs">
-      <li><span>{nf(hp(c['power_kw']))} {T("hp")}</span>{T("power")}</li>
+      <li><span>{hp_text(c)}</span>{T("power")}</li>
       <li><span>{e(accel(c))} {T("s")}</span>0–100</li>
       <li><span>{num(c['top_kmh'], 'km/h')}</span>{T("top speed")}</li>
     </ul>
@@ -312,7 +317,7 @@ def build_index():
     cards = "\n".join(card(c, up) for c in CARS)
     priciest = max(CARS, key=lambda c: c["price_eur"])
     fastest = min(CARS, key=lambda c: c["accel"])
-    strongest = max(CARS, key=lambda c: c["power_kw"])
+    strongest = max(CARS, key=lambda c: c["power_kw"] or 0)
     body = f"""<section class="hero">
   <div class="wrap">
     <p class="eyebrow">{T("The electric hypercar knowledge base")}</p>
@@ -381,7 +386,7 @@ def build_car(i, c):
     pn = T(c["price_note"].capitalize())
     specs = "".join([
         spec(T("Price when new"), eur(c["price_eur"]), pn),
-        spec(T("Power"), f'{nf(hp(c["power_kw"]))} <span>{T("hp")}</span>', f'{nf(c["power_kw"])} kW'),
+        spec(T("Power"), f'{nf(hp(c["power_kw"]))} <span>{T("hp")}</span>' if c["power_kw"] else T("n/a"), f'{nf(c["power_kw"])} kW' if c["power_kw"] else T("not published")),
         spec(T("0–100 km/h"), f'{e(accel(c))} <span>{T("s")}</span>', T("How quickly it accelerates")),
         spec(T("Top speed"), v(c["top_kmh"], "km/h")),
         spec(T("Range"), v(c["range_km"], "km"), rhint),
@@ -415,7 +420,7 @@ def build_car(i, c):
       <a href="{e(c['img_page'])}" title="{T("See the original full-size photo")}">{framed_img(c, c['img'], name)}</a>
       <figcaption>{credit(c)}</figcaption>
     </figure>"""
-    years = e(c['years'].replace("today", T("today")))
+    years = e((T(c['years']) if "planned" in c['years'] else c['years']).replace("today", T("today")))
     body = f"""<article class="wrap car-page">
   <p class="crumbs"><a href="../index.html">{T("All cars")}</a> <span class="sep">›</span> {e(name)}</p>
   <div class="car-hero">
@@ -453,7 +458,7 @@ def build_compare():
     rows = "\n".join(
         f"""<tr><td><a href="cars/{c['slug']}.html">{e(c['make'])} {e(c['model'])}</a></td>"""
         + td(c["price_eur"], eur(c["price_eur"]))
-        + td(c["power_kw"], f"{nf(hp(c['power_kw']))} {T('hp')}")
+        + td(c["power_kw"], hp_text(c))
         + td(c["accel"], f"{e(accel(c))} {T('s')}")
         + td(c["top_kmh"], num(c["top_kmh"], "km/h"))
         + td(c["range_km"], num(c["range_km"], "km"))

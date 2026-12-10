@@ -25,6 +25,7 @@ SEARCH = {
     "lucid-air-sapphire": ["Lucid Air Sapphire", "Lucid Air"],
     "yangwang-u9": ["Yangwang U9"],
     "maserati-granturismo-folgore": ["Maserati GranTurismo Folgore", "Maserati Folgore"],
+    "tesla-roadster": ["Tesla Roadster second generation", "Tesla Roadster 2020 prototype", "Tesla Roadster 2017 prototype", "Tesla Roadster 2026"],
 }
 LIC_OK = ("CC BY-SA 4.0", "CC BY-SA 3.0", "CC BY-SA 2.0", "CC BY 4.0", "CC BY 3.0", "CC BY 2.0", "CC0", "Public domain")
 
@@ -72,6 +73,8 @@ def candidates(term):
 def main():
     os.makedirs(OUT, exist_ok=True)
     for slug, terms in SEARCH.items():
+        if os.path.exists(os.path.join(OUT, f"{slug}.json")):
+            continue    # already searched
         seen, cands = set(), []
         for t in terms:
             for c in candidates(t):
