@@ -420,7 +420,7 @@ def build_car(i, c):
       <a href="{e(c['img_page'])}" title="{T("See the original full-size photo")}">{framed_img(c, c['img'], name)}</a>
       <figcaption>{credit(c)}</figcaption>
     </figure>"""
-    years = e(c['years'].replace("today", T("today")))
+    years = e((T(c['years']) if "planned" in c['years'] else c['years']).replace("today", T("today")))
     body = f"""<article class="wrap car-page">
   <p class="crumbs"><a href="../index.html">{T("All cars")}</a> <span class="sep">›</span> {e(name)}</p>
   <div class="car-hero">
