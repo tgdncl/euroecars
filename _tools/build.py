@@ -89,7 +89,7 @@ def hp(kw):
 
 def hp_text(c):
     """Horsepower for display, or 'n/a' where the maker has not published power."""
-    return f'{nf(hp(c["power_kw"]))} {T("hp")}' if c["power_kw"] else T("n/a")
+    return f'{nf(hp(c["power_kw"]))} {T("hp")}' if c["power_kw"] else "—"
 
 
 def eur(n):
@@ -297,7 +297,9 @@ def photo_of(c):
 def card_img(c, name, up):
     photo = photo_of(c)
     if photo:
-        return f'<span class="photo"><img src="{up}{photo}" alt="{e(name)}" loading="lazy"></span>'
+        # the whole photo, never cropped; a blurred copy fills the spare space behind it
+        return (f'<span class="photo"><img class="ph-bg" src="{up}{photo}" alt="" aria-hidden="true" loading="lazy">'
+                f'<img class="ph-main" src="{up}{photo}" alt="{e(name)}" loading="lazy"></span>')
     shots = main_shot(c)
     if shots:
         return f'<span class="studio">{studio_imgs(up + shots[0][0], name, shots[0][1].get("flip"), lazy=True)}</span>'
@@ -306,13 +308,15 @@ def card_img(c, name, up):
     return framed_img(c, c['img'].replace('/1920px-', '/960px-'), name, lazy=True)
 
 
+SHORT = {"United Kingdom": "UK", "United States": "USA", "United Arab Emirates": "UAE"}
+
+
 def price_line(c):
-    """The price line on a card: price when new, today's value, or why there is no price."""
+    """Bottom of a card: a small label (Price new / Value today) over the price, each on one line."""
     if c["price_eur"] is None:
-        return e(T(c["price_note"].capitalize()))
-    if c["price_label"] == "Estimated value":
-        return T("worth about {price}", price=eur(c["price_eur"]))
-    return T("about {price}", price=eur(c["price_eur"]))
+        return f'<span class="pl">{T("Price")}</span><span class="pv dim">{e(T(c["price_note"].capitalize()))}</span>'
+    label = "Value today" if c["price_label"] == "Estimated value" else "Price new"
+    return f'<span class="pl">{T(label)}</span><span class="pv">{eur(c["price_eur"])}</span>'
 
 
 def card(c, up):
@@ -323,14 +327,15 @@ def card(c, up):
       <li class="wide"><span>{e(c['drivers'])}</span>{T("drivers")}</li>"""
     else:
         minis = f"""<li><span>{hp_text(c)}</span>{T("power")}</li>
-      <li><span>{e(accel(c))}{" " + T("s") if c.get("accel") is not None else ""}</span>0–100</li>
-      <li><span>{num(c['top_kmh'], 'km/h')}</span>{T("top speed")}</li>"""
+      <li><span>{e(accel(c)) + " " + T("s") if c.get("accel") is not None else "—"}</span>0–100</li>
+      <li><span>{num(c['top_kmh'], 'km/h') if c['top_kmh'] is not None else "—"}</span>{T("top speed")}</li>"""
     return f"""<a class="car-card" href="cars/{c['slug']}.html" data-name="{e(name.lower())} {e(words)}"
    data-cat="{c['cat']}" data-price="{c['price_eur'] if c['price_eur'] is not None else -1}" data-accel="{c['accel'] if c['accel'] is not None else 99}" data-power="{c['power_kw'] or 0}" data-top="{c['top_kmh'] or 0}">
   <div class="car-img">{card_img(c, name, up)}</div>
   <div class="car-body">
-    <p class="car-make">{e(c['make'])} · {e(T(c['country']))}{(" · " + e(c['years'])) if c['cat'] in ('classic50', 'classic60') else ""}</p>
+    <p class="car-make">{e(c['make'])}</p>
     <h3>{e(c['model'])}</h3>
+    <p class="car-meta">{e(T(SHORT.get(c['country'], c['country'])))} · {e(c['years'].replace('today', T('today')))}</p>
     <p class="car-tag">{e(T(c['tagline']))}</p>
     <ul class="mini-specs">
       {minis}

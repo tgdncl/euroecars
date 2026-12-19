@@ -125,21 +125,27 @@ h2 { margin-top: 2.5rem; font-size: 1.5rem; }
 .car-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: transform .15s ease, border-color .15s ease; }
 .car-card:hover { transform: translateY(-3px); border-color: var(--red); color: inherit; }
 .car-img { background: #000; }
-.car-img .photo { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: #000; }
-.car-img .photo img { width: 100%; height: 100%; object-fit: contain; transition: transform .3s ease; }  /* whole photo, never cropped */
-.car-card:hover .car-img .photo img { transform: scale(1.03); }
+.car-img .photo { display: block; position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #000; }
+.car-img .photo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.car-img .photo .ph-bg { object-fit: cover; filter: blur(18px) brightness(.55) saturate(1.2); transform: scale(1.2); }
+.car-img .photo .ph-main { object-fit: contain; transition: transform .3s ease; }  /* whole photo, never cropped */
+.car-card:hover .car-img .photo .ph-main { transform: scale(1.03); }
 .frame { display: block; position: relative; aspect-ratio: 2 / 1; overflow: hidden; background: #000; }
 .frame img { position: absolute; max-width: none; height: auto; }
 .car-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
-.car-make { margin: 0; color: var(--muted); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
-.car-body h3 { margin: 2px 0 4px; font-size: 1.4rem; }
-.car-tag { margin: 0 0 12px; color: var(--muted); font-size: .93rem; }
+.car-make { margin: 0; color: var(--red); font-size: .74rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.car-body h3 { margin: 2px 0 2px; font-size: 1.4rem; line-height: 1.15; }
+.car-meta { margin: 0 0 10px; color: var(--muted); font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.car-tag { margin: 0 0 14px; color: #c4c4c4; font-size: .9rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; min-height: 4.35em; }
 .mini-specs { list-style: none; padding: 0; margin: auto 0 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; font-size: .72rem; color: var(--muted); }
 .mini-specs li { background: var(--card-2); border: 1px solid var(--line); border-radius: 9px; padding: 6px 8px; }
 .mini-specs span { display: block; white-space: nowrap; font-size: .93rem; font-weight: 700; color: var(--text); }
 .mini-specs li.wide { grid-column: span 3; }
 .mini-specs li.wide span { white-space: normal; }
-.car-price { margin: 0; font-weight: 700; color: var(--red); }
+.car-price { margin: 0; padding-top: 10px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 1px; }
+.car-price .pl { font-size: .66rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.car-price .pv { font-size: 1.1rem; font-weight: 800; color: var(--red); white-space: nowrap; }
+.car-price .pv.dim { color: var(--text); font-size: .95rem; }
 .no-photo { background: #000 url("../images/logo.png") center / 50% no-repeat; display: block; aspect-ratio: 3 / 2; border-radius: inherit; opacity: .5; }
 
 /* Car page */
@@ -227,7 +233,7 @@ figcaption a { color: var(--muted); }
   .cat-section[data-cat="f1"] .car-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
   .cat-section:not([data-cat="f1"]) .car-body { padding: 14px 14px 16px; }
   .cat-section:not([data-cat="f1"]) .car-body h3 { font-size: 1.2rem; }
-  .cat-section:not([data-cat="f1"]) .car-tag { font-size: .86rem; }
+  .cat-section:not([data-cat="f1"]) .car-tag { font-size: .84rem; }
   .cat-section:not([data-cat="f1"]) .mini-specs { gap: 4px; font-size: .62rem; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr) minmax(0, 1.25fr); }
   .cat-section:not([data-cat="f1"]) .mini-specs li { padding: 5px 6px; min-width: 0; white-space: nowrap; overflow: hidden; }
   .cat-section:not([data-cat="f1"]) .mini-specs span { font-size: .8rem; }
