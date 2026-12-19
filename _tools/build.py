@@ -354,7 +354,7 @@ def build_index():
     body = f"""<section class="hero">
   <div class="wrap">
     <p class="eyebrow">{T("The exotic car knowledge base")}</p>
-    <h1>{T("The world's most exotic cars, <span>explained simply.</span>")}</h1>
+    <h1>{T("The world's most exotic cars, <span>all in one place.</span>")}</h1>
     <p class="lead">{T("{n} of the rarest, fastest and most valuable cars on earth: electric hypercars, one-off coachbuilt cars, legendary classics, today's supercars and every 2026 Formula 1 car. Real photos, key specs, price and the story behind each one.", n=len(CARS))}</p>
     <div class="hero-facts">
       <a href="cars/{priciest['slug']}.html"><span>{eur(priciest['price_eur'])}</span>{T("Most valuable")} · {e(priciest['make'])} {e(priciest['model'])}</a>
@@ -527,7 +527,7 @@ def build_car(i, c):
   </nav>
 </article>"""
     return page(T("{name} · price, specs & story · {site}", name=name, site=SITE),
-                T("{name}: price, power, 0-100, top speed, range and the story behind it, explained simply.", name=name),
+                T("{name}: price, power, 0-100, top speed and the story behind it.", name=name),
                 body, f"cars/{c['slug']}.html")
 
 
