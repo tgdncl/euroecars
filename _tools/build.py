@@ -487,7 +487,7 @@ DRIVERS = {
     "Max Verstappen": (3, "Netherlands", "🇳🇱", 2015, "Four-time World Champion (2021 to 2024) and the youngest driver ever to start an F1 race. With Red Bull since 2016."),
     "Isack Hadjar": (6, "France", "🇫🇷", 2025, "Made his F1 debut with Racing Bulls in 2025 and moves up to Red Bull for 2026."),
     "Liam Lawson": (30, "New Zealand", "🇳🇿", 2023, "Had a short spell at Red Bull in 2025 and now races for sister team Racing Bulls."),
-    "Arvid Lindblad": (None, "United Kingdom", "🇬🇧", 2026, "The rookie of the season, coming through Red Bull's young driver programme."),
+    "Arvid Lindblad": (41, "United Kingdom", "🇬🇧", 2026, "The rookie of the season, coming through Red Bull's young driver programme."),
     "Fernando Alonso": (14, "Spain", "🇪🇸", 2001, "Two-time World Champion (2005 and 2006) and one of the most experienced drivers in history."),
     "Lance Stroll": (18, "Canada", "🇨🇦", 2017, "In F1 since 2017. His father Lawrence Stroll leads the Aston Martin team."),
     "Alexander Albon": (23, "Thailand", "🇹🇭", 2019, "Races under the Thai flag. A Williams driver since 2022 after time at Red Bull."),
