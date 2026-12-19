@@ -3,38 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EV guide: what the numbers mean · euroecars</title>
-<meta name="description" content="A simple explanation of electric car specs: range, kWh, kW, charging.">
+<title>EV guide: how electric cars really work · euroecars</title>
+<meta name="description" content="A friendly guide to electric cars: how they work, what the specs mean, charging, range, batteries and running costs.">
 <link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="alternate" hreflang="en" href="https://euroecars.com/guide.html">
-<link rel="alternate" hreflang="fil" href="https://euroecars.com/fil/guide.html">
-<link rel="alternate" hreflang="ar" href="https://euroecars.com/ar/guide.html">
-<link rel="alternate" hreflang="bn" href="https://euroecars.com/bn/guide.html">
-<link rel="alternate" hreflang="it" href="https://euroecars.com/it/guide.html">
-<meta name="theme-color" content="#123A44">
-<meta property="og:title" content="EV guide: what the numbers mean · euroecars">
-<meta property="og:description" content="A simple explanation of electric car specs: range, kWh, kW, charging.">
+<meta name="theme-color" content="#0B0B0B">
+<meta property="og:title" content="EV guide: how electric cars really work · euroecars">
+<meta property="og:description" content="A friendly guide to electric cars: how they work, what the specs mean, charging, range, batteries and running costs.">
 <meta property="og:image" content="https://euroecars.com/euroecars-share-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-rates='{"EUR": 1, "USD": 1.0872, "AED": 3.9927, "PHP": 69.72}' data-mfmt="€{m} million" data-locale="en-GB">
+<body data-rates='{"EUR": 1, "USD": 1.0872, "AED": 3.9927, "PHP": 69.72}' data-cur="USD" data-mfmt="€{m} million" data-locale="en-GB">
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html"><img src="images/logo.svg" alt="euroecars" width="722" height="200"></a>
-    <nav class="main-nav"><a href="index.html">All cars</a><a href="compare.html">Compare</a><a href="guide.html" aria-current="page">EV guide</a><a href="about.html">About</a></nav>
+    <a class="brand" href="index.html"><img src="images/logo.png" alt="euroecars.com" width="591" height="120"></a>
+    <nav class="main-nav"><a href="index.html">All cars</a><a href="compare.html">Compare</a><a href="drivers.html">Drivers</a><a href="guide.html" aria-current="page">EV guide</a><a href="about.html">About</a></nav>
     <div class="prefs">
       <details class="dd cur">
-        <summary aria-label="Currency"><span class="dd-icon" id="cur-sym">€</span><span id="cur-code">EUR</span></summary>
-        <ul><li><button type="button" data-cur="AED"><span class="dd-icon">د.إ</span><span>AED<small>UAE dirham</small></span></button></li><li><button type="button" data-cur="EUR" aria-current="true"><span class="dd-icon">€</span><span>EUR<small>Euro</small></span></button></li><li><button type="button" data-cur="PHP"><span class="dd-icon">₱</span><span>PHP<small>Philippine peso</small></span></button></li><li><button type="button" data-cur="USD"><span class="dd-icon">$</span><span>USD<small>US dollar</small></span></button></li></ul>
-      </details>
-      <details class="dd lang">
-        <summary aria-label="Language"><img class="flag" src="images/flags/gb.svg" alt="" width="24" height="16"><span>English</span></summary>
-        <ul><li><a href="ar/guide.html" hreflang="ar" lang="ar"><img class="flag" src="images/flags/ae.svg" alt="" width="24" height="16"><span>العربية</span></a></li><li><a href="bn/guide.html" hreflang="bn" lang="bn"><img class="flag" src="images/flags/bd.svg" alt="" width="24" height="16"><span>বাংলা</span></a></li><li><a href="guide.html" hreflang="en" lang="en" aria-current="true"><img class="flag" src="images/flags/gb.svg" alt="" width="24" height="16"><span>English</span></a></li><li><a href="fil/guide.html" hreflang="fil" lang="fil"><img class="flag" src="images/flags/ph.svg" alt="" width="24" height="16"><span>Filipino</span></a></li><li><a href="it/guide.html" hreflang="it" lang="it"><img class="flag" src="images/flags/it.svg" alt="" width="24" height="16"><span>Italiano</span></a></li></ul>
+        <summary aria-label="Currency"><span class="cur-sym" id="cur-sym">$</span><span class="cur-code" id="cur-code">USD</span></summary>
+        <div class="dd-panel">
+          <p class="dd-title">Show prices in</p>
+          <ul><li><button type="button" data-cur="USD" aria-current="true"><span class="cur-sym">$</span><span class="cur-name"><b>USD</b><small>US dollar</small></span><span class="cur-rate">1 € = 1.09 USD</span></button></li><li><button type="button" data-cur="EUR"><span class="cur-sym">€</span><span class="cur-name"><b>EUR</b><small>Euro</small></span><span class="cur-rate"></span></button></li><li><button type="button" data-cur="AED"><span class="cur-sym">AED</span><span class="cur-name"><b>AED</b><small>UAE dirham</small></span><span class="cur-rate">1 € = 3.99 AED</span></button></li><li><button type="button" data-cur="PHP"><span class="cur-sym">₱</span><span class="cur-name"><b>PHP</b><small>Philippine peso</small></span><span class="cur-rate">1 € = 69.72 PHP</span></button></li></ul>
+        </div>
       </details>
     </div>
   </div>
@@ -43,31 +36,77 @@
 <div class="hero guide-hero">
   <div class="wrap">
     <p class="eyebrow">EV guide</p>
-    <h1>EV guide: what the numbers mean</h1>
-    <p class="lead">New to electric cars? Here is every spec on this site in plain words.</p>
-    <nav class="g-chips" aria-label="EV guide"><a href="#g1">Range (km)</a><a href="#g2">Battery (kWh)</a><a href="#g3">Power (hp / kW)</a><a href="#g4">0–100 km/h (seconds)</a><a href="#g5">Fast charging (kW)</a><a href="#g6">Fast charge time</a><a href="#g7">Price when new</a><a href="#g8">How many made</a><a href="#g9">Specs shown for</a></nav>
+    <h1>EV guide: how electric cars really work</h1>
+    <p class="lead">Everything you need to understand the electric cars on this site: how they work, what the numbers mean, how charging and range really behave, and why they are so fast.</p>
+    <nav class="g-chips" aria-label="EV guide"><a href="#how">How an EV works</a><a href="#specs">Reading the specs</a><a href="#charging">Charging</a><a href="#range">Range</a><a href="#fast">Why they&#x27;re so fast</a><a href="#battery">Batteries</a><a href="#cost">Running costs</a><a href="#compare">EV vs hybrid vs petrol</a><a href="#records">Records</a><a href="#faq">Questions</a></nav>
   </div>
 </div>
 <article class="wrap prose-page guide-page">
-  <div class="guide-grid">
-    <section id="g1"><span class="g-num">01</span><span class="g-tag">km</span><h2>Range (km)</h2><p>How far the car can go on a full battery. Each page says which test the number comes from: <strong>WLTP</strong> (Europe), <strong>EPA</strong> (USA, usually the most realistic), <strong>CLTC</strong> (China, usually optimistic) or the maker's own claim. Driven hard, a hypercar goes much less far.</p></section>
-    <section id="g2"><span class="g-num">02</span><span class="g-tag">kWh</span><h2>Battery (kWh)</h2><p>The size of the "fuel tank". A kilowatt-hour (kWh) is a unit of energy. Bigger battery usually means more range, but also a heavier and more expensive car.</p></section>
-    <section id="g3"><span class="g-num">03</span><span class="g-tag">hp · kW</span><h2>Power (hp / kW)</h2><p>How strong the motor is. We show horsepower (hp) because most people know it, with kilowatts (kW) underneath. 1 kW is about 1.34 hp.</p></section>
-    <section id="g4"><span class="g-num">04</span><span class="g-tag">0–100</span><h2>0–100 km/h (seconds)</h2><p>How many seconds the car takes to go from standing still to 100 km/h. Lower is quicker. Electric cars feel fast because all their pulling power is there instantly.</p></section>
-    <section id="g5"><span class="g-num">05</span><span class="g-tag">kW</span><h2>Fast charging (kW)</h2><p>The highest speed the car can charge at a public fast charger (the big ones at motorway stops, called DC chargers). Higher is faster. At home you'll usually charge much slower, overnight, which is cheaper and kinder to the battery.</p></section>
-    <section id="g6"><span class="g-num">06</span><span class="g-tag">min</span><h2>Fast charge time</h2><p>Roughly how long a fast charge takes, usually from 10% to 80%. Charging slows down near full, so most people stop around 80% on trips.</p></section>
-    <section id="g7"><span class="g-num">07</span><span class="g-tag">€</span><h2>Price when new</h2><p>A rough price for the car when new, in euros. Where a car was sold in dollars, pounds or yuan we converted it. Many of these cars were sold out before they were built, and resale prices can be much higher. Use the currency menu at the top to see prices in pesos, dirhams or dollars.</p></section>
-    <section id="g8"><span class="g-num">08</span><span class="g-tag">№</span><h2>How many made</h2><p>Hypercars are often built in tiny, numbered series. Fewer cars usually means a higher price and a car that keeps its value better.</p></section>
-    <section id="g9"><span class="g-num">09</span><span class="g-tag">i</span><h2>Specs shown for</h2><p>Most cars come in several versions (battery sizes, one or two motors). Each car page says which version the numbers are for.</p></section>
-  </div>
+  <section class="chapter" id="how">
+    <div class="ch-head"><span class="ch-num">01</span><h2>How an electric car works</h2></div>
+    <p class="ch-intro">An electric car is simpler than a petrol one. There is no engine with hundreds of moving parts, just three main things working together.</p>
+    <div class="ch-grid"><div class="ch-item"><h3>The battery</h3><p>A big, flat battery pack under the floor stores the energy. It is made of thousands of lithium-ion cells, the same kind of cell as in a phone, only far larger. Its size is measured in kilowatt-hours (kWh), a bit like the size of a fuel tank.</p></div><div class="ch-item"><h3>The motor</h3><p>Electricity from the battery spins one or more electric motors, which turn the wheels. A motor can deliver its full pulling force from the very first turn, which is why even ordinary electric cars feel so quick off the line.</p></div><div class="ch-item"><h3>The brain</h3><p>Software and a power unit called the inverter decide how much power goes to each motor, many times every second. Hypercars with a motor at each wheel use it to steer power to the wheels that have the most grip.</p></div><div class="ch-item"><h3>Getting energy back</h3><p>When you lift off the pedal or brake, the motors work in reverse and act as generators, sending energy back to the battery. This is called regenerative braking, and it is why electric cars can be very efficient in town.</p></div></div>
+    <p class="ch-tip"><b>Good to know</b> Most electric cars have a single gear. Fewer parts means less to break and a smoother, quieter ride.</p>
+  </section>
+  <section class="chapter" id="specs">
+    <div class="ch-head"><span class="ch-num">02</span><h2>Reading the numbers</h2></div>
+    <p class="ch-intro">Every car page shows the same few numbers. Here is what each one tells you, and what it does not.</p>
+    <div class="ch-grid"><div class="ch-item"><h3>Power: hp and kW</h3><p>How strong the motors are. Horsepower (hp) is the number most people know; kilowatts (kW) is the scientific unit. 1 kW is about 1.34 hp. More power usually means a higher top speed and quicker acceleration.</p></div><div class="ch-item"><h3>0–100 km/h</h3><p>How many seconds the car needs to go from standing still to 100 km/h. Lower is better. Electric cars do very well here because the motors deliver their force instantly and the wheels are driven all at once.</p></div><div class="ch-item"><h3>Top speed</h3><p>Not the same as acceleration. Past a certain point the air pushes back harder and harder, so a car that launches like a rocket can still have a modest top speed. Many electric cars limit it to protect the battery and motors.</p></div><div class="ch-item"><h3>Range</h3><p>How far the car can go on a full battery. The same car can have different range numbers depending on the test used (see Range below). Driven hard, a hypercar goes much less far than the number on paper.</p></div><div class="ch-item"><h3>Battery size (kWh)</h3><p>A kilowatt-hour is the energy of 1 kW used for one hour. A bigger battery gives more range, but also more weight and cost.</p></div><div class="ch-item"><h3>Price or value</h3><p>Price when new for modern cars. For rare classics and one-off cars we show a rough estimate of what one is worth today.</p></div></div>
+    <p class="ch-tip"><b>Good to know</b> Compare cars on the Compare page, where you can sort by any of these numbers.</p>
+  </section>
+  <section class="chapter" id="charging">
+    <div class="ch-head"><span class="ch-num">03</span><h2>Charging explained</h2></div>
+    <p class="ch-intro">Charging is the biggest difference in daily life, and the easiest to understand once you know two things: how fast the power flows, and what kind of power it is.</p>
+    <div class="ch-grid"><div class="ch-item"><h3>Slow, medium and fast</h3><p>At home you normally use AC charging, usually 3 to 22 kW, which fills a car overnight. At motorway stops you use DC fast chargers, which feed the battery directly at 50 kW up to 350 kW or more. The faster the charger, the quicker the battery fills, up to what the car itself can accept.</p></div><div class="ch-item"><h3>Why 10 to 80%?</h3><p>A battery charges fastest when it is fairly empty and slows down as it fills, to protect the cells. That is why charge times on this site are quoted from 10 or 20% up to 80%: the last 20% takes about as long as the first 70%.</p></div><div class="ch-item"><h3>The plug</h3><p>The shape of the plug depends on the region. Europe mostly uses Type 2 (AC) and CCS (DC), North America uses the CCS1 and Tesla NACS plugs, China uses GB/T and Japan uses CHAdeMO. Adapters exist, and chargers are becoming more standard.</p></div><div class="ch-item"><h3>Peak power is not average power</h3><p>A car quoted at 270 kW only reaches that number for a short time. What matters on a trip is how quickly it adds range on average, which depends on the battery, its temperature and the charger.</p></div></div>
+    <p class="ch-tip"><b>Good to know</b> For fun: the Lotus Evija was designed to charge at up to 800 kW, far faster than any public charger when it was revealed.</p>
+  </section>
+  <section class="chapter" id="range">
+    <div class="ch-head"><span class="ch-num">04</span><h2>What really decides range</h2></div>
+    <p class="ch-intro">The range on a car&#x27;s page is a lab number. In real life you will usually get less, sometimes a lot less. These are the things that matter.</p>
+    <div class="ch-grid"><div class="ch-item"><h3>Speed</h3><p>The faster you go, the harder the air pushes back, and the power needed rises very quickly. Driving at 130 km/h uses far more energy than at 90 km/h.</p></div><div class="ch-item"><h3>Temperature</h3><p>Cold batteries give less energy, and heating the cabin uses power too. In winter, range can fall noticeably. Many modern cars pre-heat the battery to help.</p></div><div class="ch-item"><h3>Weight and tyres</h3><p>Heavy cars and wide, sticky tyres use more energy. Hypercars have both.</p></div><div class="ch-item"><h3>Driving style</h3><p>Smooth driving and using regenerative braking add range. Full-throttle launches do the opposite.</p></div><div class="ch-item"><h3>Which test?</h3><p>WLTP (used in Europe) is fairly realistic. EPA (USA) is usually the most realistic. CLTC (China) is generous. A maker&#x27;s own claim is the least certain.</p></div></div>
+    <p class="ch-tip"><b>Good to know</b> Rule of thumb: an ordinary electric car uses roughly 15 to 20 kWh per 100 km. A hypercar driven hard can use 25 kWh or more.</p>
+  </section>
+  <section class="chapter" id="fast">
+    <div class="ch-head"><span class="ch-num">05</span><h2>Why electric hypercars are so quick</h2></div>
+    <p class="ch-intro">The quickest accelerating road cars in the world are now electric. It comes down to physics and clever engineering.</p>
+    <div class="ch-grid"><div class="ch-item"><h3>Instant force</h3><p>A petrol engine has to build up revs before it gives its best. An electric motor gives its full pulling force from a standstill, so there is no waiting.</p></div><div class="ch-item"><h3>Power at every wheel</h3><p>Cars like the Rimac Nevera and Pininfarina Battista have a motor at each wheel. A computer adjusts each wheel&#x27;s power many times a second, which keeps the car stable and lets it use all the grip.</p></div><div class="ch-item"><h3>A big battery that can deliver</h3><p>To make 1,900 horsepower the battery has to push out a huge current. Hypercar batteries are built for that, which is why they are so expensive.</p></div><div class="ch-item"><h3>Where it gets hard</h3><p>Weight is the price of speed: the batteries are heavy. Heat is the other limit, because repeated flat-out runs warm the battery and motors until the car has to protect them.</p></div></div>
+    <p class="ch-tip"><b>Good to know</b> Even so, the world&#x27;s quickest-accelerating cars are not always the fastest: some electric hypercars are limited to protect their motors.</p>
+  </section>
+  <section class="chapter" id="battery">
+    <div class="ch-head"><span class="ch-num">06</span><h2>Batteries and how long they last</h2></div>
+    <p class="ch-intro">The battery is the most valuable part of an electric car. A few things are worth knowing.</p>
+    <div class="ch-grid"><div class="ch-item"><h3>Lithium-ion today</h3><p>Nearly every electric car uses lithium-ion cells. They store a lot of energy for their weight and can be charged thousands of times.</p></div><div class="ch-item"><h3>Ageing</h3><p>Batteries slowly lose some capacity over the years, faster if they are often fully charged, left very full or empty, or fast-charged a lot. Many makers guarantee the battery for around 8 years.</p></div><div class="ch-item"><h3>Solid-state: the next step</h3><p>A solid-state battery swaps the liquid inside for a solid material. It promises more energy in the same space and faster charging. It is still very rare. The Estrema Fulminea is one of the cars claiming it.</p></div><div class="ch-item"><h3>Second life</h3><p>When a car battery is no longer good enough for a car, it can still store solar power for homes, and the materials can be recycled.</p></div></div>
+    <p class="ch-tip"><b>Good to know</b> Treat the battery well: avoid sitting at 100% for days, and keep out of extreme heat when you can.</p>
+  </section>
+  <section class="chapter" id="cost">
+    <div class="ch-head"><span class="ch-num">07</span><h2>What does it cost to run?</h2></div>
+    <p class="ch-intro">Electricity is usually cheaper than petrol per kilometre, but the full picture has a few more parts.</p>
+    <div class="ch-grid"><div class="ch-item"><h3>Cost per charge</h3><p>Multiply the battery size by your electricity price. For example, 100 kWh at $0.15 per kWh is about $15 for a full charge at home. Public fast chargers cost more, often two or three times as much.</p></div><div class="ch-item"><h3>Cheaper to maintain</h3><p>No oil changes, no spark plugs and far fewer moving parts. Brakes also last longer thanks to regenerative braking. Tyres can wear faster because of the weight and instant force.</p></div><div class="ch-item"><h3>The catch</h3><p>Electric cars often cost more to buy, and hypercars are in a different league. The big costs here are the battery and the technology, not the electricity.</p></div></div>
+    <p class="ch-tip"><b>Good to know</b> For a car like the Rimac Nevera, the energy bill is the smallest cost of all.</p>
+  </section>
+  <section class="chapter" id="compare">
+    <div class="ch-head"><span class="ch-num">08</span><h2>Electric, hybrid or petrol?</h2></div>
+    <p class="ch-intro">The cars on this site use all of these, so here is how they differ.</p>
+    <div class="ch-grid"><div class="ch-item"><h3>Electric (EV)</h3><p>Battery and motors only. No exhaust, no fuel. All the electric hypercars on this site.</p></div><div class="ch-item"><h3>Hybrid</h3><p>A petrol engine and an electric motor working together, such as the Ferrari F80, McLaren W1 and Lamborghini Temerario. You get the sound and range of an engine with the instant force of a motor.</p></div><div class="ch-item"><h3>Petrol</h3><p>A classic combustion engine, as in the Bugatti W16 or the McLaren F1 LM. No battery, and the engine&#x27;s sound and character are part of the appeal.</p></div><div class="ch-item"><h3>Formula 1 in 2026</h3><p>The 2026 F1 rules changed the sport: a 1.6-litre V6 turbo engine plus a much more powerful electric motor, so that about half of the power now comes from electricity.</p></div></div>
+    <p class="ch-tip"><b>Good to know</b> The same technology is moving from the race track to the road. The hybrid supercars here are the proof.</p>
+  </section>
+  <section class="chapter" id="records">
+    <div class="ch-head"><span class="ch-num">09</span><h2>Electric records on this site</h2></div>
+    <p class="ch-intro">The best electric car on each measure, out of the 15 electric hypercars here. Tap one to see the car.</p>
+    <div class="rec-grid"><a class="rec-card" href="cars/lotus-evija.html"><span class="rc-l">Most powerful</span><span class="rc-v">2,012 hp</span><span class="rc-c">Lotus Evija</span></a><a class="rec-card" href="cars/tesla-roadster.html"><span class="rc-l">Quickest 0–100 km/h</span><span class="rc-v"><1.6 s</span><span class="rc-c">Tesla Roadster</span></a><a class="rec-card" href="cars/aspark-owl.html"><span class="rc-l">Highest top speed</span><span class="rc-v">413 km/h</span><span class="rc-c">Aspark Owl</span></a><a class="rec-card" href="cars/lucid-air-sapphire.html"><span class="rc-l">Longest range</span><span class="rc-v">687 km</span><span class="rc-c">Lucid Air Sapphire</span></a><a class="rec-card" href="cars/pininfarina-battista.html"><span class="rc-l">Biggest battery</span><span class="rc-v">120 kWh</span><span class="rc-c">Automobili Pininfarina Battista</span></a><a class="rec-card" href="cars/lotus-evija.html"><span class="rc-l">Fastest charging</span><span class="rc-v">800 kW</span><span class="rc-c">Lotus Evija</span></a></div>
+  </section>
+  <section class="chapter" id="faq">
+    <div class="ch-head"><span class="ch-num">10</span><h2>Common questions</h2></div>
+    <div class="about-faq"><section><h3>Do electric cars catch fire more than petrol cars?</h3><p>Statistics from several countries suggest they catch fire less often per car than petrol cars. When a battery does burn, though, it is harder to put out.</p></section><section><h3>Are electric cars really better for the planet?</h3><p>Over their whole life they usually produce much less carbon than petrol cars, even counting the battery&#x27;s production, and the gap grows as electricity gets cleaner. Hypercars are built in tiny numbers, so their total effect is small.</p></section><section><h3>Can I charge at home?</h3><p>Yes, with a normal socket (slow) or a wall box (much faster). Most charging is done overnight at home.</p></section><section><h3>What does a battery cost to replace?</h3><p>Many thousands of dollars for an ordinary car, much more for a hypercar. It is rare, as most batteries outlast the car&#x27;s other parts.</p></section><section><h3>Why do the quickest cars use 0–100 km/h?</h3><p>It is the standard measure around the world outside the USA, where 0–60 mph is used. They are close: 60 mph is 97 km/h.</p></section></div>
+  </section>
   <p class="g-cta"><a class="btn" href="compare.html">Compare all cars</a></p>
 </article>
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <img class="footer-logo" src="images/logo-white.svg" alt="euroecars" width="722" height="200">
-    <p>A friendly guide to the world's most exotic electric cars.</p>
-    <p class="small">Specs are the makers' published or claimed figures for the version named on each page. Prices are rough prices when new, converted to euros where needed, and many of these cars were made in tiny numbers or sold by invitation only. Prices in other currencies use exchange rates from December 2026. Photos from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, credited on each page and on the <a href="about.html#credits">About</a> page. Last updated December 2026.</p>
+    <img class="footer-logo" src="images/logo.png" alt="euroecars.com" width="591" height="120">
+    <p>A friendly guide to the world's most exotic cars.</p>
+    <p class="small">Specs are the makers' published or claimed figures. Prices are rough prices when new or, for rare and classic cars, rough estimates of what they are worth today, converted to euros where needed. Prices in other currencies use exchange rates from December 2026. Photos from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, credited under each photo. Last updated December 2026.</p>
   </div>
 </footer>
 <script src="js/site.js"></script>
