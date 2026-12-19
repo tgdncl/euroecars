@@ -477,6 +477,46 @@ def facts_extra(c):
     return "".join(f"<dt>{k}</dt><dd>{e(v)}</dd>" for k, v in rows)
 
 
+# The 2026 Formula 1 drivers: name -> (car number, country, flag, first F1 season, short profile)
+DRIVERS = {
+    "Lando Norris": (1, "United Kingdom", "🇬🇧", 2019, "Won the 2025 World Championship, his first title. He has raced for McLaren since his debut."),
+    "Oscar Piastri": (81, "Australia", "🇦🇺", 2023, "Joined McLaren in 2023 and won his first Grand Prix in 2024. Known for staying calm under pressure."),
+    "George Russell": (63, "United Kingdom", "🇬🇧", 2019, "Started with Williams and has driven for Mercedes since 2022. Won his first Grand Prix in Brazil in 2022."),
+    "Kimi Antonelli": (12, "Italy", "🇮🇹", 2025, "Italian rising star who joined Mercedes in 2025 at just 18, one of the youngest drivers in F1 history."),
+    "Charles Leclerc": (16, "Monaco", "🇲🇨", 2018, "Monaco's home hero, with Ferrari since 2019. One of the fastest qualifiers on the grid."),
+    "Lewis Hamilton": (44, "United Kingdom", "🇬🇧", 2007, "Seven-time World Champion, tied for the most titles ever. Moved from Mercedes to Ferrari for 2025."),
+    "Max Verstappen": (3, "Netherlands", "🇳🇱", 2015, "Four-time World Champion (2021 to 2024) and the youngest driver ever to start an F1 race. With Red Bull since 2016."),
+    "Isack Hadjar": (6, "France", "🇫🇷", 2025, "Made his F1 debut with Racing Bulls in 2025 and moves up to Red Bull for 2026."),
+    "Liam Lawson": (30, "New Zealand", "🇳🇿", 2023, "Had a short spell at Red Bull in 2025 and now races for sister team Racing Bulls."),
+    "Arvid Lindblad": (None, "United Kingdom", "🇬🇧", 2026, "The rookie of the season, coming through Red Bull's young driver programme."),
+    "Fernando Alonso": (14, "Spain", "🇪🇸", 2001, "Two-time World Champion (2005 and 2006) and one of the most experienced drivers in history."),
+    "Lance Stroll": (18, "Canada", "🇨🇦", 2017, "In F1 since 2017. His father Lawrence Stroll leads the Aston Martin team."),
+    "Alexander Albon": (23, "Thailand", "🇹🇭", 2019, "Races under the Thai flag. A Williams driver since 2022 after time at Red Bull."),
+    "Carlos Sainz Jr.": (55, "Spain", "🇪🇸", 2015, "Grand Prix winner who moved from Ferrari to Williams in 2025."),
+    "Pierre Gasly": (10, "France", "🇫🇷", 2017, "Won the 2020 Italian Grand Prix and has driven for Alpine since 2023."),
+    "Franco Colapinto": (43, "Argentina", "🇦🇷", 2024, "Joined F1 with Williams in 2024 and now drives for Alpine."),
+    "Esteban Ocon": (31, "France", "🇫🇷", 2016, "Won the 2021 Hungarian Grand Prix. Drives for Haas, and leaves the team at the end of 2026."),
+    "Oliver Bearman": (87, "United Kingdom", "🇬🇧", 2024, "Impressed on his debut for Ferrari in 2024 and has raced for Haas since 2025."),
+    "Nico Hülkenberg": (27, "Germany", "🇩🇪", 2010, "A veteran in F1 since 2010, now with Audi. Scored his first podium in 2025."),
+    "Gabriel Bortoleto": (5, "Brazil", "🇧🇷", 2025, "Won the Formula 2 title in 2024 and made his F1 debut in 2025."),
+    "Sergio Pérez": (11, "Mexico", "🇲🇽", 2011, "Mexican veteran, a Grand Prix winner with Red Bull, back after a year out to lead Cadillac's first season."),
+    "Valtteri Bottas": (77, "Finland", "🇫🇮", 2013, "Finnish veteran with 10 Grand Prix wins, returning with the new Cadillac team."),
+}
+
+
+def drivers_section(c):
+    """The 'drivers' block on a Formula 1 car page."""
+    out = []
+    for name in [n.strip() for n in c["drivers"].split(",")]:
+        num, country, flag, debut, blurb = DRIVERS[name]
+        n = f'<span class="drv-num">{num}</span>' if num else '<span class="drv-num rookie">NEW</span>'
+        out.append(f"""<div class="drv">{n}<div><h3>{e(name)}</h3>
+        <p class="drv-meta"><span aria-hidden="true">{flag}</span> {e(country)} · F1 since {debut}</p><p>{e(blurb)}</p></div></div>""")
+    return f"""<h2>{T("The drivers")}</h2>
+  <div class="drv-grid">{"".join(out)}</div>"""
+
+
+
 def build_car(i, c):
     up = root(1)
     name = f'{c["make"]} {c["model"]}'
@@ -549,6 +589,7 @@ def build_car(i, c):
   </div>
   <h2>{T("Key specs")}</h2>
   <div class="spec-grid">{specs}</div>
+  {drivers_section(c) if c["cat"] == "f1" else ""}
   <h2>{T("About the {name}", name=e(name))}</h2>
   <div class="prose">{about}</div>
   <nav class="pager">
