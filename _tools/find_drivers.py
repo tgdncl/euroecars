@@ -45,11 +45,46 @@ def search(term):
     return out
 
 
+CATEGORY = {"Carlos Sainz Jr": "Carlos Sainz Jr.", "Kimi Antonelli": "Andrea Kimi Antonelli"}
+FILES = {"kimi-antonelli": ["File:Kimi Antonelli at the 2025 US Grand Prix in Austin, TX (cropped).jpg"],
+         "isack-hadjar": ["File:Isack Hadjar 2025.png"]}
+
+
+def info(pages):
+    out = []
+    for p in pages:
+        ii = (p.get("imageinfo") or [{}])[0]
+        w, h = ii.get("width", 0), ii.get("height", 0)
+        md = ii.get("extmetadata", {})
+        lic = strip(md.get("LicenseShortName", {}).get("value"))
+        if w < 500 or h < 500 or not any(lic.startswith(x) for x in LIC_OK):
+            continue
+        out.append({"title": p["title"], "page": ii.get("descriptionurl"), "src": ii.get("thumburl"),
+                    "author": strip(md.get("Artist", {}).get("value"))[:80], "license": lic, "w": w, "h": h})
+    return out
+
+
+def by_title(titles):
+    d = get({"action": "query", "titles": "|".join(titles), "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 1200})
+    return info((d.get("query", {}).get("pages", {}) or {}).values())
+
+
+def subcategories(name):
+    d = get({"action": "query", "list": "categorymembers", "cmtitle": "Category:" + name, "cmtype": "subcat", "cmlimit": 30})
+    return [m["title"][len("Category:"):] for m in d.get("query", {}).get("categorymembers", [])]
+
+
 def category(name):
     """Files in Commons' own category for this person, which are almost all photos of them."""
-    d = get({"action": "query", "generator": "categorymembers", "gcmtitle": "Category:" + name, "gcmtype": "file", "gcmlimit": 60,
-             "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 1200})
     out = []
+    for cat in [name] + [c for c in subcategories(name) if any(k in c.lower() for k in ("20", "portrait", "photo", "grand prix"))][:6]:
+        d = get({"action": "query", "generator": "categorymembers", "gcmtitle": "Category:" + cat, "gcmtype": "file", "gcmlimit": 60,
+                 "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 1200})
+        out += info((d.get("query", {}).get("pages", {}) or {}).values())
+    seen_t = set()
+    out = [c for c in out if not (c["title"] in seen_t or seen_t.add(c["title"]))]
+    return sorted(out, key=lambda c: (c["h"] < c["w"] * 0.9, -c["w"] * c["h"]))
+    for p in []:
     for p in (d.get("query", {}).get("pages", {}) or {}).values():
         ii = (p.get("imageinfo") or [{}])[0]
         w, h = ii.get("width", 0), ii.get("height", 0)
@@ -70,8 +105,9 @@ def main():
         if os.path.exists(os.path.join(OUT, f"{slug}.json")):
             continue
         seen, cands = set(), []
-        for c in category(name.replace(" Jr", "")):
-            seen.add(c["title"]); cands.append(c)
+        for c in (by_title(FILES[slug]) if slug in FILES else []) + category(CATEGORY.get(name.replace(" Jr", ""), name.replace(" Jr", ""))):
+            if c["title"] not in seen:
+                seen.add(c["title"]); cands.append(c)
         for t in (name, name + " Formula 1") if len(cands) < 8 else ():
             for c in search(t):
                 if c["title"] not in seen:
