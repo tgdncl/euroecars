@@ -3,7 +3,7 @@
 Runs on GitHub Actions (the build computer can't reach Wikimedia). Output per driver:
   _tools/driver-candidates/<slug>.jpg / .json
 """
-import io, json, os, re, sys, time, urllib.parse
+import io, json, os, re, subprocess, sys, time, urllib.parse
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from find_photos import fetch, get, strip, LIC_OK
@@ -51,13 +51,13 @@ def main():
         if os.path.exists(os.path.join(OUT, f"{slug}.json")):
             continue
         seen, cands = set(), []
-        for t in (name, name + " Formula 1", name.split()[-1]):
+        for t in (name, name + " Formula 1"):
             for c in search(t):
                 if c["title"] not in seen:
                     seen.add(c["title"]); cands.append(c)
             if len(cands) >= 12:
                 break
-        cands = cands[:24]
+        cands = cands[:18]
         tiles = []
         for i, c in enumerate(cands, 1):
             try:
@@ -76,6 +76,11 @@ def main():
         sheet.save(os.path.join(OUT, f"{slug}.jpg"), quality=80)
         json.dump(cands, open(os.path.join(OUT, f"{slug}.json"), "w"), indent=1, ensure_ascii=False)
         print(slug, len(cands), flush=True)
+        if os.environ.get("CI"):   # save after every driver so progress is visible and never lost
+            ref = os.environ.get("GITHUB_REF_NAME", "main")
+            subprocess.run("git config user.name github-actions[bot] && git config user.email 41898282+github-actions[bot]@users.noreply.github.com"
+                           f" && git add _tools/driver-candidates && git commit -qm 'Driver photo sheet: {slug}'"
+                           f" && git pull -q --rebase origin {ref} && git push -q origin HEAD:{ref}", shell=True, cwd=ROOT)
 
 
 if __name__ == "__main__":
