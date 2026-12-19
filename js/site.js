@@ -1,32 +1,53 @@
 // Small helpers for euroecars.com: search + sort on the home page, sortable compare table.
 (function () {
-  var grid = document.getElementById("car-grid");
-  if (grid) {
-    var cards = Array.prototype.slice.call(grid.children);
+  var list = document.getElementById("car-list");
+  if (list) {
+    var sections = Array.prototype.slice.call(list.querySelectorAll(".cat-section"));
+    var grids = sections.map(function (s) { return s.querySelector(".car-grid"); });
+    var original = grids.map(function (g) { return Array.prototype.slice.call(g.children); });
     var search = document.getElementById("search");
     var sort = document.getElementById("sort");
     var none = document.getElementById("no-results");
+    var chips = Array.prototype.slice.call(document.querySelectorAll(".chips .chip"));
+    var cat = "";
     var update = function () {
       var q = search.value.trim().toLowerCase();
       var key = sort.value;
-      var list = cards.slice();
-      if (key) {
-        var asc = key === "cheap" || key === "accel";
-        var field = key === "cheap" ? "price" : key;
-        list.sort(function (a, b) {
-          var x = parseFloat(a.dataset[field]), y = parseFloat(b.dataset[field]);
-          return asc ? x - y : y - x;
-        });
-      }
       var shown = 0;
-      list.forEach(function (c) {
-        var match = !q || c.dataset.name.indexOf(q) !== -1;
-        c.hidden = !match;
-        if (match) shown++;
-        grid.appendChild(c);
+      sections.forEach(function (sec, i) {
+        var cards = original[i].slice();
+        if (key) {
+          var asc = key === "cheap" || key === "accel";
+          var field = key === "cheap" ? "price" : key;
+          cards.sort(function (a, b) {
+            var x = parseFloat(a.dataset[field]), y = parseFloat(b.dataset[field]);
+            if (field === "price" && (x < 0 || y < 0)) return y - x;   // no price: always last
+            return asc ? x - y : y - x;
+          });
+        }
+        var inSec = 0;
+        cards.forEach(function (c) {
+          var match = (!q || c.dataset.name.indexOf(q) !== -1);
+          c.hidden = !match;
+          if (match) inSec++;
+          grids[i].appendChild(c);
+        });
+        sec.hidden = inSec === 0 || (cat && sec.dataset.cat !== cat);
+        if (!sec.hidden) shown += inSec;
       });
       none.hidden = shown > 0;
     };
+    chips.forEach(function (ch) {
+      ch.addEventListener("click", function () {
+        cat = ch.dataset.cat;
+        chips.forEach(function (x) { x.classList.toggle("on", x === ch); x.setAttribute("aria-pressed", x === ch); });
+        update();
+      });
+    });
+    if (location.hash) {
+      var h = location.hash.slice(1);
+      chips.forEach(function (ch) { if (ch.dataset.cat === h) ch.click(); });
+    }
     search.addEventListener("input", update);
     sort.addEventListener("change", update);
   }

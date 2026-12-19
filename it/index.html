@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>euroecars · Le auto elettriche più esotiche del mondo</title>
-<meta name="description" content="Una semplice guida alle auto elettriche più esotiche e costose del mondo, con foto vere, dati tecnici e storie.">
+<title>euroecars · The world&#x27;s most exotic cars</title>
+<meta name="description" content="A simple knowledge base of the world&#x27;s most exotic and expensive cars: electric hypercars, rare classics, supercars and 2026 F1 cars, with real photos, specs and stories.">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
@@ -16,8 +16,8 @@
 <link rel="alternate" hreflang="bn" href="https://euroecars.com/bn/index.html">
 <link rel="alternate" hreflang="it" href="https://euroecars.com/it/index.html">
 <meta name="theme-color" content="#123A44">
-<meta property="og:title" content="euroecars · Le auto elettriche più esotiche del mondo">
-<meta property="og:description" content="Una semplice guida alle auto elettriche più esotiche e costose del mondo, con foto vere, dati tecnici e storie.">
+<meta property="og:title" content="euroecars · The world&#x27;s most exotic cars">
+<meta property="og:description" content="A simple knowledge base of the world&#x27;s most exotic and expensive cars: electric hypercars, rare classics, supercars and 2026 F1 cars, with real photos, specs and stories.">
 <meta property="og:image" content="https://euroecars.com/euroecars-share-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../css/style.css">
@@ -42,11 +42,11 @@
 <main>
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">La guida alle hypercar elettriche</p>
-    <h1>Le auto elettriche più esotiche del mondo, <span>spiegate in modo semplice.</span></h1>
-    <p class="lead">13 delle auto elettriche più rare, veloci e costose mai costruite, dalle gran turismo da <span class="money" data-eur="200000">€200.000</span> alle hypercar da <span class="money" data-eur="2500000">2,5 milioni di €</span>. Foto vere, dati principali e la storia di ognuna.</p>
+    <p class="eyebrow">The exotic car knowledge base</p>
+    <h1>The world's most exotic cars, <span>explained simply.</span></h1>
+    <p class="lead">49 of the rarest, fastest and most valuable cars on earth: electric hypercars, one-off coachbuilt cars, legendary classics, today's supercars and every 2026 Formula 1 car. Real photos, key specs, price and the story behind each one.</p>
     <div class="hero-facts">
-      <a href="cars/aspark-owl.html"><span><span class="money" data-eur="2500000">2,5 milioni di €</span></span>Più costosa · Aspark Owl</a>
+      <a href="cars/ferrari-250-gto.html"><span><span class="money" data-eur="55190000">55,2 milioni di €</span></span>Most valuable · Ferrari 250 GTO</a>
       <a href="cars/tesla-roadster.html"><span>&lt;1.6 s</span>0–100 più rapida · Tesla Roadster</a>
       <a href="cars/lotus-evija.html"><span>2.012 CV</span>Più potente · Lotus Evija</a>
     </div>
@@ -55,9 +55,10 @@
 <section class="wrap">
   <div class="toolbar">
     <input id="search" type="search" placeholder="Cerca un'auto, una marca o un paese…" aria-label="Cerca auto">
-    <label>Ordina per
+    <label class="sort">Ordina per
       <select id="sort">
-        <option value="">Più costosa</option>
+        <option value="">By section</option>
+        <option value="price">Più costosa</option>
         <option value="accel">0–100 più rapida</option>
         <option value="power">Più potente</option>
         <option value="top">Velocità massima più alta</option>
@@ -65,9 +66,13 @@
       </select>
     </label>
   </div>
-  <div class="car-grid" id="car-grid">
-<a class="car-card" href="cars/aspark-owl.html" data-name="aspark owl giappone hypercar japan"
-   data-price="2500000" data-accel="1.72" data-power="1456" data-top="413">
+  <div class="chips" role="group" aria-label="Sections"><button type="button" class="chip on" data-cat="">All</button><button type="button" class="chip" data-cat="electric">Electric hypercars</button><button type="button" class="chip" data-cat="hyper">Ultra-rare hypercars</button><button type="button" class="chip" data-cat="super">Supercars</button><button type="button" class="chip" data-cat="classic60">1960s sports classics</button><button type="button" class="chip" data-cat="classic50">Pre-war & 1950s icons</button><button type="button" class="chip" data-cat="f1">Formula 1 cars 2026</button></div>
+  <div id="car-list">
+  <section class="cat-section" id="electric" data-cat="electric">
+    <div class="cat-head"><h2>Electric hypercars</h2><p>The rarest, fastest and most expensive electric cars. <span class="cat-count">13 cars</span></p></div>
+    <div class="car-grid">
+<a class="car-card" href="cars/aspark-owl.html" data-name="aspark owl  giappone hypercar japan"
+   data-cat="electric" data-price="2500000" data-accel="1.72" data-power="1456" data-top="413">
   <div class="car-img"><span class="photo"><img src="../images/cars/aspark-owl/main.jpg" alt="Aspark Owl" loading="lazy"></span></div>
   <div class="car-body">
     <p class="car-make">Aspark · Giappone</p>
@@ -81,8 +86,8 @@
     <p class="car-price">circa <span class="money" data-eur="2500000">2,5 milioni di €</span></p>
   </div>
 </a>
-<a class="car-card" href="cars/pininfarina-battista.html" data-name="automobili pininfarina battista hypercar italia italy"
-   data-price="2200000" data-accel="1.89" data-power="1417" data-top="358">
+<a class="car-card" href="cars/pininfarina-battista.html" data-name="automobili pininfarina battista  hypercar italia italy"
+   data-cat="electric" data-price="2200000" data-accel="1.89" data-power="1417" data-top="358">
   <div class="car-img"><span class="photo"><img src="../images/cars/pininfarina-battista/main.jpg" alt="Automobili Pininfarina Battista" loading="lazy"></span></div>
   <div class="car-body">
     <p class="car-make">Automobili Pininfarina · Italia</p>
@@ -96,8 +101,8 @@
     <p class="car-price">circa <span class="money" data-eur="2200000">2,2 milioni di €</span></p>
   </div>
 </a>
-<a class="car-card" href="cars/lotus-evija.html" data-name="lotus evija hypercar regno unito united kingdom"
-   data-price="2100000" data-accel="2.9" data-power="1500" data-top="349">
+<a class="car-card" href="cars/lotus-evija.html" data-name="lotus evija  hypercar regno unito united kingdom"
+   data-cat="electric" data-price="2100000" data-accel="2.9" data-power="1500" data-top="349">
   <div class="car-img"><span class="photo"><img src="../images/cars/lotus-evija/main.jpg" alt="Lotus Evija" loading="lazy"></span></div>
   <div class="car-body">
     <p class="car-make">Lotus · Regno Unito</p>
@@ -111,8 +116,8 @@
     <p class="car-price">circa <span class="money" data-eur="2100000">2,1 milioni di €</span></p>
   </div>
 </a>
-<a class="car-card" href="cars/rimac-nevera.html" data-name="rimac nevera croatia croazia hypercar"
-   data-price="2000000" data-accel="1.82" data-power="1408" data-top="412">
+<a class="car-card" href="cars/rimac-nevera.html" data-name="rimac nevera  croatia croazia hypercar"
+   data-cat="electric" data-price="2000000" data-accel="1.82" data-power="1408" data-top="412">
   <div class="car-img"><span class="photo"><img src="../images/cars/rimac-nevera/main.jpg" alt="Rimac Nevera" loading="lazy"></span></div>
   <div class="car-body">
     <p class="car-make">Rimac · Croazia</p>
@@ -126,8 +131,8 @@
     <p class="car-price">circa <span class="money" data-eur="2000000">2 milioni di €</span></p>
   </div>
 </a>
-<a class="car-card" href="cars/hispano-suiza-carmen.html" data-name="hispano suiza carmen gran turismo grand tourer spagna spain"
-   data-price="1500000" data-accel="2.7" data-power="750" data-top="290">
+<a class="car-card" href="cars/hispano-suiza-carmen.html" data-name="hispano suiza carmen  gran turismo grand tourer spagna spain"
+   data-cat="electric" data-price="1500000" data-accel="2.7" data-power="750" data-top="290">
   <div class="car-img"><span class="photo"><img src="../images/cars/hispano-suiza-carmen/main.jpg" alt="Hispano Suiza Carmen" loading="lazy"></span></div>
   <div class="car-body">
     <p class="car-make">Hispano Suiza · Spagna</p>
@@ -141,8 +146,8 @@
     <p class="car-price">circa <span class="money" data-eur="1500000">1,5 milioni di €</span></p>
   </div>
 </a>
-<a class="car-card" href="cars/nio-ep9.html" data-name="nio ep9 china cina hypercar da pista track hypercar"
-   data-price="1400000" data-accel="2.7" data-power="1000" data-top="313">
+<a class="car-card" href="cars/nio-ep9.html" data-name="nio ep9  china cina hypercar da pista track hypercar"
+   data-cat="electric" data-price="1400000" data-accel="2.7" data-power="1000" data-top="313">
   <div class="car-img"><span class="photo"><img src="../images/cars/nio-ep9/main.jpg" alt="NIO EP9" loading="lazy"></span></div>
   <div class="car-body">
     <p class="car-make">NIO · Cina</p>
@@ -156,8 +161,8 @@
     <p class="car-price">circa <span class="money" data-eur="1400000">1,4 milioni di €</span></p>
   </div>
 </a>
-<a class="car-card" href="cars/rolls-royce-spectre.html" data-name="rolls-royce spectre coupé di lusso luxury coupé regno unito united kingdom"
-   data-price="420000" data-accel="4.5" data-power="430" data-top="250">
+<a class="car-card" href="cars/rolls-royce-spectre.html" data-name="rolls-royce spectre  coupé di lusso luxury coupé regno unito united kingdom"
+   data-cat="electric" data-price="420000" data-accel="4.5" data-power="430" data-top="250">
   <div class="car-img"><span class="photo"><img src="../images/cars/rolls-royce-spectre/main.jpg" alt="Rolls-Royce Spectre" loading="lazy"></span></div>
   <div class="car-body">
     <p class="car-make">Rolls-Royce · Regno Unito</p>
@@ -171,8 +176,8 @@
     <p class="car-price">circa <span class="money" data-eur="420000">€420.000</span></p>
   </div>
 </a>
-<a class="car-card" href="cars/cadillac-celestiq.html" data-name="cadillac celestiq berlina di lusso luxury saloon stati uniti united states"
-   data-price="320000" data-accel="3.8" data-power="488" data-top="0">
+<a class="car-card" href="cars/cadillac-celestiq.html" data-name="cadillac celestiq  berlina di lusso luxury saloon stati uniti united states"
+   data-cat="electric" data-price="320000" data-accel="3.8" data-power="488" data-top="0">
   <div class="car-img"><span class="photo"><img src="../images/cars/cadillac-celestiq/main.jpg" alt="Cadillac Celestiq" loading="lazy"></span></div>
   <div class="car-body">
     <p class="car-make">Cadillac · Stati Uniti</p>
@@ -186,8 +191,8 @@
     <p class="car-price">circa <span class="money" data-eur="320000">€320.000</span></p>
   </div>
 </a>
-<a class="car-card" href="cars/porsche-taycan-turbo-gt.html" data-name="porsche taycan turbo gt berlina sportiva germania germany sports saloon"
-   data-price="240000" data-accel="2.3" data-power="760" data-top="290">
+<a class="car-card" href="cars/porsche-taycan-turbo-gt.html" data-name="porsche taycan turbo gt  berlina sportiva germania germany sports saloon"
+   data-cat="electric" data-price="240000" data-accel="2.3" data-power="760" data-top="290">
   <div class="car-img"><span class="photo"><img src="../images/cars/porsche-taycan-turbo-gt/main.jpg" alt="Porsche Taycan Turbo GT" loading="lazy"></span></div>
   <div class="car-body">
     <p class="car-make">Porsche · Germania</p>
@@ -201,8 +206,8 @@
     <p class="car-price">circa <span class="money" data-eur="240000">€240.000</span></p>
   </div>
 </a>
-<a class="car-card" href="cars/lucid-air-sapphire.html" data-name="lucid air sapphire luxury super-saloon stati uniti super-berlina di lusso united states"
-   data-price="230000" data-accel="2.0" data-power="920" data-top="330">
+<a class="car-card" href="cars/lucid-air-sapphire.html" data-name="lucid air sapphire  luxury super-saloon stati uniti super-berlina di lusso united states"
+   data-cat="electric" data-price="230000" data-accel="2.0" data-power="920" data-top="330">
   <div class="car-img"><span class="photo"><img src="../images/cars/lucid-air-sapphire/main.jpg" alt="Lucid Air Sapphire" loading="lazy"></span></div>
   <div class="car-body">
     <p class="car-make">Lucid · Stati Uniti</p>
@@ -216,8 +221,8 @@
     <p class="car-price">circa <span class="money" data-eur="230000">€230.000</span></p>
   </div>
 </a>
-<a class="car-card" href="cars/yangwang-u9.html" data-name="yangwang u9 china cina supercar"
-   data-price="220000" data-accel="2.36" data-power="960" data-top="391">
+<a class="car-card" href="cars/yangwang-u9.html" data-name="yangwang u9  china cina supercar"
+   data-cat="electric" data-price="220000" data-accel="2.36" data-power="960" data-top="391">
   <div class="car-img"><span class="photo"><img src="../images/cars/yangwang-u9/main.jpg" alt="Yangwang U9" loading="lazy"></span></div>
   <div class="car-body">
     <p class="car-make">Yangwang · Cina</p>
@@ -231,8 +236,8 @@
     <p class="car-price">circa <span class="money" data-eur="220000">€220.000</span></p>
   </div>
 </a>
-<a class="car-card" href="cars/maserati-granturismo-folgore.html" data-name="maserati granturismo folgore gran turismo grand tourer italia italy"
-   data-price="205000" data-accel="2.7" data-power="560" data-top="325">
+<a class="car-card" href="cars/maserati-granturismo-folgore.html" data-name="maserati granturismo folgore  gran turismo grand tourer italia italy"
+   data-cat="electric" data-price="205000" data-accel="2.7" data-power="560" data-top="325">
   <div class="car-img"><span class="photo"><img src="../images/cars/maserati-granturismo-folgore/3-photo.jpg" alt="Maserati GranTurismo Folgore" loading="lazy"></span></div>
   <div class="car-body">
     <p class="car-make">Maserati · Italia</p>
@@ -246,8 +251,8 @@
     <p class="car-price">circa <span class="money" data-eur="205000">€205.000</span></p>
   </div>
 </a>
-<a class="car-card" href="cars/tesla-roadster.html" data-name="tesla roadster hypercar stati uniti united states"
-   data-price="190000" data-accel="1.6" data-power="0" data-top="370">
+<a class="car-card" href="cars/tesla-roadster.html" data-name="tesla roadster  hypercar stati uniti united states"
+   data-cat="electric" data-price="190000" data-accel="1.6" data-power="0" data-top="370">
   <div class="car-img"><span class="photo"><img src="../images/cars/tesla-roadster/main.jpg" alt="Tesla Roadster" loading="lazy"></span></div>
   <div class="car-body">
     <p class="car-make">Tesla · Stati Uniti</p>
@@ -261,6 +266,562 @@
     <p class="car-price">circa <span class="money" data-eur="190000">€190.000</span></p>
   </div>
 </a>
+    </div>
+  </section>
+  <section class="cat-section" id="hyper" data-cat="hyper">
+    <div class="cat-head"><h2>Ultra-rare hypercars</h2><p>Modern hypercars built in tiny numbers: 1 to 10 cars each. <span class="cat-count">10 cars</span></p></div>
+    <div class="car-grid">
+<a class="car-card" href="cars/bugatti-la-voiture-noire.html" data-name="bugatti la voiture noire  france hypercar"
+   data-cat="hyper" data-price="17290000" data-accel="2.4" data-power="1103" data-top="420">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Bugatti · France</p>
+    <h3>La Voiture Noire</h3>
+    <p class="car-tag">A one-of-a-kind black Bugatti built as a tribute to a lost classic.</p>
+    <ul class="mini-specs">
+      <li><span>1.479 CV</span>potenza</li>
+      <li><span>2,4 s</span>0–100</li>
+      <li><span>420 km/h</span>velocità max</li>
+    </ul>
+    <p class="car-price">worth about <span class="money" data-eur="17290000">17,3 milioni di €</span></p>
+  </div>
+</a>
+<a class="car-card" href="cars/rolls-royce-boat-tail.html" data-name="rolls-royce boat tail  coachbuilt grand tourer regno unito united kingdom"
+   data-cat="hyper" data-price="25750000" data-accel="99" data-power="420" data-top="0">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Rolls-Royce · Regno Unito</p>
+    <h3>Boat Tail</h3>
+    <p class="car-tag">A luxury convertible shaped like a classic yacht, with a picnic kit in the back.</p>
+    <ul class="mini-specs">
+      <li><span>563 CV</span>potenza</li>
+      <li><span>n.d.</span>0–100</li>
+      <li><span>n.d.</span>velocità max</li>
+    </ul>
+    <p class="car-price">worth about <span class="money" data-eur="25750000">25,8 milioni di €</span></p>
+  </div>
+</a>
+<a class="car-card" href="cars/koenigsegg-ccxr-trevita.html" data-name="koenigsegg ccxr trevita  hypercar sweden"
+   data-cat="hyper" data-price="4420000" data-accel="2.9" data-power="759" data-top="410">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Koenigsegg · Sweden</p>
+    <h3>CCXR Trevita</h3>
+    <p class="car-tag">The Swedish hypercar with a shimmering white diamond-weave carbon body.</p>
+    <ul class="mini-specs">
+      <li><span>1.018 CV</span>potenza</li>
+      <li><span>2,9 s</span>0–100</li>
+      <li><span>410 km/h</span>velocità max</li>
+    </ul>
+    <p class="car-price">worth about <span class="money" data-eur="4420000">4,4 milioni di €</span></p>
+  </div>
+</a>
+<a class="car-card" href="cars/pagani-zonda-hp-barchetta.html" data-name="pagani zonda hp barchetta  italia italy open-top hypercar"
+   data-cat="hyper" data-price="14950000" data-accel="99" data-power="588" data-top="0">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Pagani · Italia</p>
+    <h3>Zonda HP Barchetta</h3>
+    <p class="car-tag">Horacio Pagani&#x27;s 60th birthday present to himself, with no proper windscreen.</p>
+    <ul class="mini-specs">
+      <li><span>789 CV</span>potenza</li>
+      <li><span>n.d.</span>0–100</li>
+      <li><span>n.d.</span>velocità max</li>
+    </ul>
+    <p class="car-price">worth about <span class="money" data-eur="14950000">14,9 milioni di €</span></p>
+  </div>
+</a>
+<a class="car-card" href="cars/pagani-huayra-codalunga.html" data-name="pagani huayra codalunga  coachbuilt hypercar italia italy"
+   data-cat="hyper" data-price="6810000" data-accel="99" data-power="618" data-top="0">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Pagani · Italia</p>
+    <h3>Huayra Codalunga</h3>
+    <p class="car-tag">A long-tailed Pagani inspired by 1960s Le Mans racers.</p>
+    <ul class="mini-specs">
+      <li><span>829 CV</span>potenza</li>
+      <li><span>n.d.</span>0–100</li>
+      <li><span>n.d.</span>velocità max</li>
+    </ul>
+    <p class="car-price">worth about <span class="money" data-eur="6810000">6,8 milioni di €</span></p>
+  </div>
+</a>
+<a class="car-card" href="cars/mclaren-f1-lm.html" data-name="mclaren f1 lm  hypercar regno unito united kingdom"
+   data-cat="hyper" data-price="18400000" data-accel="2.9" data-power="507" data-top="362">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">McLaren · Regno Unito</p>
+    <h3>F1 LM</h3>
+    <p class="car-tag">A road-legal race car built to celebrate McLaren&#x27;s Le Mans win.</p>
+    <ul class="mini-specs">
+      <li><span>680 CV</span>potenza</li>
+      <li><span>2,9 s</span>0–100</li>
+      <li><span>362 km/h</span>velocità max</li>
+    </ul>
+    <p class="car-price">worth about <span class="money" data-eur="18400000">18,4 milioni di €</span></p>
+  </div>
+</a>
+<a class="car-card" href="cars/koenigsegg-one-1.html" data-name="koenigsegg one:1  hypercar sweden"
+   data-cat="hyper" data-price="5520000" data-accel="2.8" data-power="1000" data-top="440">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Koenigsegg · Sweden</p>
+    <h3>One:1</h3>
+    <p class="car-tag">The first road car with one horsepower for every kilogram.</p>
+    <ul class="mini-specs">
+      <li><span>1.341 CV</span>potenza</li>
+      <li><span>2,8 s</span>0–100</li>
+      <li><span>440 km/h</span>velocità max</li>
+    </ul>
+    <p class="car-price">worth about <span class="money" data-eur="5520000">5,5 milioni di €</span></p>
+  </div>
+</a>
+<a class="car-card" href="cars/w-motors-lykan-hypersport.html" data-name="w motors lykan hypersport  hypercar united arab emirates"
+   data-cat="hyper" data-price="3130000" data-accel="2.8" data-power="574" data-top="395">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">W Motors · United Arab Emirates</p>
+    <h3>Lykan HyperSport</h3>
+    <p class="car-tag">The first Arab hypercar, famous for jumping between skyscrapers in a film.</p>
+    <ul class="mini-specs">
+      <li><span>770 CV</span>potenza</li>
+      <li><span>2,8 s</span>0–100</li>
+      <li><span>395 km/h</span>velocità max</li>
+    </ul>
+    <p class="car-price">worth about <span class="money" data-eur="3130000">3,1 milioni di €</span></p>
+  </div>
+</a>
+<a class="car-card" href="cars/lamborghini-veneno-roadster.html" data-name="lamborghini veneno roadster  italia italy open-top hypercar"
+   data-cat="hyper" data-price="7820000" data-accel="2.9" data-power="552" data-top="355">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Lamborghini · Italia</p>
+    <h3>Veneno Roadster</h3>
+    <p class="car-tag">A race-car-shaped Lamborghini with no roof, made for the brand&#x27;s 50th birthday.</p>
+    <ul class="mini-specs">
+      <li><span>740 CV</span>potenza</li>
+      <li><span>2,9 s</span>0–100</li>
+      <li><span>355 km/h</span>velocità max</li>
+    </ul>
+    <p class="car-price">worth about <span class="money" data-eur="7820000">7,8 milioni di €</span></p>
+  </div>
+</a>
+<a class="car-card" href="cars/bugatti-centodieci.html" data-name="bugatti centodieci  coachbuilt hypercar france"
+   data-cat="hyper" data-price="8740000" data-accel="2.4" data-power="1176" data-top="380">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Bugatti · France</p>
+    <h3>Centodieci</h3>
+    <p class="car-tag">A modern tribute to the 1990s Bugatti EB110.</p>
+    <ul class="mini-specs">
+      <li><span>1.577 CV</span>potenza</li>
+      <li><span>2,4 s</span>0–100</li>
+      <li><span>380 km/h</span>velocità max</li>
+    </ul>
+    <p class="car-price">worth about <span class="money" data-eur="8740000">8,7 milioni di €</span></p>
+  </div>
+</a>
+    </div>
+  </section>
+  <section class="cat-section" id="super" data-cat="super">
+    <div class="cat-head"><h2>Supercars</h2><p>Today's fastest new supercars. <span class="cat-count">5 cars</span></p></div>
+    <div class="car-grid">
+<a class="car-card" href="cars/ferrari-f80.html" data-name="ferrari f80  hybrid hypercar italia italy"
+   data-cat="super" data-price="3600000" data-accel="2.15" data-power="883" data-top="350">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Ferrari · Italia</p>
+    <h3>F80</h3>
+    <p class="car-tag">Ferrari&#x27;s newest flagship, with Formula 1 and Le Mans technology.</p>
+    <ul class="mini-specs">
+      <li><span>1.184 CV</span>potenza</li>
+      <li><span>2,15 s</span>0–100</li>
+      <li><span>350 km/h</span>velocità max</li>
+    </ul>
+    <p class="car-price">circa <span class="money" data-eur="3600000">3,6 milioni di €</span></p>
+  </div>
+</a>
+<a class="car-card" href="cars/mclaren-w1.html" data-name="mclaren w1  hybrid hypercar regno unito united kingdom"
+   data-cat="super" data-price="2300000" data-accel="2.7" data-power="938" data-top="350">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">McLaren · Regno Unito</p>
+    <h3>W1</h3>
+    <p class="car-tag">McLaren&#x27;s most powerful road car, with F1-style ground-effect aerodynamics.</p>
+    <ul class="mini-specs">
+      <li><span>1.258 CV</span>potenza</li>
+      <li><span>2,7 s</span>0–100</li>
+      <li><span>350 km/h</span>velocità max</li>
+    </ul>
+    <p class="car-price">circa <span class="money" data-eur="2300000">2,3 milioni di €</span></p>
+  </div>
+</a>
+<a class="car-card" href="cars/lamborghini-temerario.html" data-name="lamborghini temerario  hybrid supercar italia italy"
+   data-cat="super" data-price="300000" data-accel="2.7" data-power="676" data-top="343">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Lamborghini · Italia</p>
+    <h3>Temerario</h3>
+    <p class="car-tag">The Huracán&#x27;s hybrid replacement, revving to 10,000 rpm.</p>
+    <ul class="mini-specs">
+      <li><span>907 CV</span>potenza</li>
+      <li><span>2,7 s</span>0–100</li>
+      <li><span>343 km/h</span>velocità max</li>
+    </ul>
+    <p class="car-price">circa <span class="money" data-eur="300000">€300.000</span></p>
+  </div>
+</a>
+<a class="car-card" href="cars/mclaren-750s.html" data-name="mclaren 750s  regno unito supercar united kingdom"
+   data-cat="super" data-price="215000" data-accel="2.8" data-power="552" data-top="332">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">McLaren · Regno Unito</p>
+    <h3>750S</h3>
+    <p class="car-tag">A light, razor-sharp supercar loved by drivers.</p>
+    <ul class="mini-specs">
+      <li><span>740 CV</span>potenza</li>
+      <li><span>2,8 s</span>0–100</li>
+      <li><span>332 km/h</span>velocità max</li>
+    </ul>
+    <p class="car-price">circa <span class="money" data-eur="215000">€215.000</span></p>
+  </div>
+</a>
+<a class="car-card" href="cars/porsche-911-turbo-s-992-2.html" data-name="porsche 911 turbo s  germania germany sports car"
+   data-cat="super" data-price="270000" data-accel="2.5" data-power="523" data-top="322">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Porsche · Germania</p>
+    <h3>911 Turbo S</h3>
+    <p class="car-tag">The everyday supercar, now with hybrid power.</p>
+    <ul class="mini-specs">
+      <li><span>701 CV</span>potenza</li>
+      <li><span>2,5 s</span>0–100</li>
+      <li><span>322 km/h</span>velocità max</li>
+    </ul>
+    <p class="car-price">circa <span class="money" data-eur="270000">€270.000</span></p>
+  </div>
+</a>
+    </div>
+  </section>
+  <section class="cat-section" id="classic60" data-cat="classic60">
+    <div class="cat-head"><h2>1960s sports classics</h2><p>Legendary sports cars of the 1960s. <span class="cat-count">5 cars</span></p></div>
+    <div class="car-grid">
+<a class="car-card" href="cars/ferrari-250-gto.html" data-name="ferrari 250 gto  gt racing car italia italy"
+   data-cat="classic60" data-price="55190000" data-accel="6.1" data-power="221" data-top="280">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Ferrari · Italia · 1962 – 1964</p>
+    <h3>250 GTO</h3>
+    <p class="car-tag">The most valuable classic car in the world.</p>
+    <ul class="mini-specs">
+      <li><span>296 CV</span>potenza</li>
+      <li><span>6,1 s</span>0–100</li>
+      <li><span>280 km/h</span>velocità max</li>
+    </ul>
+    <p class="car-price">worth about <span class="money" data-eur="55190000">55,2 milioni di €</span></p>
+  </div>
+</a>
+<a class="car-card" href="cars/alfa-romeo-33-stradale.html" data-name="alfa romeo 33 stradale  italia italy sports car"
+   data-cat="classic60" data-price="-1" data-accel="5.5" data-power="169" data-top="260">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Alfa Romeo · Italia · 1967 – 1969</p>
+    <h3>33 Stradale</h3>
+    <p class="car-tag">A race car for the road, with doors that open like butterfly wings.</p>
+    <ul class="mini-specs">
+      <li><span>227 CV</span>potenza</li>
+      <li><span>5,5 s</span>0–100</li>
+      <li><span>260 km/h</span>velocità max</li>
+    </ul>
+    <p class="car-price">Almost never sold</p>
+  </div>
+</a>
+<a class="car-card" href="cars/toyota-2000gt.html" data-name="toyota 2000gt  giappone japan sports car"
+   data-cat="classic60" data-price="920000" data-accel="99" data-power="110" data-top="220">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Toyota · Giappone · 1967 – 1970</p>
+    <h3>2000GT</h3>
+    <p class="car-tag">Japan&#x27;s first supercar, and a James Bond car.</p>
+    <ul class="mini-specs">
+      <li><span>148 CV</span>potenza</li>
+      <li><span>n.d.</span>0–100</li>
+      <li><span>220 km/h</span>velocità max</li>
+    </ul>
+    <p class="car-price">worth about <span class="money" data-eur="920000">€920.000</span></p>
+  </div>
+</a>
+<a class="car-card" href="cars/aston-martin-db4-gt-zagato.html" data-name="aston martin db4 gt zagato  gt sports car regno unito united kingdom"
+   data-cat="classic60" data-price="12880000" data-accel="6.1" data-power="234" data-top="246">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Aston Martin · Regno Unito · 1960 – 1963</p>
+    <h3>DB4 GT Zagato</h3>
+    <p class="car-tag">A lighter, sleeker Aston Martin with an Italian body, built to beat Ferrari.</p>
+    <ul class="mini-specs">
+      <li><span>314 CV</span>potenza</li>
+      <li><span>6,1 s</span>0–100</li>
+      <li><span>246 km/h</span>velocità max</li>
+    </ul>
+    <p class="car-price">worth about <span class="money" data-eur="12880000">12,9 milioni di €</span></p>
+  </div>
+</a>
+<a class="car-card" href="cars/bizzarrini-5300-gt-strada.html" data-name="bizzarrini 5300 gt strada  gt sports car italia italy"
+   data-cat="classic60" data-price="1100000" data-accel="99" data-power="261" data-top="274">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Bizzarrini · Italia · 1964 – 1968</p>
+    <h3>5300 GT Strada</h3>
+    <p class="car-tag">Italian looks with a tough American V8 heart.</p>
+    <ul class="mini-specs">
+      <li><span>350 CV</span>potenza</li>
+      <li><span>n.d.</span>0–100</li>
+      <li><span>274 km/h</span>velocità max</li>
+    </ul>
+    <p class="car-price">worth about <span class="money" data-eur="1100000">1,1 milioni di €</span></p>
+  </div>
+</a>
+    </div>
+  </section>
+  <section class="cat-section" id="classic50" data-cat="classic50">
+    <div class="cat-head"><h2>Pre-war & 1950s icons</h2><p>Rare luxury and dream cars from the 1930s and 1950s. <span class="cat-count">5 cars</span></p></div>
+    <div class="car-grid">
+<a class="car-card" href="cars/packard-predictor.html" data-name="packard predictor  concept car stati uniti united states"
+   data-cat="classic50" data-price="-1" data-accel="99" data-power="224" data-top="0">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Packard · Stati Uniti · 1956</p>
+    <h3>Predictor</h3>
+    <p class="car-tag">A one-off dream car that showed Packard&#x27;s future.</p>
+    <ul class="mini-specs">
+      <li><span>300 CV</span>potenza</li>
+      <li><span>n.d.</span>0–100</li>
+      <li><span>n.d.</span>velocità max</li>
+    </ul>
+    <p class="car-price">Museum car, not for sale</p>
+  </div>
+</a>
+<a class="car-card" href="cars/dual-ghia.html" data-name="dual-ghia convertible  luxury convertible stati uniti united states"
+   data-cat="classic50" data-price="184000" data-accel="99" data-power="172" data-top="0">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Dual-Ghia · Stati Uniti · 1956 – 1958</p>
+    <h3>Convertible</h3>
+    <p class="car-tag">A hand-made American–Italian convertible loved by Hollywood stars.</p>
+    <ul class="mini-specs">
+      <li><span>231 CV</span>potenza</li>
+      <li><span>n.d.</span>0–100</li>
+      <li><span>n.d.</span>velocità max</li>
+    </ul>
+    <p class="car-price">worth about <span class="money" data-eur="184000">€184.000</span></p>
+  </div>
+</a>
+<a class="car-card" href="cars/kaiser-darrin.html" data-name="kaiser darrin  sports car stati uniti united states"
+   data-cat="classic50" data-price="129000" data-accel="99" data-power="67" data-top="160">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Kaiser · Stati Uniti · 1954</p>
+    <h3>Darrin</h3>
+    <p class="car-tag">A fibreglass sports car whose doors slide into the front wings.</p>
+    <ul class="mini-specs">
+      <li><span>90 CV</span>potenza</li>
+      <li><span>n.d.</span>0–100</li>
+      <li><span>160 km/h</span>velocità max</li>
+    </ul>
+    <p class="car-price">worth about <span class="money" data-eur="129000">€129.000</span></p>
+  </div>
+</a>
+<a class="car-card" href="cars/packard-caribbean-1953.html" data-name="packard caribbean  luxury convertible stati uniti united states"
+   data-cat="classic50" data-price="110000" data-accel="99" data-power="134" data-top="0">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Packard · Stati Uniti · 1953</p>
+    <h3>Caribbean</h3>
+    <p class="car-tag">Packard&#x27;s glamorous, limited-run luxury convertible.</p>
+    <ul class="mini-specs">
+      <li><span>180 CV</span>potenza</li>
+      <li><span>n.d.</span>0–100</li>
+      <li><span>n.d.</span>velocità max</li>
+    </ul>
+    <p class="car-price">worth about <span class="money" data-eur="110000">€110.000</span></p>
+  </div>
+</a>
+<a class="car-card" href="cars/mercedes-benz-500k-roadster.html" data-name="mercedes-benz 500 k special roadster  germania germany luxury roadster"
+   data-cat="classic50" data-price="5200000" data-accel="99" data-power="118" data-top="160">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Mercedes-Benz · Germania · 1934 – 1936</p>
+    <h3>500 K Special Roadster</h3>
+    <p class="car-tag">One of the most beautiful and valuable cars of the 1930s.</p>
+    <ul class="mini-specs">
+      <li><span>158 CV</span>potenza</li>
+      <li><span>n.d.</span>0–100</li>
+      <li><span>160 km/h</span>velocità max</li>
+    </ul>
+    <p class="car-price">worth about <span class="money" data-eur="5200000">5,2 milioni di €</span></p>
+  </div>
+</a>
+    </div>
+  </section>
+  <section class="cat-section" id="f1" data-cat="f1">
+    <div class="cat-head"><h2>Formula 1 cars 2026</h2><p>Every team's car for the 2026 season. <span class="cat-count">11 cars</span></p></div>
+    <div class="car-grid">
+<a class="car-card" href="cars/f1-mclaren-mcl40.html" data-name="mclaren mcl40 formula 1 car lando norris, oscar piastri mclaren mastercard f1 team regno unito united kingdom"
+   data-cat="f1" data-price="-1" data-accel="99" data-power="0" data-top="0">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">McLaren · Regno Unito</p>
+    <h3>MCL40</h3>
+    <p class="car-tag">McLaren&#x27;s 2026 car for Lando Norris and Oscar Piastri.</p>
+    <ul class="mini-specs">
+      <li class="wide"><span>Mercedes-AMG F1 M17</span>power unit</li>
+      <li class="wide"><span>Lando Norris, Oscar Piastri</span>drivers</li>
+    </ul>
+    <p class="car-price">Not for sale</p>
+  </div>
+</a>
+<a class="car-card" href="cars/f1-mercedes-w17.html" data-name="mercedes-amg f1 w17 formula 1 car george russell, kimi antonelli mercedes-amg petronas f1 team regno unito united kingdom"
+   data-cat="f1" data-price="-1" data-accel="99" data-power="0" data-top="0">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Mercedes-AMG · Regno Unito</p>
+    <h3>F1 W17</h3>
+    <p class="car-tag">Mercedes&#x27; 2026 car for George Russell and Kimi Antonelli.</p>
+    <ul class="mini-specs">
+      <li class="wide"><span>Mercedes-AMG F1 M17</span>power unit</li>
+      <li class="wide"><span>George Russell, Kimi Antonelli</span>drivers</li>
+    </ul>
+    <p class="car-price">Not for sale</p>
+  </div>
+</a>
+<a class="car-card" href="cars/f1-ferrari-sf-26.html" data-name="ferrari sf-26 charles leclerc, lewis hamilton formula 1 car italia italy scuderia ferrari hp"
+   data-cat="f1" data-price="-1" data-accel="99" data-power="0" data-top="0">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Ferrari · Italia</p>
+    <h3>SF-26</h3>
+    <p class="car-tag">Ferrari&#x27;s 2026 car for Charles Leclerc and Lewis Hamilton.</p>
+    <ul class="mini-specs">
+      <li class="wide"><span>Ferrari 067/6</span>power unit</li>
+      <li class="wide"><span>Charles Leclerc, Lewis Hamilton</span>drivers</li>
+    </ul>
+    <p class="car-price">Not for sale</p>
+  </div>
+</a>
+<a class="car-card" href="cars/f1-red-bull-rb22.html" data-name="red bull rb22 formula 1 car max verstappen, isack hadjar oracle red bull racing regno unito united kingdom"
+   data-cat="f1" data-price="-1" data-accel="99" data-power="0" data-top="0">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Red Bull · Regno Unito</p>
+    <h3>RB22</h3>
+    <p class="car-tag">Red Bull&#x27;s 2026 car for Max Verstappen and Isack Hadjar.</p>
+    <ul class="mini-specs">
+      <li class="wide"><span>Red Bull Ford DM01</span>power unit</li>
+      <li class="wide"><span>Max Verstappen, Isack Hadjar</span>drivers</li>
+    </ul>
+    <p class="car-price">Not for sale</p>
+  </div>
+</a>
+<a class="car-card" href="cars/f1-racing-bulls-vcarb-03.html" data-name="racing bulls vcarb 03 formula 1 car italia italy liam lawson, arvid lindblad visa cash app racing bulls"
+   data-cat="f1" data-price="-1" data-accel="99" data-power="0" data-top="0">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Racing Bulls · Italia</p>
+    <h3>VCARB 03</h3>
+    <p class="car-tag">Racing Bulls&#x27; 2026 car for Liam Lawson and Arvid Lindblad.</p>
+    <ul class="mini-specs">
+      <li class="wide"><span>Red Bull Ford DM01</span>power unit</li>
+      <li class="wide"><span>Liam Lawson, Arvid Lindblad</span>drivers</li>
+    </ul>
+    <p class="car-price">Not for sale</p>
+  </div>
+</a>
+<a class="car-card" href="cars/f1-aston-martin-amr26.html" data-name="aston martin amr26 aston martin aramco f1 team fernando alonso, lance stroll formula 1 car regno unito united kingdom"
+   data-cat="f1" data-price="-1" data-accel="99" data-power="0" data-top="0">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Aston Martin · Regno Unito</p>
+    <h3>AMR26</h3>
+    <p class="car-tag">Aston Martin&#x27;s 2026 car for Fernando Alonso and Lance Stroll.</p>
+    <ul class="mini-specs">
+      <li class="wide"><span>Honda RA626H</span>power unit</li>
+      <li class="wide"><span>Fernando Alonso, Lance Stroll</span>drivers</li>
+    </ul>
+    <p class="car-price">Not for sale</p>
+  </div>
+</a>
+<a class="car-card" href="cars/f1-williams-fw48.html" data-name="williams fw48 alexander albon, carlos sainz jr. atlassian williams f1 team formula 1 car regno unito united kingdom"
+   data-cat="f1" data-price="-1" data-accel="99" data-power="0" data-top="0">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Williams · Regno Unito</p>
+    <h3>FW48</h3>
+    <p class="car-tag">Williams&#x27; 2026 car for Alex Albon and Carlos Sainz.</p>
+    <ul class="mini-specs">
+      <li class="wide"><span>Mercedes-AMG F1 M17</span>power unit</li>
+      <li class="wide"><span>Alexander Albon, Carlos Sainz Jr.</span>drivers</li>
+    </ul>
+    <p class="car-price">Not for sale</p>
+  </div>
+</a>
+<a class="car-card" href="cars/f1-alpine-a526.html" data-name="alpine a526 bwt alpine f1 team formula 1 car france pierre gasly, franco colapinto"
+   data-cat="f1" data-price="-1" data-accel="99" data-power="0" data-top="0">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Alpine · France</p>
+    <h3>A526</h3>
+    <p class="car-tag">Alpine&#x27;s 2026 car for Pierre Gasly and Franco Colapinto.</p>
+    <ul class="mini-specs">
+      <li class="wide"><span>Mercedes-AMG F1 M17</span>power unit</li>
+      <li class="wide"><span>Pierre Gasly, Franco Colapinto</span>drivers</li>
+    </ul>
+    <p class="car-price">Not for sale</p>
+  </div>
+</a>
+<a class="car-card" href="cars/f1-haas-vf-26.html" data-name="haas vf-26 esteban ocon, oliver bearman formula 1 car stati uniti tgr haas f1 team united states"
+   data-cat="f1" data-price="-1" data-accel="99" data-power="0" data-top="0">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Haas · Stati Uniti</p>
+    <h3>VF-26</h3>
+    <p class="car-tag">Haas&#x27; 2026 car for Esteban Ocon and Oliver Bearman.</p>
+    <ul class="mini-specs">
+      <li class="wide"><span>Ferrari 067/6</span>power unit</li>
+      <li class="wide"><span>Esteban Ocon, Oliver Bearman</span>drivers</li>
+    </ul>
+    <p class="car-price">Not for sale</p>
+  </div>
+</a>
+<a class="car-card" href="cars/f1-audi-r26.html" data-name="audi r26 audi revolut f1 team formula 1 car germania germany nico hülkenberg, gabriel bortoleto"
+   data-cat="f1" data-price="-1" data-accel="99" data-power="0" data-top="0">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Audi · Germania</p>
+    <h3>R26</h3>
+    <p class="car-tag">Audi&#x27;s first Formula 1 car, for Nico Hülkenberg and Gabriel Bortoleto.</p>
+    <ul class="mini-specs">
+      <li class="wide"><span>Audi AFR 26 Hybrid</span>power unit</li>
+      <li class="wide"><span>Nico Hülkenberg, Gabriel Bortoleto</span>drivers</li>
+    </ul>
+    <p class="car-price">Not for sale</p>
+  </div>
+</a>
+<a class="car-card" href="cars/f1-cadillac-mac-26.html" data-name="cadillac mac-26 cadillac formula 1 team formula 1 car sergio pérez, valtteri bottas stati uniti united states"
+   data-cat="f1" data-price="-1" data-accel="99" data-power="0" data-top="0">
+  <div class="car-img"><span class="photo no-photo"></span></div>
+  <div class="car-body">
+    <p class="car-make">Cadillac · Stati Uniti</p>
+    <h3>MAC-26</h3>
+    <p class="car-tag">The brand-new American team&#x27;s first car, for Sergio Pérez and Valtteri Bottas.</p>
+    <ul class="mini-specs">
+      <li class="wide"><span>Ferrari 067/6</span>power unit</li>
+      <li class="wide"><span>Sergio Pérez, Valtteri Bottas</span>drivers</li>
+    </ul>
+    <p class="car-price">Not for sale</p>
+  </div>
+</a>
+    </div>
+  </section>
   </div>
   <p id="no-results" class="muted" hidden>Nessuna auto corrisponde alla ricerca.</p>
 </section>
@@ -268,8 +829,8 @@
 <footer class="site-footer">
   <div class="wrap">
     <img class="footer-logo" src="../images/logo-white.svg" alt="euroecars" width="722" height="200">
-    <p>Una guida amichevole alle auto elettriche più esotiche del mondo.</p>
-    <p class="small">I dati sono quelli pubblicati o dichiarati dai costruttori per la versione indicata in ogni pagina. I prezzi sono indicativi da nuove, convertiti in euro dove serve, e molte di queste auto sono state costruite in pochissimi esemplari o vendute solo su invito. I prezzi in altre valute usano i tassi di cambio di dicembre 2026. Foto da <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, citate in ogni pagina e nella pagina <a href="about.html#credits">Chi siamo</a>. Ultimo aggiornamento: dicembre 2026.</p>
+    <p>A friendly guide to the world's most exotic cars.</p>
+    <p class="small">Specs are the makers' published or claimed figures. Prices are rough prices when new or, for rare and classic cars, rough estimates of what they are worth today, converted to euros where needed. I prezzi in altre valute usano i tassi di cambio di dicembre 2026. Foto da <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, citate in ogni pagina e nella pagina <a href="about.html#credits">Chi siamo</a>. Ultimo aggiornamento: dicembre 2026.</p>
   </div>
 </footer>
 <script src="../js/site.js"></script>

@@ -252,3 +252,19 @@ figcaption a { color: var(--muted); }
 .g-chips { flex-wrap: nowrap; overflow-x: auto; gap: 5px; padding-bottom: 8px; scrollbar-width: none; }
 .g-chips::-webkit-scrollbar { display: none; }
 .g-chips a { white-space: nowrap; flex: none; font-size: .78rem; padding: 6px 9px; }
+
+/* Sections on the home page (December 2026) */
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 28px; }
+.chip { font: inherit; font-size: .9rem; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--navy); cursor: pointer; }
+.chip:hover { border-color: #16695b; }
+.chip.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+.cat-section { margin-bottom: 8px; }
+.cat-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: 0 0 16px; padding-top: 8px; border-top: 1px solid var(--line); }
+.cat-head h2 { margin: 12px 0 0; font-size: 1.5rem; color: var(--navy); }
+.cat-head p { margin: 0; color: var(--muted); }
+.cat-count { display: inline-block; margin-left: 6px; font-size: .8rem; font-weight: 600; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; }
+.cat-section .car-grid { margin-bottom: 32px; }
+.mini-specs li.wide { grid-column: span 3; }
+.mini-specs li.wide span { white-space: normal; }
+.spec-value .txt { font-size: 1.05rem; font-weight: 700; color: var(--navy); line-height: 1.3; display: block; }
+.no-photo { background: #0f2f37 url("../images/favicon.svg") center / 64px no-repeat; opacity: .9; display: block; aspect-ratio: 4 / 3; border-radius: inherit; }

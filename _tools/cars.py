@@ -232,3 +232,13 @@ CARS = [
         "img": "", "img_page": "", "img_author": "", "img_license": "CC BY 2.0",
     },
 ]
+
+# Every car above is electric; the price is the price when new.
+for _c in CARS:
+    _c.setdefault("cat", "electric")
+    _c.setdefault("price_label", "Price when new")
+    _c.setdefault("engine", "Electric")
+
+# Classic, hyper, super and F1 cars (added December 2026) are in cars_more.py
+from cars_more import MORE_CARS  # noqa: E402
+CARS += MORE_CARS

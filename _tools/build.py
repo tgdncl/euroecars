@@ -44,6 +44,19 @@ RATES = {"EUR": 1, "USD": 1.0872, "AED": 3.9927, "PHP": 69.72}
 LOCALES = {"en": "en-GB", "fil": "fil-PH", "ar": "ar-AE-u-nu-latn", "bn": "bn-BD-u-nu-latn", "it": "it-IT"}
 CURRENCIES = [("PHP", "₱", "Philippine peso"), ("AED", "د.إ", "UAE dirham"), ("EUR", "€", "Euro"), ("USD", "$", "US dollar")]
 
+# The sections of the site, in the order they are shown: key, title, one-line description
+CATEGORIES = [
+    ("electric", "Electric hypercars", "The rarest, fastest and most expensive electric cars."),
+    ("hyper", "Ultra-rare hypercars", "Modern hypercars built in tiny numbers: 1 to 10 cars each."),
+    ("super", "Supercars", "Today's fastest new supercars."),
+    ("classic60", "1960s sports classics", "Legendary sports cars of the 1960s."),
+    ("classic50", "Pre-war & 1950s icons", "Rare luxury and dream cars from the 1930s and 1950s."),
+    ("f1", "Formula 1 cars 2026", "Every team's car for the 2026 season."),
+]
+CAT_NAME = {k: n for k, n, _ in CATEGORIES}
+CAT_ORDER = {k: i for i, (k, _, _) in enumerate(CATEGORIES)}
+CARS.sort(key=lambda c: CAT_ORDER[c["cat"]])   # stable: keeps the order inside each section
+
 TR = {}
 for _code, *_ in LANGS[1:]:
     with open(os.path.join(TOOLS, "translations", f"{_code}.json"), encoding="utf-8") as _f:
@@ -83,6 +96,8 @@ def hp_text(c):
 
 def eur(n):
     """Euro price as text; the page script switches it to the chosen currency."""
+    if n is None:
+        return T("n/a")
     if n >= 1000000:
         m = nf(round(n / 1000000, 1))
         txt = T("€{m} million", m=m)
@@ -96,6 +111,8 @@ def num(v, unit):
 
 
 def accel(c):
+    if c.get("accel") is None:
+        return T("n/a")
     if c.get("accel_text"):
         return ("\u200e" if L == "ar" else "") + c["accel_text"]  # keeps "<3" from flipping in Arabic
     return nf(c["accel"])
@@ -207,8 +224,8 @@ def page(title, desc, body, path, active=""):
 <footer class="site-footer">
   <div class="wrap">
     <img class="footer-logo" src="{up}images/logo-white.svg" alt="{SITE}" width="722" height="200">
-    <p>{T("A friendly guide to the world's most exotic electric cars.")}</p>
-    <p class="small">{T("Specs are the makers' published or claimed figures for the version named on each page. Prices are rough prices when new, converted to euros where needed, and many of these cars were made in tiny numbers or sold by invitation only.")} {T("Prices in other currencies use exchange rates from {date}.", date=T(UPDATED))} {T('Photos from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, credited on each page and on the <a href="{about}">About</a> page.', about=here + "about.html#credits")} {T("Last updated {date}.", date=T(UPDATED))}</p>
+    <p>{T("A friendly guide to the world's most exotic cars.")}</p>
+    <p class="small">{T("Specs are the makers' published or claimed figures. Prices are rough prices when new or, for rare and classic cars, rough estimates of what they are worth today, converted to euros where needed.")} {T("Prices in other currencies use exchange rates from {date}.", date=T(UPDATED))} {T('Photos from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, credited on each page and on the <a href="{about}">About</a> page.', about=here + "about.html#credits")} {T("Last updated {date}.", date=T(UPDATED))}</p>
   </div>
 </footer>
 <script src="{up}js/site.js"></script>
@@ -289,42 +306,67 @@ def card_img(c, name, up):
     shots = main_shot(c)
     if shots:
         return f'<span class="studio">{studio_imgs(up + shots[0][0], name, shots[0][1].get("flip"), lazy=True)}</span>'
+    if not c.get("img"):
+        return '<span class="photo no-photo"></span>'
     return framed_img(c, c['img'].replace('/1920px-', '/960px-'), name, lazy=True)
+
+
+def price_line(c):
+    """The price line on a card: price when new, today's value, or why there is no price."""
+    if c["price_eur"] is None:
+        return e(T(c["price_note"].capitalize()))
+    if c["price_label"] == "Estimated value":
+        return T("worth about {price}", price=eur(c["price_eur"]))
+    return T("about {price}", price=eur(c["price_eur"]))
 
 
 def card(c, up):
     name = f'{c["make"]} {c["model"]}'
-    words = " ".join(sorted({c['type'], T(c['type']), c['country'], T(c['country'])})).lower()
+    words = " ".join(sorted({c['type'], T(c['type']), c['country'], T(c['country']), c.get('drivers', ''), c.get('team', '')})).lower()
+    if c["cat"] == "f1":
+        minis = f"""<li class="wide"><span>{e(c['power_unit'])}</span>{T("power unit")}</li>
+      <li class="wide"><span>{e(c['drivers'])}</span>{T("drivers")}</li>"""
+    else:
+        minis = f"""<li><span>{hp_text(c)}</span>{T("power")}</li>
+      <li><span>{e(accel(c))}{" " + T("s") if c.get("accel") is not None else ""}</span>0–100</li>
+      <li><span>{num(c['top_kmh'], 'km/h')}</span>{T("top speed")}</li>"""
     return f"""<a class="car-card" href="cars/{c['slug']}.html" data-name="{e(name.lower())} {e(words)}"
-   data-price="{c['price_eur']}" data-accel="{c['accel']}" data-power="{c['power_kw'] or 0}" data-top="{c['top_kmh'] or 0}">
+   data-cat="{c['cat']}" data-price="{c['price_eur'] if c['price_eur'] is not None else -1}" data-accel="{c['accel'] if c['accel'] is not None else 99}" data-power="{c['power_kw'] or 0}" data-top="{c['top_kmh'] or 0}">
   <div class="car-img">{card_img(c, name, up)}</div>
   <div class="car-body">
-    <p class="car-make">{e(c['make'])} · {e(T(c['country']))}</p>
+    <p class="car-make">{e(c['make'])} · {e(T(c['country']))}{(" · " + e(c['years'])) if c['cat'] in ('classic50', 'classic60') else ""}</p>
     <h3>{e(c['model'])}</h3>
     <p class="car-tag">{e(T(c['tagline']))}</p>
     <ul class="mini-specs">
-      <li><span>{hp_text(c)}</span>{T("power")}</li>
-      <li><span>{e(accel(c))} {T("s")}</span>0–100</li>
-      <li><span>{num(c['top_kmh'], 'km/h')}</span>{T("top speed")}</li>
+      {minis}
     </ul>
-    <p class="car-price">{T("about {price}", price=eur(c['price_eur']))}</p>
+    <p class="car-price">{price_line(c)}</p>
   </div>
 </a>"""
 
 
 def build_index():
     up = root(0)
-    cards = "\n".join(card(c, up) for c in CARS)
-    priciest = max(CARS, key=lambda c: c["price_eur"])
-    fastest = min(CARS, key=lambda c: c["accel"])
+    sections = "\n".join(
+        f"""  <section class="cat-section" id="{k}" data-cat="{k}">
+    <div class="cat-head"><h2>{T(n)}</h2><p>{T(d)} <span class="cat-count">{T("{n} cars", n=sum(c['cat'] == k for c in CARS))}</span></p></div>
+    <div class="car-grid">
+{chr(10).join(card(c, up) for c in CARS if c['cat'] == k)}
+    </div>
+  </section>""" for k, n, d in CATEGORIES)
+    chips = f'<button type="button" class="chip on" data-cat="">{T("All")}</button>' + "".join(
+        f'<button type="button" class="chip" data-cat="{k}">{T(n)}</button>' for k, n, _ in CATEGORIES)
+    priced = [c for c in CARS if c["price_eur"]]
+    priciest = max(priced, key=lambda c: c["price_eur"])
+    fastest = min((c for c in CARS if c["accel"] is not None), key=lambda c: c["accel"])
     strongest = max(CARS, key=lambda c: c["power_kw"] or 0)
     body = f"""<section class="hero">
   <div class="wrap">
-    <p class="eyebrow">{T("The electric hypercar knowledge base")}</p>
-    <h1>{T("The world's most exotic electric cars, <span>explained simply.</span>")}</h1>
-    <p class="lead">{T("{n} of the rarest, fastest and most expensive electric cars ever made, from {low} grand tourers to {high} hypercars. Real photos, key specs and the story behind each one.", n=len(CARS), low=eur(200000), high=eur(2500000))}</p>
+    <p class="eyebrow">{T("The exotic car knowledge base")}</p>
+    <h1>{T("The world's most exotic cars, <span>explained simply.</span>")}</h1>
+    <p class="lead">{T("{n} of the rarest, fastest and most valuable cars on earth: electric hypercars, one-off coachbuilt cars, legendary classics, today's supercars and every 2026 Formula 1 car. Real photos, key specs, price and the story behind each one.", n=len(CARS))}</p>
     <div class="hero-facts">
-      <a href="cars/{priciest['slug']}.html"><span>{eur(priciest['price_eur'])}</span>{T("Most expensive")} · {e(priciest['make'])} {e(priciest['model'])}</a>
+      <a href="cars/{priciest['slug']}.html"><span>{eur(priciest['price_eur'])}</span>{T("Most valuable")} · {e(priciest['make'])} {e(priciest['model'])}</a>
       <a href="cars/{fastest['slug']}.html"><span>{e(accel(fastest))} {T("s")}</span>{T("Quickest 0–100")} · {e(fastest['make'])} {e(fastest['model'])}</a>
       <a href="cars/{strongest['slug']}.html"><span>{nf(hp(strongest['power_kw']))} {T("hp")}</span>{T("Most powerful")} · {e(strongest['make'])} {e(strongest['model'])}</a>
     </div>
@@ -333,9 +375,10 @@ def build_index():
 <section class="wrap">
   <div class="toolbar">
     <input id="search" type="search" placeholder="{T("Search a car, brand or country…")}" aria-label="{T("Search cars")}">
-    <label>{T("Sort by")}
+    <label class="sort">{T("Sort by")}
       <select id="sort">
-        <option value="">{T("Most expensive")}</option>
+        <option value="">{T("By section")}</option>
+        <option value="price">{T("Most expensive")}</option>
         <option value="accel">{T("Quickest 0–100")}</option>
         <option value="power">{T("Most powerful")}</option>
         <option value="top">{T("Highest top speed")}</option>
@@ -343,13 +386,14 @@ def build_index():
       </select>
     </label>
   </div>
-  <div class="car-grid" id="car-grid">
-{cards}
+  <div class="chips" role="group" aria-label="{T("Sections")}">{chips}</div>
+  <div id="car-list">
+{sections}
   </div>
   <p id="no-results" class="muted" hidden>{T("No cars match that search.")}</p>
 </section>"""
-    return page(T("{site} · The world's most exotic electric cars", site=SITE),
-                T("A simple knowledge base of the world's most exotic and expensive electric cars, with real photos, specs and stories."),
+    return page(T("{site} · The world's most exotic cars", site=SITE),
+                T("A simple knowledge base of the world's most exotic and expensive cars: electric hypercars, rare classics, supercars and 2026 F1 cars, with real photos, specs and stories."),
                 body, "index.html", "home")
 
 
@@ -372,6 +416,45 @@ def charge_hint(c):
     return T("Roughly, to charge from {span} at a fast charger", span=m.group(1))
 
 
+def other_specs(c):
+    """Key specs for petrol, hybrid, classic and F1 cars."""
+    if c["cat"] == "f1":
+        return "".join([
+            spec(T("Team"), e(c["team"])),
+            spec(T("Drivers"), e(c["drivers"])),
+            spec(T("Power unit"), e(c["power_unit"]), T("The engine and its electric motor")),
+            spec(T("Power"), f'{T("about")} 1,000 <span>{T("hp")}</span>', T("Approximate, set by the 2026 rules: about half from electricity")),
+            spec(T("Minimum weight"), f'768 <span>kg</span>', T("With the driver, without fuel (2026 rules)")),
+            spec(T("Price"), e(T("Not for sale")), T("Teams don't sell their current cars")),
+        ])
+    pv = (eur(c["price_eur"]) if c["price_eur"] is not None else f'<span>{e(T(c["price_note"].capitalize()))}</span>')
+    hint = T(c["price_note"].capitalize()) if c["price_eur"] is not None else ""
+    if c["price_label"] == "Estimated value":
+        hint = (hint + ". " if hint else "") + T("What one is worth today, roughly")
+
+    def v(x, unit):
+        return f'{nf(x)} <span>{T(unit)}</span>' if x is not None else f'<span>{T("not published")}</span>'
+    return "".join([
+        spec(T(c["price_label"]), pv, hint),
+        spec(T("Power"), f'{nf(hp(c["power_kw"]))} <span>{T("hp")}</span>' if c["power_kw"] else f'<span>{T("not published")}</span>', f'{nf(c["power_kw"])} kW' if c["power_kw"] else ""),
+        spec(T("0–100 km/h"), (f'{e(accel(c))} <span>{T("s")}</span>' if c["accel"] is not None else f'<span>{T("not published")}</span>'), T("How quickly it accelerates")),
+        spec(T("Top speed"), v(c["top_kmh"], "km/h")),
+        spec(T("Engine"), f'<span class="txt">{e(T(c["engine"]))}</span>'),
+        spec(T("How many made"), f'<span class="txt">{e(T(c["units"]))}</span>'),
+    ])
+
+
+def facts_extra(c):
+    rows = [(T("Section"), T(CAT_NAME[c["cat"]]))]
+    if c["cat"] == "electric":
+        rows.append((T("Specs shown for"), c["version"]))
+    elif c["version"] != c["model"]:
+        rows.append((T("Specs shown for"), c["version"]))
+    if c["cat"] == "f1":
+        rows.append((T("Team"), c["team"]))
+    return "".join(f"<dt>{k}</dt><dd>{e(v)}</dd>" for k, v in rows)
+
+
 def build_car(i, c):
     up = root(1)
     name = f'{c["make"]} {c["model"]}'
@@ -380,20 +463,23 @@ def build_car(i, c):
 
     def v(x, unit):
         return f'{nf(x)} <span>{T(unit)}</span>' if x is not None else f'<span>{T("not published")}</span>'
-    rn = c["range_note"]
-    rhint = T({"WLTP": "European WLTP test", "EPA": "US EPA test", "CLTC": "Chinese CLTC test (usually optimistic)",
-               "claimed": "Maker's claim"}[rn]) + T("; real-life range is usually lower")
-    pn = T(c["price_note"].capitalize())
-    specs = "".join([
-        spec(T("Price when new"), eur(c["price_eur"]), pn),
-        spec(T("Power"), f'{nf(hp(c["power_kw"]))} <span>{T("hp")}</span>' if c["power_kw"] else T("n/a"), f'{nf(c["power_kw"])} kW' if c["power_kw"] else T("not published")),
-        spec(T("0–100 km/h"), f'{e(accel(c))} <span>{T("s")}</span>', T("How quickly it accelerates")),
-        spec(T("Top speed"), v(c["top_kmh"], "km/h")),
-        spec(T("Range"), v(c["range_km"], "km"), rhint),
-        spec(T("Battery"), v(c["battery_kwh"], "kWh"), T("Like the size of the fuel tank")),
-        spec(T("Fast charging"), v(c["dc_kw"], "kW"), T("Peak charging speed") if c["dc_kw"] else ""),
-        spec(T("How many made"), e(T(c["units"]))),
-    ] + ([spec(T("Fast charge time"), charge_value(c), charge_hint(c))] if c["charge_time"] else []))
+    if c["cat"] != "electric":
+        specs = other_specs(c)
+    else:
+        rn = c["range_note"]
+        rhint = T({"WLTP": "European WLTP test", "EPA": "US EPA test", "CLTC": "Chinese CLTC test (usually optimistic)",
+                   "claimed": "Maker's claim"}[rn]) + T("; real-life range is usually lower")
+        pn = T(c["price_note"].capitalize())
+        specs = "".join([
+            spec(T("Price when new"), eur(c["price_eur"]), pn),
+            spec(T("Power"), f'{nf(hp(c["power_kw"]))} <span>{T("hp")}</span>' if c["power_kw"] else T("n/a"), f'{nf(c["power_kw"])} kW' if c["power_kw"] else T("not published")),
+            spec(T("0–100 km/h"), f'{e(accel(c))} <span>{T("s")}</span>', T("How quickly it accelerates")),
+            spec(T("Top speed"), v(c["top_kmh"], "km/h")),
+            spec(T("Range"), v(c["range_km"], "km"), rhint),
+            spec(T("Battery"), v(c["battery_kwh"], "kWh"), T("Like the size of the fuel tank")),
+            spec(T("Fast charging"), v(c["dc_kw"], "kW"), T("Peak charging speed") if c["dc_kw"] else ""),
+            spec(T("How many made"), e(T(c["units"]))),
+        ] + ([spec(T("Fast charge time"), charge_value(c), charge_hint(c))] if c["charge_time"] else []))
     about = "".join(f"<p>{e(T(p))}</p>" for p in c["about"])
     shots = main_shot(c)    # one photo per car: the front three-quarter view, hood on the left
     if len(shots) > 1:
@@ -415,6 +501,8 @@ def build_car(i, c):
       {f'<img class="real-photo" src="{up}{photo_of(c)}" alt="{e(name)}">' if photo_of(c) else f'<div class="studio">{studio_imgs(up + shots[0][0], name, shots[0][1].get("flip"))}</div>'}
       <figcaption>{turntable_credit(c, shots)}</figcaption>
     </figure>"""
+    elif not c.get("img"):
+        hero = '<figure><div class="real-photo no-photo"></div></figure>'
     else:
         hero = f"""<figure>
       <a href="{e(c['img_page'])}" title="{T("See the original full-size photo")}">{framed_img(c, c['img'], name)}</a>
@@ -433,7 +521,7 @@ def build_car(i, c):
         <dt>{T("Body style")}</dt><dd>{e(T(c['type']))}</dd>
         <dt>{T("Made")}</dt><dd>{years}</dd>
         <dt>{T("Built in")}</dt><dd>{e(T(c['built']))}</dd>
-        <dt>{T("Specs shown for")}</dt><dd>{e(c['version'])}</dd>
+        {facts_extra(c)}
       </dl>
     </div>
   </div>
@@ -457,28 +545,28 @@ def build_compare():
         return f'<td data-v="{x if x is not None else -1}">{text if x is not None else T("n/a")}</td>'
     rows = "\n".join(
         f"""<tr><td><a href="cars/{c['slug']}.html">{e(c['make'])} {e(c['model'])}</a></td>"""
+        + f'<td data-v="{CAT_ORDER[c["cat"]]}">{e(T(CAT_NAME[c["cat"]]))}</td>'
         + td(c["price_eur"], eur(c["price_eur"]))
         + td(c["power_kw"], hp_text(c))
         + td(c["accel"], f"{e(accel(c))} {T('s')}")
         + td(c["top_kmh"], num(c["top_kmh"], "km/h"))
-        + td(c["range_km"], num(c["range_km"], "km"))
-        + td(c["battery_kwh"], num(c["battery_kwh"], "kWh"))
+        + f"<td>{e(T(c['engine']))}</td>"
         + f"<td>{e(T(c['units']))}</td></tr>"
-        for c in CARS)
+        for c in CARS if c["cat"] != "f1")
     body = f"""<section class="wrap">
-  <h1>{T("Compare exotic electric cars")}</h1>
+  <h1>{T("Compare exotic cars")}</h1>
   <p class="lead">{T("Tap a column heading to sort. Tap a car to see its full page.")}</p>
   <div class="table-wrap">
   <table class="compare" id="compare">
-    <thead><tr><th>{T("Car")}</th><th data-sort>{T("Price")}</th><th data-sort>{T("Power")}</th><th data-sort data-asc>0–100</th><th data-sort>{T("Top speed")}</th><th data-sort>{T("Range")}</th><th data-sort>{T("Battery")}</th><th>{T("How many made")}</th></tr></thead>
+    <thead><tr><th>{T("Car")}</th><th data-sort data-asc>{T("Section")}</th><th data-sort>{T("Price / value")}</th><th data-sort>{T("Power")}</th><th data-sort data-asc>0–100</th><th data-sort>{T("Top speed")}</th><th>{T("Engine")}</th><th>{T("How many made")}</th></tr></thead>
     <tbody>
 {rows}
     </tbody>
   </table>
   </div>
 </section>"""
-    return page(T("Compare exotic electric cars · {site}", site=SITE),
-                T("Compare price, power, 0-100, top speed and range of the world's most exotic electric cars."),
+    return page(T("Compare exotic cars · {site}", site=SITE),
+                T("Compare price, power, 0-100 and top speed of the world's most exotic cars."),
                 body, "compare.html", "compare")
 
 
@@ -524,12 +612,13 @@ def build_guide():
 
 def build_about():
     credits = "\n".join(
-        f"<li>{turntable_credit(c, main_shot(c)) if main_shot(c) else credit(c)}.</li>" for c in CARS)
+        f"<li>{turntable_credit(c, main_shot(c)) if main_shot(c) else credit(c)}.</li>" for c in CARS
+        if main_shot(c) or c.get("img"))
     body = f"""<article class="wrap prose-page">
   <h1>{T("About {site}", site=SITE)}</h1>
   <div class="prose">
-    <p>{T("{site} is a simple, friendly knowledge base of the world's most exotic and expensive electric cars. Every car gets one page with its key specs, real photos and a short story, written so anyone can understand it.", site=SITE)}</p>
-    <p>{T("The numbers come from the makers' published or claimed figures for the version named on each page. Prices are rough prices when new, converted to euros where needed. Some of these cars were made in tiny numbers, so details can differ from car to car.")}</p>
+    <p>{T("{site} is a simple, friendly knowledge base of the world's most exotic and expensive cars: electric hypercars, ultra-rare one-offs, legendary classics, today's supercars and the 2026 Formula 1 cars. Every car gets one page with its key specs, a real photo and a short story, written so anyone can understand it.", site=SITE)}</p>
+    <p>{T("The numbers come from the makers' published or claimed figures. Prices are rough prices when new; for rare and classic cars we show a rough estimate of what one is worth today, based on recent sales. Values given in US dollars are converted to euros. Some of these cars were made in tiny numbers, so details can differ from car to car.")}</p>
     <p>{T("Prices in pesos, dirhams and US dollars are converted from euros using exchange rates from {date}, so they are a rough guide only.", date=T(UPDATED))}</p>
   </div>
   <h2 id="credits">{T("Photo credits")}</h2>
