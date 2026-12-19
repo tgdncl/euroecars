@@ -169,7 +169,7 @@ def page(title, desc, body, path, active=""):
     up = root(depth)          # to the site root (images, css, js)
     here = "../" * depth      # to this language's home folder
     nav = [("index.html", T("All cars"), "home"), ("compare.html", T("Compare"), "compare"),
-           ("guide.html", T("EV guide"), "guide"), ("about.html", T("About"), "about")]
+           ("drivers.html", T("Drivers"), "drivers"), ("guide.html", T("EV guide"), "guide"), ("about.html", T("About"), "about")]
     links = "".join(
         f'<a href="{here}{h}"{" aria-current=\"page\"" if k == active else ""}>{t}</a>' for h, t, k in nav)
     def rate_txt(k):
@@ -509,11 +509,85 @@ def drivers_section(c):
     for name in [n.strip() for n in c["drivers"].split(",")]:
         num, country, flag, debut, blurb = DRIVERS[name]
         n = f'<span class="drv-num">{num}</span>' if num else '<span class="drv-num rookie">NEW</span>'
-        out.append(f"""<div class="drv">{n}<div><h3>{e(name)}</h3>
+        out.append(f"""<div class="drv">{n}<div class="drv-photo">{driver_photo(name, "../")}</div><div><h3><a href="../drivers/{driver_slug(name)}.html">{e(name)}</a></h3>
         <p class="drv-meta"><span aria-hidden="true">{flag}</span> {e(country)} · F1 since {debut}</p><p>{e(blurb)}</p></div></div>""")
     return f"""<h2>{T("The drivers")}</h2>
   <div class="drv-grid">{"".join(out)}</div>"""
 
+
+def driver_slug(name):
+    import unicodedata
+    n = unicodedata.normalize("NFKD", name.replace(" Jr.", "")).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", n).strip("-")
+
+
+def driver_photo(name, up):
+    """Photo of a driver (images/drivers/<slug>.jpg) as a whole picture on a blurred backdrop, or initials if missing."""
+    slug = driver_slug(name)
+    f = os.path.join(ROOT, "images", "drivers", f"{slug}.jpg")
+    if not os.path.exists(f):
+        ini = "".join(w[0] for w in name.replace(" Jr.", "").split()[:2])
+        return f'<div class="dp dp-none"><span>{e(ini)}</span></div>'
+    src = f"{up}images/drivers/{slug}.jpg"
+    return (f'<div class="dp"><img class="ph-bg" src="{src}" alt="" loading="lazy">'
+            f'<img class="ph-main" src="{src}" alt="{e(name)}" loading="lazy"></div>')
+
+
+def driver_cars():
+    """driver name -> the F1 car they race in 2026."""
+    out = {}
+    for c in CARS:
+        if c["cat"] == "f1":
+            for n in [x.strip() for x in c["drivers"].split(",")]:
+                out[n] = c
+    return out
+
+
+def build_driver(name):
+    num, country, flag, debut, blurb = DRIVERS[name]
+    car = driver_cars()[name]
+    mates = [x.strip() for x in car["drivers"].split(",") if x.strip() != name]
+    n = f'<span class="dh-num">{num}</span>' if num else '<span class="dh-num rookie">NEW</span>'
+    mate = " ".join(f'<a href="{driver_slug(m)}.html">{e(m)}</a>' for m in mates)
+    cname = f'{car["make"]} {car["model"]}'
+    body = f"""<section class="wrap driver-hero">
+  <a class="back" href="../drivers.html">← {T("All drivers")}</a>
+  <div class="dh-grid">
+    <div class="dh-photo">{driver_photo(name, "../")}{n}</div>
+    <div class="dh-info">
+      <p class="dc-team">{e(car["team"])}</p><h1>{e(name)}</h1>
+      <p class="dc-meta"><span aria-hidden="true">{flag}</span> {e(country)}</p>
+      <ul class="dh-facts">
+        <li><span>{T("Number")}</span><b>{num if num else "New"}</b></li>
+        <li><span>{T("Country")}</span><b>{e(country)}</b></li>
+        <li><span>{T("First F1 season")}</span><b>{debut}</b></li>
+        <li><span>{T("Team")}</span><b>{e(car["team"])}</b></li>
+        <li><span>{T("Team mate")}</span><b class="mate">{mate}</b></li>
+      </ul>
+      <p class="dh-bio">{e(blurb)}</p>
+      <a class="dh-car" href="../cars/{car['slug']}.html"><span>{T("Races the")}</span><b>{e(cname)}</b><i>→</i></a>
+    </div>
+  </div>
+</section>"""
+    return page(T("{name} · Formula 1 driver · {site}", name=name, site=SITE),
+                T("{name}: number, team, country and profile.", name=name), body, f"drivers/{driver_slug(name)}.html", "drivers")
+
+
+def build_drivers():
+    teams = {n: c["team"] for n, c in driver_cars().items()}
+    cards = []
+    for name, (num, country, flag, debut, blurb) in DRIVERS.items():
+        n = f'<span class="dc-num">{num}</span>' if num else '<span class="dc-num rookie">NEW</span>'
+        cards.append(f"""<a class="dcard" href="drivers/{driver_slug(name)}.html">
+  <div class="dc-photo">{driver_photo(name, "")}{n}</div>
+  <div class="dc-body"><p class="dc-team">{e(teams.get(name, ""))}</p><h3>{e(name)}</h3>
+  <p class="dc-meta"><span aria-hidden="true">{flag}</span> {e(country)}</p></div>
+</a>""")
+    body = f"""<section class="wrap page-hero"><h1>{T("Formula 1 drivers 2026")}</h1>
+  <p class="lead">{T("All 22 drivers on this year's grid, with their team, number and a short profile.")}</p></section>
+<section class="wrap"><div class="dgrid">{"".join(cards)}</div></section>"""
+    return page(T("Formula 1 drivers 2026 · {site}", site=SITE), T("Every Formula 1 driver of the 2026 season: team, number, country and profile."),
+                body, "drivers.html", "drivers")
 
 
 def build_car(i, c):
@@ -855,6 +929,9 @@ def main():
         write(fold + "compare.html", build_compare())
         write(fold + "guide.html", build_guide())
         write(fold + "about.html", build_about())
+        write(fold + "drivers.html", build_drivers())
+        for dn in DRIVERS:
+            write(f"{fold}drivers/{driver_slug(dn)}.html", build_driver(dn))
         for i, c in enumerate(CARS):
             write(f"{fold}cars/{c['slug']}.html", build_car(i, c))
     print(f"Built {len(CARS)} car pages + 4 main pages in {len(LANGS)} languages.")
