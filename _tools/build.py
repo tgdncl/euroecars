@@ -30,19 +30,17 @@ with open(os.path.join(TOOLS, "turntable.json"), encoding="utf-8") as _f:
     TURNTABLE = json.load(_f)
 
 # code, name shown in the menu, flag file, folder
+# English only since December 2026 (the build can still make other languages: add them here
+# with a translation file in _tools/translations/<code>.json)
 LANGS = [
     ("en", "English", "gb", ""),
-    ("fil", "Filipino", "ph", "fil/"),
-    ("ar", "العربية", "ae", "ar/"),
-    ("bn", "বাংলা", "bd", "bn/"),
-    ("it", "Italiano", "it", "it/"),
 ]
-# Language menu order, A-Z by English name: Arabic, Bangla, English, Filipino, Italian
-MENU_ORDER = {"ar": 0, "bn": 1, "en": 2, "fil": 3, "it": 4}
 # Exchange rates from 1 euro (mid-market, 9 December 2026). Change them here.
 RATES = {"EUR": 1, "USD": 1.0872, "AED": 3.9927, "PHP": 69.72}
 LOCALES = {"en": "en-GB", "fil": "fil-PH", "ar": "ar-AE-u-nu-latn", "bn": "bn-BD-u-nu-latn", "it": "it-IT"}
-CURRENCIES = [("PHP", "₱", "Philippine peso"), ("AED", "د.إ", "UAE dirham"), ("EUR", "€", "Euro"), ("USD", "$", "US dollar")]
+# Currency menu, in this order; the first one is shown when someone visits for the first time
+CURRENCIES = [("USD", "$", "US dollar"), ("EUR", "€", "Euro"), ("AED", "AED", "UAE dirham"), ("PHP", "₱", "Philippine peso")]
+DEFAULT_CUR = CURRENCIES[0]
 
 # The sections of the site, in the order they are shown: key, title, one-line description
 CATEGORIES = [
@@ -170,16 +168,12 @@ def page(title, desc, body, path, active=""):
            ("guide.html", T("EV guide"), "guide"), ("about.html", T("About"), "about")]
     links = "".join(
         f'<a href="{here}{h}"{" aria-current=\"page\"" if k == active else ""}>{t}</a>' for h, t, k in nav)
-    cur = next(x for x in LANGS if x[0] == L)
-    langs = "".join(
-        f'<li><a href="{up}{f}{path}" hreflang="{c}" lang="{c}"{" aria-current=\"true\"" if c == L else ""}>'
-        f'{FLAG(up, fl)}<span>{n}</span></a></li>'
-        for c, n, fl, f in sorted(LANGS, key=lambda x: MENU_ORDER[x[0]]))  # A-Z by English name
-    alternates = "\n".join(
-        f'<link rel="alternate" hreflang="{c}" href="https://euroecars.com/{f}{path}">' for c, _, _, f in LANGS)
+    def rate_txt(k):
+        return "" if k == "EUR" else f"1 € = {RATES[k]:,.2f} {k}"
     cur_items = "".join(
-        f'<li><button type="button" data-cur="{k}"{" aria-current=\"true\"" if k == "EUR" else ""}>'
-        f'<span class="dd-icon">{sym}</span><span>{k}<small>{T(n)}</small></span></button></li>' for k, sym, n in sorted(CURRENCIES))  # A-Z by code
+        f'<li><button type="button" data-cur="{k}"{" aria-current=\"true\"" if k == DEFAULT_CUR[0] else ""}>'
+        f'<span class="cur-sym">{sym}</span><span class="cur-name"><b>{k}</b><small>{T(n)}</small></span>'
+        f'<span class="cur-rate">{rate_txt(k)}</span></button></li>' for k, sym, n in CURRENCIES)
     rtl = ' dir="rtl"' if L == "ar" else ""
     return f"""<!DOCTYPE html>
 <html lang="{L}"{rtl}>
@@ -189,31 +183,28 @@ def page(title, desc, body, path, active=""):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="icon" href="{up}favicon.ico" sizes="any">
-<link rel="icon" href="{up}images/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="32x32" href="{up}favicon-32x32.png">
 <link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
 <link rel="manifest" href="{up}site.webmanifest">
-{alternates}
-<meta name="theme-color" content="#123A44">
+<meta name="theme-color" content="#0B0B0B">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="https://euroecars.com/euroecars-share-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{up}css/style.css">
 </head>
-<body data-rates='{json.dumps(RATES)}' data-mfmt="{e(T('€{m} million'))}" data-locale="{LOCALES[L]}">
+<body data-rates='{json.dumps(RATES)}' data-cur="{DEFAULT_CUR[0]}" data-mfmt="{e(T('€{m} million'))}" data-locale="{LOCALES[L]}">
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="{here}index.html"><img src="{up}images/logo.svg" alt="{SITE}" width="722" height="200"></a>
+    <a class="brand" href="{here}index.html"><img src="{up}images/logo.png" alt="{SITE}.com" width="591" height="120"></a>
     <nav class="main-nav">{links}</nav>
     <div class="prefs">
       <details class="dd cur">
-        <summary aria-label="{T("Currency")}"><span class="dd-icon" id="cur-sym">€</span><span id="cur-code">EUR</span></summary>
-        <ul>{cur_items}</ul>
-      </details>
-      <details class="dd lang">
-        <summary aria-label="{T("Language")}">{FLAG(up, cur[2])}<span>{cur[1]}</span></summary>
-        <ul>{langs}</ul>
+        <summary aria-label="{T("Currency")}"><span class="cur-sym" id="cur-sym">{DEFAULT_CUR[1]}</span><span class="cur-code" id="cur-code">{DEFAULT_CUR[0]}</span></summary>
+        <div class="dd-panel">
+          <p class="dd-title">{T("Show prices in")}</p>
+          <ul>{cur_items}</ul>
+        </div>
       </details>
     </div>
   </div>
@@ -223,7 +214,7 @@ def page(title, desc, body, path, active=""):
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <img class="footer-logo" src="{up}images/logo-white.svg" alt="{SITE}" width="722" height="200">
+    <img class="footer-logo" src="{up}images/logo.png" alt="{SITE}.com" width="591" height="120">
     <p>{T("A friendly guide to the world's most exotic cars.")}</p>
     <p class="small">{T("Specs are the makers' published or claimed figures. Prices are rough prices when new or, for rare and classic cars, rough estimates of what they are worth today, converted to euros where needed.")} {T("Prices in other currencies use exchange rates from {date}.", date=T(UPDATED))} {T('Photos from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, credited on each page and on the <a href="{about}">About</a> page.', about=here + "about.html#credits")} {T("Last updated {date}.", date=T(UPDATED))}</p>
   </div>

@@ -72,49 +72,15 @@
   }
 })();
 
-// Drag-to-turn car viewer on car pages
-(function () {
-  var tables = document.querySelectorAll(".turntable");
-  Array.prototype.forEach.call(tables, function (t) {
-    var imgs = t.querySelectorAll(".tt-stage img"), dots = t.querySelectorAll(".tt-dots span");
-    var n = imgs.length, cur = 0, startX = null, startI = 0, STEP = 50;
-    function show(i) {
-      i = ((i % n) + n) % n;
-      if (i === cur) return;
-      imgs[cur].classList.remove("on"); dots[cur] && dots[cur].classList.remove("on");
-      cur = i;
-      imgs[cur].classList.add("on"); dots[cur] && dots[cur].classList.add("on");
-      t.setAttribute("aria-valuenow", cur + 1);
-    }
-    function used() { t.classList.add("used"); }
-    t.addEventListener("pointerdown", function (ev) {
-      startX = ev.clientX; startI = cur; t.classList.add("dragging");
-      t.setPointerCapture && t.setPointerCapture(ev.pointerId);
-    });
-    t.addEventListener("pointermove", function (ev) {
-      if (startX === null) return;
-      var d = ev.clientX - startX;
-      if (Math.abs(d) > 4) used();
-      show(startI - Math.round(d / STEP));
-    });
-    function end() { startX = null; t.classList.remove("dragging"); }
-    t.addEventListener("pointerup", end); t.addEventListener("pointercancel", end);
-    t.addEventListener("keydown", function (ev) {
-      if (ev.key === "ArrowLeft") { used(); show(cur - 1); ev.preventDefault(); }
-      if (ev.key === "ArrowRight") { used(); show(cur + 1); ev.preventDefault(); }
-    });
-  });
-})();
-
 // Currency menu: shows every price in the chosen currency and remembers the choice
 (function () {
   var menu = document.querySelector(".dd.cur");
   if (!menu) return;
   var b = document.body, rates = JSON.parse(b.dataset.rates || "{}");
   var locale = b.dataset.locale || "en-GB", mfmt = b.dataset.mfmt || "€{m} million";
-  var SYM = { EUR: "€", USD: "$", PHP: "₱", AED: locale.indexOf("ar") === 0 ? "د.إ" : "AED" };
-  var ICON = { EUR: "€", USD: "$", PHP: "₱", AED: "د.إ" };
-  var cur = "EUR";
+  var SYM = { EUR: "€", USD: "$", PHP: "₱", AED: "AED " };
+  var ICON = { EUR: "€", USD: "$", PHP: "₱", AED: "AED" };
+  var cur = b.dataset.cur || "USD";
   try { var saved = localStorage.getItem("currency"); if (saved && rates[saved]) cur = saved; } catch (err) {}
   function show(c) {
     cur = c;
