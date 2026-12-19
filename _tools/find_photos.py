@@ -26,6 +26,8 @@ SEARCH = {
     "yangwang-u9": ["Yangwang U9"],
     "maserati-granturismo-folgore": ["Maserati GranTurismo Folgore", "Maserati Folgore"],
     "tesla-roadster": ["Tesla Roadster second generation", "Tesla Roadster 2020 prototype", "Tesla Roadster 2017 prototype", "Tesla Roadster 2026"],
+    "mcmurtry-speirling": ["McMurtry Speirling", "McMurtry Spéirling"],
+    "estrema-fulminea": ["Estrema Fulminea", "Automobili Estrema"],
     # 2026-12: classic, hyper, super and F1 cars
     "bugatti-la-voiture-noire": ["Bugatti La Voiture Noire", "La Voiture Noire", "Voiture Noire Geneva 2019"],
     "rolls-royce-boat-tail": ["Rolls-Royce Boat Tail", "Boat Tail Rolls Royce", "Rolls Royce Boattail"],

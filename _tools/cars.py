@@ -231,6 +231,36 @@ CARS = [
         ],
         "img": "", "img_page": "", "img_author": "", "img_license": "CC BY 2.0",
     },
+    {
+        "slug": "mcmurtry-speirling", "car_box": [0, 0, 1, 1], "img_ratio": 1.5, "make": "McMurtry", "model": "Spéirling Pure", "country": "United Kingdom",
+        "type": "Fan-car hypercar", "years": "2026 – today", "built": "Gloucestershire, England",
+        "version": "Spéirling Pure", "units": "limited series",
+        "range_km": None, "range_note": "claimed", "battery_kwh": 60, "power_kw": 746,
+        "accel": 1.55, "accel_text": "1.55", "top_kmh": None, "dc_kw": None, "charge_time": None,
+        "price_eur": 1150000, "price_note": "approx. (£995,000)",
+        "tagline": "A tiny British fan car that is quicker up a hill than Formula 1 cars.",
+        "about": [
+            "The Spéirling is a single-seater, so small it fits in a parking space with room to spare. Two fans under the car suck it onto the road, so it grips even when standing still, and could in theory drive upside down.",
+            "In 2022 it set the all-time record at the Goodwood Festival of Speed hill climb, beating every car that had tried before, including Formula 1 cars.",
+            "The road-going Pure version has about 1,000 horsepower and reaches 60 mph (97 km/h) in about 1.55 seconds.",
+        ],
+        "img": "", "img_page": "", "img_author": "", "img_license": "CC BY-SA 4.0",
+    },
+    {
+        "slug": "estrema-fulminea", "car_box": [0, 0, 1, 1], "img_ratio": 1.5, "make": "Automobili Estrema", "model": "Fulminea", "country": "Italy",
+        "type": "Hypercar", "years": "2025 – today", "built": "Modena, Italy",
+        "version": "Fulminea", "units": "61",
+        "range_km": 520, "range_note": "claimed", "battery_kwh": 100, "power_kw": 1500,
+        "accel": 1.99, "accel_text": "<2", "top_kmh": None, "dc_kw": None, "charge_time": None,
+        "price_eur": 1960000, "price_note": "list price",
+        "tagline": "An Italian electric hypercar with more than 2,000 horsepower.",
+        "about": [
+            "Fulminea comes from the Italian word for lightning. It is built by Automobili Estrema, a small company from the Modena area, home of Ferrari, Lamborghini and Pagani.",
+            "Four electric motors make about 2,040 horsepower. Estrema says it reaches 100 km/h in under 2 seconds and 320 km/h in under 10 seconds.",
+            "Its battery mixes battery cells with supercapacitors for quick bursts of power. Only 61 will be made.",
+        ],
+        "img": "", "img_page": "", "img_author": "", "img_license": "CC BY-SA 4.0",
+    },
 ]
 
 # Every car above is electric; the price is the price when new.
