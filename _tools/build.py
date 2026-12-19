@@ -550,10 +550,16 @@ def build_driver(name):
     n = f'<span class="dh-num">{num}</span>' if num else '<span class="dh-num rookie">NEW</span>'
     mate = " ".join(f'<a href="{driver_slug(m)}.html">{e(m)}</a>' for m in mates)
     cname = f'{car["make"]} {car["model"]}'
+    credit = ""
+    mf = os.path.join(ROOT, "images", "drivers", driver_slug(name) + ".json")
+    if os.path.exists(mf):
+        m = json.load(open(mf))
+        credit = (f'<p class="dh-credit">{T("Photo")}: {e(clean_author(m["author"]))} · '
+                  f'<a href="{e(m["page"])}" rel="noopener">{e(m["license"])}</a> · Wikimedia Commons</p>')
     body = f"""<section class="wrap driver-hero">
   <a class="back" href="../drivers.html">← {T("All drivers")}</a>
   <div class="dh-grid">
-    <div class="dh-photo">{driver_photo(name, "../")}{n}</div>
+    <div><div class="dh-photo">{driver_photo(name, "../")}{n}</div>{credit}</div>
     <div class="dh-info">
       <p class="dc-team">{e(car["team"])}</p><h1>{e(name)}</h1>
       <p class="dc-meta"><span aria-hidden="true">{flag}</span> {e(country)}</p>
