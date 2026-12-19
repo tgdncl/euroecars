@@ -220,7 +220,7 @@ def page(title, desc, body, path, active=""):
   <div class="wrap">
     <img class="footer-logo" src="{up}images/logo.png" alt="{SITE}.com" width="591" height="120">
     <p>{T("A friendly guide to the world's most exotic cars.")}</p>
-    <p class="small">{T("Specs are the makers' published or claimed figures. Prices are rough prices when new or, for rare and classic cars, rough estimates of what they are worth today, converted to euros where needed.")} {T("Prices in other currencies use exchange rates from {date}.", date=T(UPDATED))} {T('Photos from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, credited on each page and on the <a href="{about}">About</a> page.', about=here + "about.html#credits")} {T("Last updated {date}.", date=T(UPDATED))}</p>
+    <p class="small">{T("Specs are the makers' published or claimed figures. Prices are rough prices when new or, for rare and classic cars, rough estimates of what they are worth today, converted to euros where needed.")} {T("Prices in other currencies use exchange rates from {date}.", date=T(UPDATED))} {T('Photos from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, credited under each photo.')} {T("Last updated {date}.", date=T(UPDATED))}</p>
   </div>
 </footer>
 <script src="{up}js/site.js"></script>
@@ -554,94 +554,240 @@ def build_car(i, c):
 
 
 def build_compare():
-    def td(x, text):
-        return f'<td data-v="{x if x is not None else -1}">{text if x is not None else T("n/a")}</td>'
-    rows = "\n".join(
-        f"""<tr><td><a href="cars/{c['slug']}.html">{e(c['make'])} {e(c['model'])}</a></td>"""
-        + f'<td data-v="{CAT_ORDER[c["cat"]]}">{e(T(CAT_NAME[c["cat"]]))}</td>'
-        + td(c["price_eur"], eur(c["price_eur"]))
-        + td(c["power_kw"], hp_text(c))
-        + td(c["accel"], f"{e(accel(c))} {T('s')}")
-        + td(c["top_kmh"], num(c["top_kmh"], "km/h"))
-        + f"<td>{e(T(c['engine']))}</td>"
-        + f"<td>{e(T(c['units']))}</td></tr>"
-        for c in CARS if c["cat"] != "f1")
-    body = f"""<section class="wrap">
-  <h1>{T("Compare exotic cars")}</h1>
-  <p class="lead">{T("Tap a column heading to sort. Tap a car to see its full page.")}</p>
+    cars = [c for c in CARS if c["cat"] != "f1"]
+    max_price = max(c["price_eur"] for c in cars if c["price_eur"])
+    max_hp = max(hp(c["power_kw"]) for c in cars if c["power_kw"])
+    max_top = max(c["top_kmh"] for c in cars if c["top_kmh"])
+    min_acc = min(c["accel"] for c in cars if c["accel"])
+    import math
+
+    def bar(pct, cls=""):
+        return f'<span class="bar {cls}"><i style="width:{max(0, min(100, pct)):.0f}%"></i></span>'
+
+    def cell(x, text, pct):
+        return f'<td data-v="{x if x is not None else -1}"><span class="cv">{text}</span>{bar(pct) if x is not None else ""}</td>'
+    rows = []
+    for c in cars:
+        photo = photo_of(c)
+        thumb = f'<img src="{photo}" alt="" loading="lazy">' if photo else ""
+        hpv = hp(c["power_kw"]) if c["power_kw"] else None
+        rows.append(
+            f"""<tr data-cat="{c['cat']}"><td class="cmp-car"><a href="cars/{c['slug']}.html"><span class="cmp-thumb">{thumb}</span>"""
+            f"""<span><b>{e(c['make'])} {e(c['model'])}</b><small>{e(T(SHORT.get(c['country'], c['country'])))} · {e(c['years'])}</small></span></a></td>"""
+            + cell(c["price_eur"], eur(c["price_eur"]), math.log(c["price_eur"]) / math.log(max_price) * 100 if c["price_eur"] else 0)
+            + cell(hpv, f"{nf(hpv)} hp" if hpv else "—", hpv / max_hp * 100 if hpv else 0)
+            + cell(c["accel"], f"{e(accel(c))} s" if c["accel"] else "—", min_acc / c["accel"] * 100 if c["accel"] else 0)
+            + cell(c["top_kmh"], f"{nf(c['top_kmh'])} km/h" if c["top_kmh"] else "—", c["top_kmh"] / max_top * 100 if c["top_kmh"] else 0)
+            + f'<td><span class="cv sm">{e(c["units"])}</span></td>'
+            + f'<td><button type="button" class="cmp-btn" data-slug="{c["slug"]}">+ Compare</button></td></tr>')
+    data = json.dumps([{
+        "slug": c["slug"], "name": f'{c["make"]} {c["model"]}', "make": c["make"], "model": c["model"],
+        "photo": photo_of(c) or "", "price": c["price_eur"], "hp": hp(c["power_kw"]) if c["power_kw"] else None,
+        "accel": c["accel"], "accel_text": accel(c) if c["accel"] else "", "top": c["top_kmh"], "engine": c["engine"],
+        "units": c["units"], "country": c["country"], "years": c["years"]} for c in cars], ensure_ascii=False).replace("</", "<\\/")
+    chips = '<button type="button" class="chip on" data-cat="">All</button>' + "".join(
+        f'<button type="button" class="chip" data-cat="{k}">{T(n)}</button>' for k, n, _ in CATEGORIES if k != "f1")
+    body = f"""<div class="hero guide-hero">
+  <div class="wrap">
+    <p class="eyebrow">{T("Compare")}</p>
+    <h1>{T("Compare exotic cars")}</h1>
+    <p class="lead">Pick any two cars for a head-to-head, or scan the whole list below. The red bars show how each car measures up.</p>
+  </div>
+</div>
+<section class="wrap">
+  <div class="h2h" id="h2h">
+    <div class="h2h-pick"><label>Car A<select id="selA"></select></label><label>Car B<select id="selB"></select></label></div>
+    <div id="h2h-body"></div>
+  </div>
+  <h2>All cars</h2>
+  <div class="chips cmp-chips" role="group" aria-label="Sections">{chips}</div>
   <div class="table-wrap">
   <table class="compare" id="compare">
-    <thead><tr><th>{T("Car")}</th><th data-sort data-asc>{T("Section")}</th><th data-sort>{T("Price / value")}</th><th data-sort>{T("Power")}</th><th data-sort data-asc>0–100</th><th data-sort>{T("Top speed")}</th><th>{T("Engine")}</th><th>{T("How many made")}</th></tr></thead>
+    <thead><tr><th>{T("Car")}</th><th data-sort>{T("Price / value")}</th><th data-sort>{T("Power")}</th><th data-sort data-asc>0–100</th><th data-sort>{T("Top speed")}</th><th>{T("How many made")}</th><th></th></tr></thead>
     <tbody>
-{rows}
+{chr(10).join(rows)}
     </tbody>
   </table>
   </div>
-</section>"""
+</section>
+<script id="cars-data" type="application/json">{data}</script>"""
     return page(T("Compare exotic cars · {site}", site=SITE),
-                T("Compare price, power, 0-100 and top speed of the world's most exotic cars."),
+                T("Compare price, power, 0-100 and top speed of the world's most exotic cars, head to head."),
                 body, "compare.html", "compare")
 
 
-GUIDE = [
-    ("Range (km)", "How far the car can go on a full battery. Each page says which test the number comes from: <strong>WLTP</strong> (Europe), <strong>EPA</strong> (USA, usually the most realistic), <strong>CLTC</strong> (China, usually optimistic) or the maker's own claim. Driven hard, a hypercar goes much less far."),
-    ("Battery (kWh)", "The size of the \"fuel tank\". A kilowatt-hour (kWh) is a unit of energy. Bigger battery usually means more range, but also a heavier and more expensive car."),
-    ("Power (hp / kW)", "How strong the motor is. We show horsepower (hp) because most people know it, with kilowatts (kW) underneath. 1 kW is about 1.34 hp."),
-    ("0–100 km/h (seconds)", "How many seconds the car takes to go from standing still to 100 km/h. Lower is quicker. Electric cars feel fast because all their pulling power is there instantly."),
-    ("Fast charging (kW)", "The highest speed the car can charge at a public fast charger (the big ones at motorway stops, called DC chargers). Higher is faster. At home you'll usually charge much slower, overnight, which is cheaper and kinder to the battery."),
-    ("Fast charge time", "Roughly how long a fast charge takes, usually from 10% to 80%. Charging slows down near full, so most people stop around 80% on trips."),
-    ("Price when new", "A rough price for the car when new, in euros. Where a car was sold in dollars, pounds or yuan we converted it. Many of these cars were sold out before they were built, and resale prices can be much higher. Use the currency menu at the top to see prices in pesos, dirhams or dollars."),
-    ("How many made", "Hypercars are often built in tiny, numbered series. Fewer cars usually means a higher price and a car that keeps its value better."),
-    ("Specs shown for", "Most cars come in several versions (battery sizes, one or two motors). Each car page says which version the numbers are for."),
+def ev_records():
+    """Record holders among the electric cars on the site, for the guide."""
+    ev = [c for c in CARS if c["cat"] == "electric"]
+
+    def best(key, low=False):
+        pool = [c for c in ev if c.get(key) is not None]
+        return (min if low else max)(pool, key=lambda c: c[key])
+    return [
+        ("Most powerful", best("power_kw"), lambda c: f'{nf(hp(c["power_kw"]))} hp'),
+        ("Quickest 0–100 km/h", best("accel", True), lambda c: f'{accel(c)} s'),
+        ("Highest top speed", best("top_kmh"), lambda c: f'{nf(c["top_kmh"])} km/h'),
+        ("Longest range", best("range_km"), lambda c: f'{nf(c["range_km"])} km'),
+        ("Biggest battery", best("battery_kwh"), lambda c: f'{nf(c["battery_kwh"])} kWh'),
+        ("Fastest charging", best("dc_kw"), lambda c: f'{nf(c["dc_kw"])} kW'),
+    ]
+
+
+# The chapters of the EV guide: (id, short label for the jump button, title, intro, [(heading, text)...], tip)
+CHAPTERS = [
+    ("how", "How an EV works", "How an electric car works",
+     "An electric car is simpler than a petrol one. There is no engine with hundreds of moving parts, just three main things working together.",
+     [("The battery", "A big, flat battery pack under the floor stores the energy. It is made of thousands of lithium-ion cells, the same kind of cell as in a phone, only far larger. Its size is measured in kilowatt-hours (kWh), a bit like the size of a fuel tank."),
+      ("The motor", "Electricity from the battery spins one or more electric motors, which turn the wheels. A motor can deliver its full pulling force from the very first turn, which is why even ordinary electric cars feel so quick off the line."),
+      ("The brain", "Software and a power unit called the inverter decide how much power goes to each motor, many times every second. Hypercars with a motor at each wheel use it to steer power to the wheels that have the most grip."),
+      ("Getting energy back", "When you lift off the pedal or brake, the motors work in reverse and act as generators, sending energy back to the battery. This is called regenerative braking, and it is why electric cars can be very efficient in town.")],
+     "Most electric cars have a single gear. Fewer parts means less to break and a smoother, quieter ride."),
+    ("specs", "Reading the specs", "Reading the numbers",
+     "Every car page shows the same few numbers. Here is what each one tells you, and what it does not.",
+     [("Power: hp and kW", "How strong the motors are. Horsepower (hp) is the number most people know; kilowatts (kW) is the scientific unit. 1 kW is about 1.34 hp. More power usually means a higher top speed and quicker acceleration."),
+      ("0–100 km/h", "How many seconds the car needs to go from standing still to 100 km/h. Lower is better. Electric cars do very well here because the motors deliver their force instantly and the wheels are driven all at once."),
+      ("Top speed", "Not the same as acceleration. Past a certain point the air pushes back harder and harder, so a car that launches like a rocket can still have a modest top speed. Many electric cars limit it to protect the battery and motors."),
+      ("Range", "How far the car can go on a full battery. The same car can have different range numbers depending on the test used (see Range below). Driven hard, a hypercar goes much less far than the number on paper."),
+      ("Battery size (kWh)", "A kilowatt-hour is the energy of 1 kW used for one hour. A bigger battery gives more range, but also more weight and cost."),
+      ("Price or value", "Price when new for modern cars. For rare classics and one-off cars we show a rough estimate of what one is worth today.")],
+     "Compare cars on the Compare page, where you can sort by any of these numbers."),
+    ("charging", "Charging", "Charging explained",
+     "Charging is the biggest difference in daily life, and the easiest to understand once you know two things: how fast the power flows, and what kind of power it is.",
+     [("Slow, medium and fast", "At home you normally use AC charging, usually 3 to 22 kW, which fills a car overnight. At motorway stops you use DC fast chargers, which feed the battery directly at 50 kW up to 350 kW or more. The faster the charger, the quicker the battery fills, up to what the car itself can accept."),
+      ("Why 10 to 80%?", "A battery charges fastest when it is fairly empty and slows down as it fills, to protect the cells. That is why charge times on this site are quoted from 10 or 20% up to 80%: the last 20% takes about as long as the first 70%."),
+      ("The plug", "The shape of the plug depends on the region. Europe mostly uses Type 2 (AC) and CCS (DC), North America uses the CCS1 and Tesla NACS plugs, China uses GB/T and Japan uses CHAdeMO. Adapters exist, and chargers are becoming more standard."),
+      ("Peak power is not average power", "A car quoted at 270 kW only reaches that number for a short time. What matters on a trip is how quickly it adds range on average, which depends on the battery, its temperature and the charger.")],
+     "For fun: the Lotus Evija was designed to charge at up to 800 kW, far faster than any public charger when it was revealed."),
+    ("range", "Range", "What really decides range",
+     "The range on a car's page is a lab number. In real life you will usually get less, sometimes a lot less. These are the things that matter.",
+     [("Speed", "The faster you go, the harder the air pushes back, and the power needed rises very quickly. Driving at 130 km/h uses far more energy than at 90 km/h."),
+      ("Temperature", "Cold batteries give less energy, and heating the cabin uses power too. In winter, range can fall noticeably. Many modern cars pre-heat the battery to help."),
+      ("Weight and tyres", "Heavy cars and wide, sticky tyres use more energy. Hypercars have both."),
+      ("Driving style", "Smooth driving and using regenerative braking add range. Full-throttle launches do the opposite."),
+      ("Which test?", "WLTP (used in Europe) is fairly realistic. EPA (USA) is usually the most realistic. CLTC (China) is generous. A maker's own claim is the least certain.")],
+     "Rule of thumb: an ordinary electric car uses roughly 15 to 20 kWh per 100 km. A hypercar driven hard can use 25 kWh or more."),
+    ("fast", "Why they're so fast", "Why electric hypercars are so quick",
+     "The quickest accelerating road cars in the world are now electric. It comes down to physics and clever engineering.",
+     [("Instant force", "A petrol engine has to build up revs before it gives its best. An electric motor gives its full pulling force from a standstill, so there is no waiting."),
+      ("Power at every wheel", "Cars like the Rimac Nevera and Pininfarina Battista have a motor at each wheel. A computer adjusts each wheel's power many times a second, which keeps the car stable and lets it use all the grip."),
+      ("A big battery that can deliver", "To make 1,900 horsepower the battery has to push out a huge current. Hypercar batteries are built for that, which is why they are so expensive."),
+      ("Where it gets hard", "Weight is the price of speed: the batteries are heavy. Heat is the other limit, because repeated flat-out runs warm the battery and motors until the car has to protect them.")],
+     "Even so, the world's quickest-accelerating cars are not always the fastest: some electric hypercars are limited to protect their motors."),
+    ("battery", "Batteries", "Batteries and how long they last",
+     "The battery is the most valuable part of an electric car. A few things are worth knowing.",
+     [("Lithium-ion today", "Nearly every electric car uses lithium-ion cells. They store a lot of energy for their weight and can be charged thousands of times."),
+      ("Ageing", "Batteries slowly lose some capacity over the years, faster if they are often fully charged, left very full or empty, or fast-charged a lot. Many makers guarantee the battery for around 8 years."),
+      ("Solid-state: the next step", "A solid-state battery swaps the liquid inside for a solid material. It promises more energy in the same space and faster charging. It is still very rare. The Estrema Fulminea is one of the cars claiming it."),
+      ("Second life", "When a car battery is no longer good enough for a car, it can still store solar power for homes, and the materials can be recycled.")],
+     "Treat the battery well: avoid sitting at 100% for days, and keep out of extreme heat when you can."),
+    ("cost", "Running costs", "What does it cost to run?",
+     "Electricity is usually cheaper than petrol per kilometre, but the full picture has a few more parts.",
+     [("Cost per charge", "Multiply the battery size by your electricity price. For example, 100 kWh at $0.15 per kWh is about $15 for a full charge at home. Public fast chargers cost more, often two or three times as much."),
+      ("Cheaper to maintain", "No oil changes, no spark plugs and far fewer moving parts. Brakes also last longer thanks to regenerative braking. Tyres can wear faster because of the weight and instant force."),
+      ("The catch", "Electric cars often cost more to buy, and hypercars are in a different league. The big costs here are the battery and the technology, not the electricity.")],
+     "For a car like the Rimac Nevera, the energy bill is the smallest cost of all."),
+    ("compare", "EV vs hybrid vs petrol", "Electric, hybrid or petrol?",
+     "The cars on this site use all of these, so here is how they differ.",
+     [("Electric (EV)", "Battery and motors only. No exhaust, no fuel. All the electric hypercars on this site."),
+      ("Hybrid", "A petrol engine and an electric motor working together, such as the Ferrari F80, McLaren W1 and Lamborghini Temerario. You get the sound and range of an engine with the instant force of a motor."),
+      ("Petrol", "A classic combustion engine, as in the Bugatti W16 or the McLaren F1 LM. No battery, and the engine's sound and character are part of the appeal."),
+      ("Formula 1 in 2026", "The 2026 F1 rules changed the sport: a 1.6-litre V6 turbo engine plus a much more powerful electric motor, so that about half of the power now comes from electricity.")],
+     "The same technology is moving from the race track to the road. The hybrid supercars here are the proof."),
+]
+
+FAQS = [
+    ("Do electric cars catch fire more than petrol cars?", "Statistics from several countries suggest they catch fire less often per car than petrol cars. When a battery does burn, though, it is harder to put out."),
+    ("Are electric cars really better for the planet?", "Over their whole life they usually produce much less carbon than petrol cars, even counting the battery's production, and the gap grows as electricity gets cleaner. Hypercars are built in tiny numbers, so their total effect is small."),
+    ("Can I charge at home?", "Yes, with a normal socket (slow) or a wall box (much faster). Most charging is done overnight at home."),
+    ("What does a battery cost to replace?", "Many thousands of dollars for an ordinary car, much more for a hypercar. It is rare, as most batteries outlast the car's other parts."),
+    ("Why do the quickest cars use 0–100 km/h?", "It is the standard measure around the world outside the USA, where 0–60 mph is used. They are close: 60 mph is 97 km/h."),
 ]
 
 
-GUIDE_TAGS = ["km", "kWh", "hp · kW", "0–100", "kW", "min", "€", "№", "i"]
-
-
 def build_guide():
-    cards = "\n".join(
-        f'    <section id="g{n}"><span class="g-num">{n:02d}</span><span class="g-tag">{t}</span>'
-        f'<h2>{T(h)}</h2><p>{T(p)}</p></section>'
-        for n, ((h, p), t) in enumerate(zip(GUIDE, GUIDE_TAGS), 1))
-    chips = "".join(f'<a href="#g{n}">{T(h)}</a>' for n, (h, _) in enumerate(GUIDE, 1))
+    chips = "".join(f'<a href="#{i}">{e(lbl)}</a>' for i, lbl, *_ in CHAPTERS) + '<a href="#records">Records</a><a href="#faq">Questions</a>'
+    chapters = []
+    for n, (i, lbl, title, intro, items, tip) in enumerate(CHAPTERS, 1):
+        cards = "".join(f'<div class="ch-item"><h3>{e(h)}</h3><p>{e(t)}</p></div>' for h, t in items)
+        chapters.append(f"""  <section class="chapter" id="{i}">
+    <div class="ch-head"><span class="ch-num">{n:02d}</span><h2>{e(title)}</h2></div>
+    <p class="ch-intro">{e(intro)}</p>
+    <div class="ch-grid">{cards}</div>
+    <p class="ch-tip"><b>{T("Good to know")}</b> {e(tip)}</p>
+  </section>""")
+    recs = "".join(
+        f'<a class="rec-card" href="cars/{c["slug"]}.html"><span class="rc-l">{lbl}</span><span class="rc-v">{val(c)}</span>'
+        f'<span class="rc-c">{e(c["make"])} {e(c["model"])}</span></a>' for lbl, c, val in ev_records())
+    faq = "".join(f'<section><h3>{e(q)}</h3><p>{e(a)}</p></section>' for q, a in FAQS)
     body = f"""<div class="hero guide-hero">
   <div class="wrap">
     <p class="eyebrow">{T("EV guide")}</p>
-    <h1>{T("EV guide: what the numbers mean")}</h1>
-    <p class="lead">{T("New to electric cars? Here is every spec on this site in plain words.")}</p>
+    <h1>{T("EV guide: how electric cars really work")}</h1>
+    <p class="lead">{T("Everything you need to understand the electric cars on this site: how they work, what the numbers mean, how charging and range really behave, and why they are so fast.")}</p>
     <nav class="g-chips" aria-label="{T("EV guide")}">{chips}</nav>
   </div>
 </div>
 <article class="wrap prose-page guide-page">
-  <div class="guide-grid">
-{cards}
-  </div>
+{chr(10).join(chapters)}
+  <section class="chapter" id="records">
+    <div class="ch-head"><span class="ch-num">09</span><h2>Electric records on this site</h2></div>
+    <p class="ch-intro">The best electric car on each measure, out of the {sum(c["cat"] == "electric" for c in CARS)} electric hypercars here. Tap one to see the car.</p>
+    <div class="rec-grid">{recs}</div>
+  </section>
+  <section class="chapter" id="faq">
+    <div class="ch-head"><span class="ch-num">10</span><h2>Common questions</h2></div>
+    <div class="about-faq">{faq}</div>
+  </section>
   <p class="g-cta"><a class="btn" href="compare.html">{T("Compare all cars")}</a></p>
 </article>"""
-    return page(T("EV guide: what the numbers mean · {site}", site=SITE),
-                T("A simple explanation of electric car specs: range, kWh, kW, charging."), body, "guide.html", "guide")
+    return page(T("EV guide: how electric cars really work · {site}", site=SITE),
+                T("A friendly guide to electric cars: how they work, what the specs mean, charging, range, batteries and running costs."), body, "guide.html", "guide")
 
 
 def build_about():
-    credits = "\n".join(
-        f"<li>{turntable_credit(c, main_shot(c)) if main_shot(c) else credit(c)}.</li>" for c in CARS
-        if main_shot(c) or c.get("img"))
-    body = f"""<article class="wrap prose-page">
-  <h1>{T("About {site}", site=SITE)}</h1>
-  <div class="prose">
-    <p>{T("{site} is a simple, friendly knowledge base of the world's most exotic and expensive cars: electric hypercars, ultra-rare one-offs, legendary classics, today's supercars and the 2026 Formula 1 cars. Every car gets one page with its key specs, a real photo and a short story, written so anyone can understand it.", site=SITE)}</p>
-    <p>{T("The numbers come from the makers' published or claimed figures. Prices are rough prices when new; for rare and classic cars we show a rough estimate of what one is worth today, based on recent sales. Values given in US dollars are converted to euros. Some of these cars were made in tiny numbers, so details can differ from car to car.")}</p>
-    <p>{T("Prices in pesos, dirhams and US dollars are converted from euros using exchange rates from {date}, so they are a rough guide only.", date=T(UPDATED))}</p>
+    counts = {k: sum(c["cat"] == k for c in CARS) for k, _, _ in CATEGORIES}
+    tiles = "\n".join(
+        f'    <a class="about-tile" href="index.html#{k}"><span class="about-n">{counts[k]}</span>'
+        f'<span class="about-t">{T(n)}</span><span class="about-d">{T(d)}</span></a>' for k, n, d in CATEGORIES)
+    faq = [
+        ("Are the photos real?", "Yes. Every photo is a real photograph of the car, never an AI picture, and it is shown whole, without cropping. The photographer is credited under each photo on its car page."),
+        ("Why do some cars show an estimated value instead of a price?", "Many of these cars were never sold in a shop. For rare and classic cars we show what one is worth today, based on recent auction results and reports. Newer cars show their price when new."),
+        ("Why does a car show a dash instead of 0–100 or top speed?", "The maker never published that figure, so rather than guess we leave it out."),
+        ("Why are the Formula 1 cars different?", "They are not sold, so there is no price. Instead each page shows the team, the drivers and the power unit for the 2026 season."),
+        ("Which currencies can I use?", "US dollars, euros, UAE dirhams and Philippine pesos. Use the menu at the top right of any page. Your choice is remembered."),
+    ]
+    faqs = "\n".join(f'    <section><h3>{T(q)}</h3><p>{T(a)}</p></section>' for q, a in faq)
+    body = f"""<div class="hero guide-hero">
+  <div class="wrap">
+    <p class="eyebrow">{T("About")}</p>
+    <h1>{T("About {site}", site=SITE)}</h1>
+    <p class="lead">{T("{n} of the world's rarest, fastest and most valuable cars, each with its key specs, a real photo, its price or value, and a short story. Made to be quick to browse and easy to compare.", n=len(CARS))}</p>
   </div>
-  <h2 id="credits">{T("Photo credits")}</h2>
-  <p class="muted">{T("All photos are from Wikimedia Commons and are shared under Creative Commons licences, which allow reuse with credit. Click a link to see the original photo and its licence.")}</p>
-  <ul class="credits">
-{credits}
-  </ul>
-  <p class="muted small">{T("Logo: designed for {site}.", site=SITE)}</p>
+</div>
+<article class="wrap prose-page about-page">
+  <h2>{T("What is inside")}</h2>
+  <div class="about-tiles">
+{tiles}
+  </div>
+  <h2>{T("How to use the site")}</h2>
+  <ol class="about-steps">
+    <li><b>{T("Browse or search.")}</b> {T("Pick a section button on the home page, or type a car, brand or country in the search box.")}</li>
+    <li><b>{T("Sort.")}</b> {T("Order the cars by price, power, 0–100 or top speed.")}</li>
+    <li><b>{T("Open a car.")}</b> {T("Each page has the key specs, price or value, where it is made, how many were built and its story.")}</li>
+    <li><b>{T("Compare.")}</b> {T("The Compare page puts every car in one table you can sort by any column.")}</li>
+    <li><b>{T("Not sure what a number means?")}</b> {T("The EV guide explains range, kWh, kW, 0–100 and more in plain words.")}</li>
+  </ol>
+  <h2>{T("Where the numbers come from")}</h2>
+  <div class="prose">
+    <p>{T("Specs are the makers' published or claimed figures. Prices are rough prices when new; for rare and classic cars we show a rough estimate of what one is worth today. Values given in US dollars are converted to euros. Prices in other currencies use exchange rates from {date}, so treat them as a guide only.", date=T(UPDATED))}</p>
+  </div>
+  <h2>{T("Questions")}</h2>
+  <div class="about-faq">
+{faqs}
+  </div>
+  <p class="g-cta"><a class="btn" href="index.html">{T("Explore all cars")}</a></p>
 </article>"""
-    return page(T("About · {site}", site=SITE), T("About {site} and photo credits.", site=SITE), body, "about.html", "about")
+    return page(T("About · {site}", site=SITE), T("What {site} is, how to use it and where the numbers come from.", site=SITE), body, "about.html", "about")
 
 
 def write(path, text):
