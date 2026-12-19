@@ -92,7 +92,7 @@
         txt = mfmt.replace("{m}", m).replace("€", SYM[c]);
       } else {
         v = c === "EUR" ? v : Math.round(v / 1000) * 1000;
-        txt = new Intl.NumberFormat(locale, { style: "currency", currency: c, maximumFractionDigits: 0 }).format(v);
+        txt = SYM[c] + new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(v);
       }
       el.textContent = txt;
     });

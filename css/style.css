@@ -220,3 +220,15 @@ figcaption a { color: var(--muted); }
   .guide-grid { grid-template-columns: 1fr; }
 }
 .dd li button .cur-sym { min-width: 40px; }
+
+/* 5 cars per row on wide screens (4 for Formula 1) */
+@media (min-width: 1100px) {
+  .car-grid { grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .cat-section[data-cat="f1"] .car-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .cat-section:not([data-cat="f1"]) .car-body { padding: 14px 14px 16px; }
+  .cat-section:not([data-cat="f1"]) .car-body h3 { font-size: 1.2rem; }
+  .cat-section:not([data-cat="f1"]) .car-tag { font-size: .86rem; }
+  .cat-section:not([data-cat="f1"]) .mini-specs { gap: 4px; font-size: .62rem; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr) minmax(0, 1.25fr); }
+  .cat-section:not([data-cat="f1"]) .mini-specs li { padding: 5px 6px; min-width: 0; white-space: nowrap; overflow: hidden; }
+  .cat-section:not([data-cat="f1"]) .mini-specs span { font-size: .8rem; }
+}

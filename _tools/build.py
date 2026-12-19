@@ -49,7 +49,7 @@ CATEGORIES = [
     ("super", "Supercars", "Today's fastest new supercars."),
     ("classic60", "1960s sports classics", "Legendary sports cars of the 1960s."),
     ("classic50", "Pre-war & 1950s icons", "Rare luxury and dream cars from the 1930s and 1950s."),
-    ("f1", "Formula 1 cars 2026", "Every team's car for the 2026 season."),
+    ("f1", "Formula 1", "Every team's car for the 2026 season."),
 ]
 CAT_NAME = {k: n for k, n, _ in CATEGORIES}
 CAT_ORDER = {k: i for i, (k, _, _) in enumerate(CATEGORIES)}
