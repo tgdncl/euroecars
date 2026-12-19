@@ -45,13 +45,34 @@ def search(term):
     return out
 
 
+def category(name):
+    """Files in Commons' own category for this person, which are almost all photos of them."""
+    d = get({"action": "query", "generator": "categorymembers", "gcmtitle": "Category:" + name, "gcmtype": "file", "gcmlimit": 60,
+             "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 1200})
+    out = []
+    for p in (d.get("query", {}).get("pages", {}) or {}).values():
+        ii = (p.get("imageinfo") or [{}])[0]
+        w, h = ii.get("width", 0), ii.get("height", 0)
+        md = ii.get("extmetadata", {})
+        lic = strip(md.get("LicenseShortName", {}).get("value"))
+        if w < 700 or h < 700 or not any(lic.startswith(x) for x in LIC_OK):
+            continue
+        out.append({"title": p["title"], "page": ii.get("descriptionurl"), "src": ii.get("thumburl"),
+                    "author": strip(md.get("Artist", {}).get("value"))[:80], "license": lic, "w": w, "h": h})
+    # upright photos (portraits) first, then the biggest
+    out.sort(key=lambda c: (c["h"] < c["w"] * 0.9, -c["w"] * c["h"]))
+    return out
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     for slug, name in DRIVERS.items():
         if os.path.exists(os.path.join(OUT, f"{slug}.json")):
             continue
         seen, cands = set(), []
-        for t in (name, name + " Formula 1"):
+        for c in category(name.replace(" Jr", "")):
+            seen.add(c["title"]); cands.append(c)
+        for t in (name, name + " Formula 1") if len(cands) < 8 else ():
             for c in search(t):
                 if c["title"] not in seen:
                     seen.add(c["title"]); cands.append(c)
