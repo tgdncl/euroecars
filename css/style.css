@@ -418,3 +418,4 @@ figcaption a { color: var(--muted); }
 @media (max-width: 760px) { .dgrid { grid-template-columns: repeat(2, 1fr); } .dh-grid { grid-template-columns: 1fr; } .dh-info h1 { font-size: 2rem; } }
 .dh-facts li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .dh-credit { margin: 8px 2px 0; color: var(--muted); font-size: .78rem; } .dh-credit a { color: var(--muted); text-decoration: underline; }
+.cat-section[data-cat="f1"] .mini-specs { margin-top: 14px; }
