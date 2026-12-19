@@ -229,6 +229,15 @@ def page(title, desc, body, path, active=""):
 """
 
 
+def clean_author(a):
+    """Author name for a photo credit: no e-mail addresses, no boilerplate sentences."""
+    a = re.sub(r"^This picture has been taken by\s+", "", a or "")
+    a = re.split(r"\.\s|Contact", a)[0].strip(" .")
+    if "@" in a or not a:
+        return "Wikimedia Commons contributor"
+    return a[:60]
+
+
 def credit(c):
     lic = c["img_license"]
     return T('Photo: <a href="{page}">{name}</a> by {author}, <a href="{lic_url}">{lic}</a>, via Wikimedia Commons',
@@ -265,7 +274,7 @@ def turntable_credit(c, shots):
     if len(shots) == 1:
         p = shots[0][1]
         return T('Photo: <a href="{page}">{name}</a> by {author}, <a href="{lic_url}">{lic}</a>, via Wikimedia Commons',
-                 page=e(p["page"]), name=name, author=e(p["author"]), lic_url=LICENSES[p["license"]], lic=p["license"])
+                 page=e(p["page"]), name=name, author=e(clean_author(p["author"])), lic_url=LICENSES[p["license"]], lic=p["license"])
     parts = []
     for n, (_, p) in enumerate(shots, 1):
         parts.append(f'<a href="{e(p["page"])}">{n}</a> {e(p["author"])} '

@@ -145,7 +145,7 @@ MORE_CARS = [
         about=["The Caribbean was Packard's top convertible, with chrome wire wheels, a spare wheel mounted on the back and a scoop on the bonnet.",
                "Only 750 were made in 1953, the first year of the model.",
                "It is a symbol of 1950s American luxury, when Packard was one of the most respected car brands in the world."]),
-    car(slug="mercedes-benz-500k-roadster", cat="classic50", make="Mercedes-Benz", model="500 K Special Roadster", country="Germany",
+    car(slug="mercedes-benz-500k-roadster", cat="classic50", make="Mercedes-Benz", model="500 K Roadster", country="Germany",
         type="Luxury roadster", years="1934 – 1936", built="Sindelfingen, Germany", units="about 29",
         engine="5.0-litre supercharged straight-eight", power_kw=118, top_kmh=160,
         price_eur=5200000, price_note="approx. (around €5.2 million)",
