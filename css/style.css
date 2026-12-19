@@ -416,3 +416,4 @@ figcaption a { color: var(--muted); }
 .drv h3 a { color: inherit; text-decoration: none; } .drv h3 a:hover { color: var(--red); }
 @media (max-width: 1000px) { .dgrid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 760px) { .dgrid { grid-template-columns: repeat(2, 1fr); } .dh-grid { grid-template-columns: 1fr; } .dh-info h1 { font-size: 2rem; } }
+.dh-facts li:last-child:nth-child(odd) { grid-column: 1 / -1; }
