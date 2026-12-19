@@ -340,6 +340,19 @@ def card(c, up):
 </a>"""
 
 
+def record(num, label, value, unit, c, up):
+    """One record tile at the top of the home page: the car's photo behind a big number."""
+    photo = photo_of(c)
+    img = f'<img class="rec-photo" src="{up}{photo}" alt="" loading="lazy">' if photo else ""
+    u = f'<small>{unit}</small>' if unit else ""
+    return f"""<a class="record" href="cars/{c['slug']}.html">{img}
+        <span class="rec-num">{T("Record")} {num}</span>
+        <span class="rec-label">{label}</span>
+        <span class="rec-value">{value}{u}</span>
+        <span class="rec-car">{e(c['make'])} {e(c['model'])} <i aria-hidden="true">→</i></span>
+      </a>"""
+
+
 def build_index():
     up = root(0)
     sections = "\n".join(
@@ -360,10 +373,10 @@ def build_index():
     <p class="eyebrow">{T("The exotic car knowledge base")}</p>
     <h1>{T("The world's most exotic cars, <span>all in one place.</span>")}</h1>
     <p class="lead">{T("{n} of the rarest, fastest and most valuable cars on earth: electric hypercars, one-off coachbuilt cars, legendary classics, today's supercars and every 2026 Formula 1 car. Real photos, key specs, price and the story behind each one.", n=len(CARS))}</p>
-    <div class="hero-facts">
-      <a href="cars/{priciest['slug']}.html"><span>{eur(priciest['price_eur'])}</span>{T("Most valuable")} · {e(priciest['make'])} {e(priciest['model'])}</a>
-      <a href="cars/{fastest['slug']}.html"><span>{e(accel(fastest))} {T("s")}</span>{T("Quickest 0–100")} · {e(fastest['make'])} {e(fastest['model'])}</a>
-      <a href="cars/{strongest['slug']}.html"><span>{nf(hp(strongest['power_kw']))} {T("hp")}</span>{T("Most powerful")} · {e(strongest['make'])} {e(strongest['model'])}</a>
+    <div class="records">
+      {record("01", T("Most valuable"), eur(priciest['price_eur']), "", priciest, up)}
+      {record("02", T("Quickest 0–100 km/h"), e(accel(fastest)), T("s"), fastest, up)}
+      {record("03", T("Most powerful"), nf(hp(strongest['power_kw'])), T("hp"), strongest, up)}
     </div>
   </div>
 </section>

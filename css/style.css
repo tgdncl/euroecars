@@ -232,3 +232,34 @@ figcaption a { color: var(--muted); }
   .cat-section:not([data-cat="f1"]) .mini-specs li { padding: 5px 6px; min-width: 0; white-space: nowrap; overflow: hidden; }
   .cat-section:not([data-cat="f1"]) .mini-specs span { font-size: .8rem; }
 }
+
+/* Record tiles at the top of the home page: the record-holding car's photo behind a big number */
+.records { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+.record {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 210px; padding: 18px 20px;
+  border: 1px solid var(--line); border-radius: 16px; overflow: hidden; isolation: isolate; text-decoration: none; color: var(--text);
+  background: #000; transition: border-color .2s, transform .2s;
+}
+.rec-photo {   /* the car photo */
+  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(.35) brightness(.75); transform: scale(1.02); transition: transform .5s ease, filter .3s;
+}
+.record::after {    /* dark fade so the text is always readable, with a red glow in the corner */
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(11,11,11,.15) 0%, rgba(11,11,11,.55) 45%, rgba(11,11,11,.96) 100%),
+              radial-gradient(120% 60% at 0% 100%, rgba(225,6,0,.35), transparent 60%);
+}
+.record:hover { border-color: var(--red); transform: translateY(-3px); color: var(--text); }
+.record:hover .rec-photo { transform: scale(1.08); filter: grayscale(0) brightness(.85); }
+.rec-num {
+  position: absolute; top: 14px; left: 16px; font-size: .68rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+  color: #fff; background: var(--red); padding: 4px 9px; border-radius: 4px; transform: skewX(-12deg);
+}
+.rec-label { font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #d0d0d0; }
+.rec-value { font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 900; font-style: italic; letter-spacing: -.03em; line-height: 1.05; margin: 2px 0 6px; }
+.rec-value .money { color: var(--text); }
+.rec-value small { font-size: .45em; font-weight: 800; font-style: normal; color: var(--red); margin-left: 6px; letter-spacing: 0; }
+.rec-car { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.18); font-size: .88rem; font-weight: 600; color: #e5e5e5; }
+.rec-car i { font-style: normal; color: var(--red); transition: transform .2s; }
+.record:hover .rec-car i { transform: translateX(4px); }
+@media (max-width: 800px) { .records { grid-template-columns: 1fr; } .record { min-height: 170px; } }
