@@ -169,7 +169,7 @@ def page(title, desc, body, path, active=""):
     up = root(depth)          # to the site root (images, css, js)
     here = "../" * depth      # to this language's home folder
     nav = [("index.html", T("All cars"), "home"), ("compare.html", T("Compare"), "compare"),
-           ("drivers.html", T("Drivers"), "drivers"), ("guide.html", T("EV guide"), "guide"), ("about.html", T("About"), "about")]
+           ("guide.html", T("EV guide"), "guide"), ("about.html", T("About"), "about")]
     links = "".join(
         f'<a href="{here}{h}"{" aria-current=\"page\"" if k == active else ""}>{t}</a>' for h, t, k in nav)
     def rate_txt(k):
@@ -557,7 +557,7 @@ def build_driver(name):
         credit = (f'<p class="dh-credit">{T("Photo")}: {e(clean_author(m["author"]))} · '
                   f'<a href="{e(m["page"])}" rel="noopener">{e(m["license"])}</a> · Wikimedia Commons</p>')
     body = f"""<section class="wrap driver-hero">
-  <a class="back" href="../drivers.html">← {T("All drivers")}</a>
+  <a class="back" href="../cars/{car['slug']}.html">← {e(car["make"])} {e(car["model"])}</a>
   <div class="dh-grid">
     <div><div class="dh-photo">{driver_photo(name, "../")}{n}</div>{credit}</div>
     <div class="dh-info">
@@ -576,7 +576,7 @@ def build_driver(name):
   </div>
 </section>"""
     return page(T("{name} · Formula 1 driver · {site}", name=name, site=SITE),
-                T("{name}: number, team, country and profile.", name=name), body, f"drivers/{driver_slug(name)}.html", "drivers")
+                T("{name}: number, team, country and profile.", name=name), body, f"drivers/{driver_slug(name)}.html", "cars")
 
 
 def build_drivers():
@@ -935,7 +935,6 @@ def main():
         write(fold + "compare.html", build_compare())
         write(fold + "guide.html", build_guide())
         write(fold + "about.html", build_about())
-        write(fold + "drivers.html", build_drivers())
         for dn in DRIVERS:
             write(f"{fold}drivers/{driver_slug(dn)}.html", build_driver(dn))
         for i, c in enumerate(CARS):
