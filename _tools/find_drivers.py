@@ -84,19 +84,6 @@ def category(name):
     seen_t = set()
     out = [c for c in out if not (c["title"] in seen_t or seen_t.add(c["title"]))]
     return sorted(out, key=lambda c: (c["h"] < c["w"] * 0.9, -c["w"] * c["h"]))
-    for p in []:
-    for p in (d.get("query", {}).get("pages", {}) or {}).values():
-        ii = (p.get("imageinfo") or [{}])[0]
-        w, h = ii.get("width", 0), ii.get("height", 0)
-        md = ii.get("extmetadata", {})
-        lic = strip(md.get("LicenseShortName", {}).get("value"))
-        if w < 700 or h < 700 or not any(lic.startswith(x) for x in LIC_OK):
-            continue
-        out.append({"title": p["title"], "page": ii.get("descriptionurl"), "src": ii.get("thumburl"),
-                    "author": strip(md.get("Artist", {}).get("value"))[:80], "license": lic, "w": w, "h": h})
-    # upright photos (portraits) first, then the biggest
-    out.sort(key=lambda c: (c["h"] < c["w"] * 0.9, -c["w"] * c["h"]))
-    return out
 
 
 def main():
