@@ -145,6 +145,10 @@ LICENSES = {
     "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
     "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
     "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "CC BY-SA 2.5": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "CC BY 2.5": "https://creativecommons.org/licenses/by/2.5/",
+    "CC BY-SA 2.0 de": "https://creativecommons.org/licenses/by-sa/2.0/de/",
+    "Public domain": "https://en.wikipedia.org/wiki/Public_domain",
 }
 
 
