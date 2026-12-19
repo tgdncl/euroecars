@@ -345,7 +345,7 @@ def card(c, up):
     <p class="car-make">{e(c['make'])}</p>
     <h3>{e(c['model'])}</h3>
     <p class="car-meta">{e(T(SHORT.get(c['country'], c['country'])))} · {e(c['years'].replace('today', T('today')))}</p>
-    <p class="car-tag">{e(T(c['tagline']))}</p>
+    {"" if c["cat"] == "f1" else '<p class="car-tag">' + e(T(c['tagline'])) + '</p>'}
     <ul class="mini-specs">
       {minis}
     </ul>
@@ -657,7 +657,7 @@ def build_car(i, c):
     <div class="car-intro">
       <p class="car-make">{e(c['make'])} · {e(T(c['country']))}</p>
       <h1>{e(c['model'])}</h1>
-      <p class="lead">{e(T(c['tagline']))}</p>
+      {"" if c["cat"] == "f1" else '<p class="lead">' + e(T(c['tagline'])) + '</p>'}
       <dl class="facts">
         <dt>{T("Body style")}</dt><dd>{e(T(c['type']))}</dd>
         <dt>{T("Made")}</dt><dd>{years}</dd>
