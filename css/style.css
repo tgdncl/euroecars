@@ -126,7 +126,7 @@ h2 { margin-top: 2.5rem; font-size: 1.5rem; }
 .car-card:hover { transform: translateY(-3px); border-color: var(--red); color: inherit; }
 .car-img { background: #000; }
 .car-img .photo { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: #000; }
-.car-img .photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+.car-img .photo img { width: 100%; height: 100%; object-fit: contain; transition: transform .3s ease; }  /* whole photo, never cropped */
 .car-card:hover .car-img .photo img { transform: scale(1.03); }
 .frame { display: block; position: relative; aspect-ratio: 2 / 1; overflow: hidden; background: #000; }
 .frame img { position: absolute; max-width: none; height: auto; }
