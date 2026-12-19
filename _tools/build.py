@@ -349,7 +349,7 @@ def card(c, up):
     <ul class="mini-specs">
       {minis}
     </ul>
-    <p class="car-price">{price_line(c)}</p>
+    {"" if c["cat"] == "f1" else '<p class="car-price">' + price_line(c) + '</p>'}
   </div>
 </a>"""
 
@@ -447,7 +447,6 @@ def other_specs(c):
             spec(T("Power unit"), e(c["power_unit"]), T("The engine and its electric motor")),
             spec(T("Power"), f'{T("about")} 1,000 <span>{T("hp")}</span>', T("Approximate, set by the 2026 rules: about half from electricity")),
             spec(T("Minimum weight"), f'768 <span>kg</span>', T("With the driver, without fuel (2026 rules)")),
-            spec(T("Price"), e(T("Not for sale")), T("Teams don't sell their current cars")),
         ])
     pv = (eur(c["price_eur"]) if c["price_eur"] is not None else f'<span>{e(T(c["price_note"].capitalize()))}</span>')
     hint = T(c["price_note"].capitalize()) if c["price_eur"] is not None else ""
@@ -598,8 +597,9 @@ def build_car(i, c):
     <a href="{next_c['slug']}.html">{e(next_c['make'])} {e(next_c['model'])} <span class="sep">›</span></a>
   </nav>
 </article>"""
-    return page(T("{name} · price, specs & story · {site}", name=name, site=SITE),
-                T("{name}: price, power, 0-100, top speed and the story behind it.", name=name),
+    f1 = c["cat"] == "f1"
+    return page(T("{name} · specs, drivers & story · {site}" if f1 else "{name} · price, specs & story · {site}", name=name, site=SITE),
+                T("{name}: team, drivers, power unit and the story behind it." if f1 else "{name}: price, power, 0-100, top speed and the story behind it.", name=name),
                 body, f"cars/{c['slug']}.html")
 
 
