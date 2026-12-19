@@ -926,7 +926,9 @@ def clean_links(text):
         url = m.group(1)
         if url.startswith(("http:", "https:", "//", "mailto:")):
             return m.group(0)
-        url = re.sub(r"(^|/)index\.html", r"\1", url) or "./"
+        url = re.sub(r"(^|/)index\.html", r"\1", url)
+        if url == "" or url.startswith("#") and "index.html" in m.group(1):
+            url = "./" + url
         url = re.sub(r"\.html(?=$|#|\?)", "", url)
         return f'href="{url or "./"}"'
     return re.sub(r'href="([^"]*)"', fix, text)
