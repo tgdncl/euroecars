@@ -97,7 +97,7 @@
     return Math.round(x / m * 100);
   }
   function side(c, wins) {
-    return '<div class="h2h-car"><a href="cars/' + c.slug + '.html"><span class="h2h-photo">' +
+    return '<div class="h2h-car"><a href="cars/' + c.slug + '"><span class="h2h-photo">' +
       (c.photo ? '<img class="ph-bg" src="' + c.photo + '" alt="" aria-hidden="true"><img class="ph-main" src="' + c.photo + '" alt="' + c.name + '">' : "") +
       '</span><span class="h2h-make">' + c.make + '</span><span class="h2h-name">' + c.model + '</span></a>' +
       '<span class="h2h-wins">' + wins + (wins === 1 ? " win" : " wins") + '</span></div>';

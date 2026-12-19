@@ -371,7 +371,7 @@ def build_index():
     up = root(0)
     sections = "\n".join(
         f"""  <section class="cat-section" id="{k}" data-cat="{k}">
-    <div class="cat-head"><h2>{T(n)}</h2><p>{T(d)} <span class="cat-count">{T("{n} cars", n=sum(c['cat'] == k for c in CARS))}</span></p></div>
+    <div class="cat-head"><h2>{T(n)}</h2></div>
     <div class="car-grid">
 {chr(10).join(card(c, up) for c in CARS if c['cat'] == k)}
     </div>
@@ -920,7 +920,21 @@ def build_about():
     return page(T("About · {site}", site=SITE), T("What {site} is, how to use it and where the numbers come from.", site=SITE), body, "about.html", "about")
 
 
+def clean_links(text):
+    """Internal links without .html (GitHub Pages serves cars/foo for cars/foo.html); index.html becomes the folder."""
+    def fix(m):
+        url = m.group(1)
+        if url.startswith(("http:", "https:", "//", "mailto:")):
+            return m.group(0)
+        url = re.sub(r"(^|/)index\.html", r"\1", url) or "./"
+        url = re.sub(r"\.html(?=$|#|\?)", "", url)
+        return f'href="{url or "./"}"'
+    return re.sub(r'href="([^"]*)"', fix, text)
+
+
 def write(path, text):
+    if path.endswith(".html"):
+        text = clean_links(text)
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
