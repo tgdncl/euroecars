@@ -29,7 +29,7 @@ SEARCH = {
     # 2026-12: classic, hyper, super and F1 cars
     "bugatti-la-voiture-noire": ["Bugatti La Voiture Noire", "La Voiture Noire", "Voiture Noire Geneva 2019"],
     "rolls-royce-boat-tail": ["Rolls-Royce Boat Tail", "Boat Tail Rolls Royce", "Rolls Royce Boattail"],
-    "koenigsegg-ccxr-trevita": ["Koenigsegg CCXR Trevita", "Koenigsegg Trevita"],
+    "koenigsegg-ccxr-trevita": ["Koenigsegg CCXR Trevita", "Koenigsegg Trevita", "Trevita"],
     "pagani-zonda-hp-barchetta": ["Pagani Zonda HP Barchetta", "Zonda HP Barchetta", "Zonda Barchetta"],
     "pagani-huayra-codalunga": ["Pagani Huayra Codalunga", "Pagani Codalunga"],
     "mclaren-f1-lm": ["McLaren F1 LM"],
