@@ -324,8 +324,7 @@ def price_line(c):
     """Bottom of a card: a small label (Price new / Value today) over the price, each on one line."""
     if c["price_eur"] is None:
         return f'<span class="pl">{T("Price")}</span><span class="pv dim">{e(T(c["price_note"].capitalize()))}</span>'
-    label = "Value today" if c["price_label"] == "Estimated value" else "Price new"
-    return f'<span class="pl">{T(label)}</span><span class="pv">{eur(c["price_eur"])}</span>'
+    return f'<span class="pl">{T("Price")}</span><span class="pv">{eur(c["price_eur"])}</span>'
 
 
 def card(c, up):
@@ -456,7 +455,7 @@ def other_specs(c):
     def v(x, unit):
         return f'{nf(x)} <span>{T(unit)}</span>' if x is not None else f'<span>{T("not published")}</span>'
     return "".join([
-        spec(T(c["price_label"]), pv, hint),
+        spec(T("Price"), pv, hint),
         spec(T("Power"), f'{nf(hp(c["power_kw"]))} <span>{T("hp")}</span>' if c["power_kw"] else f'<span>{T("not published")}</span>', f'{nf(c["power_kw"])} kW' if c["power_kw"] else ""),
         spec(T("0–100 km/h"), (f'{e(accel(c))} <span>{T("s")}</span>' if c["accel"] is not None else f'<span>{T("not published")}</span>'), T("How quickly it accelerates")),
         spec(T("Top speed"), v(c["top_kmh"], "km/h")),
@@ -532,7 +531,7 @@ def build_car(i, c):
                    "claimed": "Maker's claim"}[rn]) + T("; real-life range is usually lower")
         pn = T(c["price_note"].capitalize())
         specs = "".join([
-            spec(T("Price when new"), eur(c["price_eur"]), pn),
+            spec(T("Price"), eur(c["price_eur"]), pn),
             spec(T("Power"), f'{nf(hp(c["power_kw"]))} <span>{T("hp")}</span>' if c["power_kw"] else T("n/a"), f'{nf(c["power_kw"])} kW' if c["power_kw"] else T("not published")),
             spec(T("0–100 km/h"), f'{e(accel(c))} <span>{T("s")}</span>', T("How quickly it accelerates")),
             spec(T("Top speed"), v(c["top_kmh"], "km/h")),
