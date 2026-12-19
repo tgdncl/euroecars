@@ -324,7 +324,7 @@ def price_line(c):
     """Bottom of a card: a small label (Price new / Value today) over the price, each on one line."""
     if c["price_eur"] is None:
         return f'<span class="pl">{T("Price")}</span><span class="pv dim">{e(T(c["price_note"].capitalize()))}</span>'
-    est = '<em class="est">est.</em>' if c["price_label"] == "Estimated value" else ""
+    est = ""
     return f'<span class="pl">{T("Price")}{est}</span><span class="pv">{eur(c["price_eur"])}</span>'
 
 
