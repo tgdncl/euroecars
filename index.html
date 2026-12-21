@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>euroecars.com · coming soon</title>
-<meta name="description" content="euroecars.com is being updated. Please check back soon.">
+<title>euroecars.com · domain for sale</title>
+<meta name="description" content="euroecars.com is for sale. Contact hello@euroecars.com.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -16,8 +16,8 @@
   body { background: #0B0B0B; color: #fff; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px;
          font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
   main { max-width: 640px; width: 100%; }
-  img { width: min(560px, 90%); height: auto; display: block; margin: 0 auto 44px; }
-  .bar { width: 64px; height: 4px; background: #E10600; border-radius: 4px; margin: 0 auto 28px; }
+  img { width: min(560px, 90%); height: auto; display: block; margin: 0 auto 40px; }
+  .bar { width: 64px; height: 4px; background: #E10600; border-radius: 4px; margin: 0 auto 36px; }
   h1 { margin: 0 0 14px; font-size: clamp(1.7rem, 4.4vw, 2.5rem); line-height: 1.15; letter-spacing: -.02em; }
   p { margin: 0; color: #A3A3A3; font-size: 1.1rem; line-height: 1.6; }
   .pill { display: inline-block; margin-top: 34px; padding: 9px 18px; border: 1px solid #303030; border-radius: 99px; background: #171717;
@@ -25,143 +25,32 @@
   .pill i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #E10600; margin-right: 10px; animation: p 1.6s ease-in-out infinite; }
   @keyframes p { 50% { opacity: .25; } }
 
-  .play { margin-top: 40px; }
-  .btn { appearance: none; border: 0; cursor: pointer; background: #E10600; color: #fff; font: inherit; font-weight: 700; font-size: 1rem; padding: 14px 26px; border-radius: 12px; transition: background .15s, transform .15s; }
-  .btn:hover { background: #B80000; } .btn:active { transform: scale(.97); }
-  .btn.ghost { background: #171717; border: 1px solid #303030; } .btn.ghost:hover { background: #222; }
-  #game { display: none; margin: 40px auto 0; width: min(380px, 100%); }
-  #game.on { display: block; }
-  .hud { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; color: #A3A3A3; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; }
-  .hud b { color: #fff; font-size: 1.5rem; letter-spacing: 0; margin-left: 6px; font-variant-numeric: tabular-nums; }
-  .stage { position: relative; border: 1px solid #303030; border-radius: 16px; overflow: hidden; background: #171717; touch-action: none; user-select: none; }
-  canvas { display: block; width: 100%; height: auto; }
-  .overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: rgba(11,11,11,.78); padding: 20px; }
-  .overlay.hide { display: none; }
-  .overlay h2 { margin: 0; font-size: 1.7rem; letter-spacing: -.01em; }
-  .overlay p { font-size: .95rem; }
-  .overlay .btn { margin-top: 8px; }
-  .help { margin-top: 12px; font-size: .85rem; color: #A3A3A3; }
-  .pad { display: none; gap: 12px; margin-top: 12px; }
-  .pad .btn { flex: 1; font-size: 1.4rem; padding: 12px; }
-  @media (pointer: coarse) { .pad { display: flex; } .help.kb { display: none; } }
+  .sale { margin: 8px auto 0; width: 100%; max-width: 480px; padding: 30px 28px 28px; border: 1px solid #303030; border-radius: 18px; background: #171717; box-shadow: 0 18px 50px rgba(0,0,0,.45); }
+  .sale b { display: block; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: #E10600; margin-bottom: 12px; }
+  .sale p { font-size: 1.1rem; color: #CFCFCF; margin-bottom: 24px; text-wrap: balance; }
+  @media (max-width: 440px) { .sale { padding: 26px 20px 22px; } .sale p { font-size: 1rem; } }
+  .offer { display: block; padding: 18px 20px; border-radius: 12px; background: #E10600; color: #fff; text-decoration: none; text-align: center; transition: background .15s, transform .15s; }
+  .offer:hover { background: #B80000; } .offer:active { transform: scale(.98); }
+  .offer-t { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.2rem; font-weight: 700; }
+  .offer-t svg { width: 22px; height: 22px; flex: none; }
+  .offer-m { display: block; margin-top: 4px; font-size: .95rem; color: rgba(255,255,255,.85); word-break: break-all; }
 </style>
 </head>
 <body>
 <main>
   <img src="images/logo-large.png" alt="euroecars.com" width="1477" height="300">
   <div class="bar"></div>
-  <h1>We're still working on the website</h1>
-  <p>Something exotic is on its way. Please check back soon.</p>
-  <span class="pill"><i></i>Coming soon</span>
-  <div class="play"><button class="btn" id="playBtn" type="button">Play a game while you wait</button></div>
-  <section id="game" aria-label="Traffic Dash game">
-    <div class="hud"><span>Score <b id="score">0</b></span><span>Best <b id="best">0</b></span></div>
-    <div class="stage">
-      <canvas id="cv" width="360" height="540"></canvas>
-      <div class="overlay" id="ov">
-        <h2 id="ovTitle">Traffic Dash</h2>
-        <p id="ovText">Dodge the traffic. Go as far as you can.</p>
-        <button class="btn" id="go" type="button">Start</button>
-      </div>
-    </div>
-    <div class="pad"><button class="btn ghost" id="bl" type="button" aria-label="Left">&#8592;</button><button class="btn ghost" id="br" type="button" aria-label="Right">&#8594;</button></div>
-    <p class="help kb">Use the arrow keys, or A and D. On a phone, tap the left or right side.</p>
-  </section>
+  
+  <div class="sale">
+    <b>Domain for sale</b>
+    <p>Contact if you want to buy this domain.</p>
+    <a class="offer" href="mailto:hello@euroecars.com?subject=Offer%20for%20euroecars.com">
+      <span class="offer-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Send your offer</span>
+      <span class="offer-m">hello@euroecars.com</span>
+    </a>
+  </div>
 
 </main>
 
-<script>
-(function () {
-  var cv = document.getElementById('cv'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
-  var game = document.getElementById('game'), ov = document.getElementById('ov');
-  var scoreEl = document.getElementById('score'), bestEl = document.getElementById('best');
-  var LANES = 3, ROAD_X = 40, ROAD_W = W - 80, LANE_W = ROAD_W / LANES, CAR_W = 46, CAR_H = 84;
-  var best = 0; try { best = +localStorage.getItem('ec-best') || 0; } catch (e) {}
-  bestEl.textContent = best;
-  var st, raf, last, running = false;
-  var COLORS = ['#F2F2F2', '#9A9A9A', '#3A3A3A', '#C9C9C9', '#6B6B6B'];
-
-  function laneX(l) { return ROAD_X + LANE_W * l + (LANE_W - CAR_W) / 2; }
-  function reset() { st = { lane: 1, x: laneX(1), target: laneX(1), cars: [], t: 0, spawn: 0, speed: 260, dist: 0, off: 0 }; scoreEl.textContent = 0; }
-  reset(); draw();
-
-  function carShape(x, y, w, h, body, nose) {          // nose: +1 faces down (oncoming), -1 faces up (player)
-    ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(x + 4, y + 6, w, h);
-    ctx.fillStyle = '#111'; [[-4, 14], [-4, h - 30], [w - 3, 14], [w - 3, h - 30]].forEach(function (p) { ctx.fillRect(x + p[0], y + p[1], 7, 18); });
-    ctx.fillStyle = body; round(x, y, w, h, 10); ctx.fill();
-    ctx.fillStyle = 'rgba(0,0,0,.55)';
-    var wy = nose < 0 ? y + h * .24 : y + h * .36;                // windscreen toward the front
-    round(x + 6, wy, w - 12, h * .22, 4); ctx.fill();
-    round(x + 8, nose < 0 ? y + h * .62 : y + h * .14, w - 16, h * .12, 3); ctx.fill();   // rear window
-    ctx.fillStyle = nose < 0 ? '#FFE9A8' : '#FF3B30';
-    var fy = nose < 0 ? y + 2 : y + h - 6, ry = nose < 0 ? y + h - 6 : y + 2;
-    ctx.fillRect(x + 5, fy, 9, 4); ctx.fillRect(x + w - 14, fy, 9, 4);
-    ctx.fillStyle = nose < 0 ? '#B80000' : '#FFE9A8'; ctx.fillRect(x + 5, ry, 9, 4); ctx.fillRect(x + w - 14, ry, 9, 4);
-  }
-  function round(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
-
-  function draw() {
-    ctx.fillStyle = '#0B0B0B'; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#1d1d1d'; ctx.fillRect(ROAD_X, 0, ROAD_W, H);
-    ctx.fillStyle = '#E10600'; ctx.fillRect(ROAD_X - 6, 0, 6, H); ctx.fillRect(ROAD_X + ROAD_W, 0, 6, H);
-    ctx.fillStyle = '#fff'; ctx.globalAlpha = .08; for (var k = 0; k < 6; k++) ctx.fillRect(ROAD_X - 6 - k * 4, 0, 1, H); ctx.globalAlpha = 1;
-    ctx.fillStyle = '#4a4a4a';
-    for (var l = 1; l < LANES; l++) for (var y = -60 + (st.off % 60); y < H; y += 60) ctx.fillRect(ROAD_X + LANE_W * l - 2, y, 4, 30);
-    st.cars.forEach(function (c) { carShape(c.x, c.y, CAR_W, CAR_H, c.color, 1); });
-    carShape(st.x, H - CAR_H - 28, CAR_W, CAR_H, '#E10600', -1);
-  }
-
-  function step(dt) {
-    st.t += dt; st.speed = 260 + Math.min(st.t * 9, 360);
-    st.off += st.speed * dt; st.dist += st.speed * dt;
-    st.x += (st.target - st.x) * Math.min(1, dt * 14);
-    st.spawn -= dt;
-    if (st.spawn <= 0) {
-      var lane = Math.floor(Math.random() * LANES), clear = st.cars.every(function (c) { return !(c.lane === lane && c.y < 120); });
-      if (clear) st.cars.push({ lane: lane, x: laneX(lane), y: -CAR_H - 10, color: COLORS[Math.floor(Math.random() * COLORS.length)], v: st.speed * (.25 + Math.random() * .25) });
-      st.spawn = Math.max(.42, 1.05 - st.t * .012) * (.7 + Math.random() * .6);
-    }
-    var py = H - CAR_H - 28;
-    for (var i = st.cars.length - 1; i >= 0; i--) {
-      var c = st.cars[i]; c.y += (st.speed * .55 + c.v) * dt;
-      if (c.y > H + 20) { st.cars.splice(i, 1); continue; }
-      if (c.y + CAR_H - 8 > py + 8 && c.y + 8 < py + CAR_H - 8 && Math.abs(c.x - st.x) < CAR_W - 10) return crash();
-    }
-    scoreEl.textContent = Math.floor(st.dist / 40);
-  }
-  function loop(ts) {
-    if (!running) return;
-    var dt = Math.min(.05, (ts - last) / 1000 || 0); last = ts;
-    step(dt); if (running) draw(); raf = requestAnimationFrame(loop);
-  }
-  function crash() {
-    running = false; cancelAnimationFrame(raf); draw();
-    var s = Math.floor(st.dist / 40), newBest = s > best;
-    if (newBest) { best = s; bestEl.textContent = best; try { localStorage.setItem('ec-best', best); } catch (e) {} }
-    document.getElementById('ovTitle').textContent = newBest && s > 0 ? 'New best: ' + s : 'Crash! Score ' + s;
-    document.getElementById('ovText').textContent = newBest && s > 0 ? 'Nice driving. Can you beat it?' : 'Best: ' + best + '. Try again?';
-    document.getElementById('go').textContent = 'Play again'; ov.classList.remove('hide');
-  }
-  function start() { reset(); ov.classList.add('hide'); running = true; last = performance.now(); raf = requestAnimationFrame(loop); }
-  function move(d) { if (!running) return; st.lane = Math.max(0, Math.min(LANES - 1, st.lane + d)); st.target = laneX(st.lane); }
-
-  document.getElementById('playBtn').onclick = function () { game.classList.add('on'); this.parentNode.style.display = 'none'; game.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
-  document.getElementById('go').onclick = start;
-  document.getElementById('bl').onclick = function () { move(-1); };
-  document.getElementById('br').onclick = function () { move(1); };
-  addEventListener('keydown', function (e) {
-    var k = e.key;
-    if (k === 'ArrowLeft' || k === 'a' || k === 'A') { move(-1); if (game.classList.contains('on')) e.preventDefault(); }
-    else if (k === 'ArrowRight' || k === 'd' || k === 'D') { move(1); if (game.classList.contains('on')) e.preventDefault(); }
-    else if ((k === 'Enter' || k === ' ') && game.classList.contains('on') && !running) { start(); e.preventDefault(); }
-  });
-  var sx = null;
-  cv.addEventListener('pointerdown', function (e) { sx = e.clientX; });
-  cv.addEventListener('pointerup', function (e) {
-    var r = cv.getBoundingClientRect(), dx = e.clientX - sx;
-    if (Math.abs(dx) > 30) move(dx > 0 ? 1 : -1); else move(e.clientX - r.left < r.width / 2 ? -1 : 1);
-  });
-})();
-</script>
 </body>
 </html>
